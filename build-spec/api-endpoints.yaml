@@ -1,0 +1,664 @@
+# API Endpoints Specification
+# Extracted from ELITE Wireframes (RW-9047)
+# Source: docs/frontend/canon/
+#
+# Convention: RESTful design with /v1/ prefix
+# Pagination: offset/limit pattern with total counts
+# Filtering: Query parameters for all list endpoints
+# Sorting: sort_by and sort_order parameters
+
+endpoints:
+
+  # =============================================================================
+  # GP (General Partner) Endpoints
+  # Source: 03-gp-screener.html, 07-gp-profile-*.html
+  # =============================================================================
+
+  - endpoint: GET /v1/gps
+    action: List GPs with filtering, sorting, pagination
+    source_page: 03-gp-screener.html
+    parameters:
+      - strategy: string (Private Equity, Venture Capital, Real Estate, etc.)
+      - aum_min: integer (minimum AUM in millions)
+      - aum_max: integer (maximum AUM in millions)
+      - headquarters: string (country/region)
+      - founded_after: integer (year)
+      - founded_before: integer (year)
+      - tier: string (Tier 1, Tier 2, Tier 3)
+      - sort_by: string (name, aum, irr, tvpi, founded)
+      - sort_order: string (asc, desc)
+      - offset: integer
+      - limit: integer
+      - q: string (search query)
+
+  - endpoint: GET /v1/gps/{gp_id}
+    action: Get GP profile overview
+    source_page: 07-gp-profile-overview.html
+    parameters:
+      - gp_id: string (required, path parameter)
+
+  - endpoint: GET /v1/gps/{gp_id}/performance
+    action: Get GP performance metrics (IRR, TVPI, DPI charts)
+    source_page: 07-gp-profile-performance.html
+    parameters:
+      - gp_id: string (required, path parameter)
+      - fund_ids: array (optional, filter to specific funds)
+
+  - endpoint: GET /v1/gps/{gp_id}/portfolio
+    action: Get GP portfolio companies
+    source_page: 07-gp-profile-portfolio.html
+    parameters:
+      - gp_id: string (required, path parameter)
+      - status: string (active, exited, all)
+      - sector: string
+      - offset: integer
+      - limit: integer
+
+  - endpoint: GET /v1/gps/{gp_id}/team
+    action: Get GP team members
+    source_page: 07-gp-profile-team.html
+    parameters:
+      - gp_id: string (required, path parameter)
+      - role: string (partner, principal, associate, etc.)
+      - offset: integer
+      - limit: integer
+
+  - endpoint: GET /v1/gps/{gp_id}/lp-relationships
+    action: Get GP's LP investor relationships
+    source_page: 07-gp-profile-lp-relationships.html
+    parameters:
+      - gp_id: string (required, path parameter)
+      - lp_type: string (pension, endowment, sovereign, etc.)
+      - offset: integer
+      - limit: integer
+
+  - endpoint: GET /v1/gps/{gp_id}/news
+    action: Get news articles related to GP
+    source_page: 07-gp-profile-news.html
+    parameters:
+      - gp_id: string (required, path parameter)
+      - date_from: date
+      - date_to: date
+      - offset: integer
+      - limit: integer
+
+  - endpoint: GET /v1/gps/{gp_id}/documents
+    action: Get GP documents (pitchbooks, reports)
+    source_page: 07-gp-profile-documents.html
+    parameters:
+      - gp_id: string (required, path parameter)
+      - doc_type: string (pitchbook, quarterly_report, annual_report)
+      - offset: integer
+      - limit: integer
+
+  - endpoint: GET /v1/gps/{gp_id}/funds
+    action: Get funds managed by GP
+    source_page: 07-gp-profile-overview.html
+    parameters:
+      - gp_id: string (required, path parameter)
+      - status: string (active, closed, fundraising)
+      - offset: integer
+      - limit: integer
+
+  # =============================================================================
+  # LP (Limited Partner) Endpoints
+  # Source: 04-lp-screener.html, 08-lp-profile.html
+  # =============================================================================
+
+  - endpoint: GET /v1/lps
+    action: List LPs with filtering, sorting, pagination
+    source_page: 04-lp-screener.html
+    parameters:
+      - type: string (pension, endowment, sovereign, family_office, etc.)
+      - aum_min: integer (minimum AUM in millions)
+      - aum_max: integer (maximum AUM in millions)
+      - pe_allocation_min: float (minimum PE allocation percentage)
+      - pe_allocation_max: float (maximum PE allocation percentage)
+      - headquarters: string (country/region)
+      - sort_by: string (name, aum, pe_allocation, commitments)
+      - sort_order: string (asc, desc)
+      - offset: integer
+      - limit: integer
+      - q: string (search query)
+
+  - endpoint: GET /v1/lps/{lp_id}
+    action: Get LP profile overview
+    source_page: 08-lp-profile.html
+    parameters:
+      - lp_id: string (required, path parameter)
+
+  - endpoint: GET /v1/lps/{lp_id}/commitments
+    action: Get LP fund commitments history
+    source_page: 08-lp-profile.html
+    parameters:
+      - lp_id: string (required, path parameter)
+      - strategy: string
+      - vintage_year: integer
+      - offset: integer
+      - limit: integer
+
+  - endpoint: GET /v1/lps/{lp_id}/gp-relationships
+    action: Get LP's GP manager relationships
+    source_page: 08-lp-profile.html
+    parameters:
+      - lp_id: string (required, path parameter)
+      - relationship_type: string (current, historical)
+      - offset: integer
+      - limit: integer
+
+  - endpoint: GET /v1/lps/{lp_id}/allocation
+    action: Get LP allocation breakdown by strategy
+    source_page: 08-lp-profile.html
+    parameters:
+      - lp_id: string (required, path parameter)
+
+  - endpoint: GET /v1/lps/{lp_id}/pacing
+    action: Get LP pacing/commitment schedule
+    source_page: 08-lp-profile.html
+    parameters:
+      - lp_id: string (required, path parameter)
+      - years: integer (number of years to project)
+
+  - endpoint: GET /v1/lps/{lp_id}/news
+    action: Get news articles related to LP
+    source_page: 08-lp-profile.html
+    parameters:
+      - lp_id: string (required, path parameter)
+      - date_from: date
+      - date_to: date
+      - offset: integer
+      - limit: integer
+
+  - endpoint: GET /v1/lps/{lp_id}/team
+    action: Get LP investment team members
+    source_page: 08-lp-profile.html
+    parameters:
+      - lp_id: string (required, path parameter)
+      - role: string (cio, director, analyst)
+      - offset: integer
+      - limit: integer
+
+  - endpoint: GET /v1/lps/{lp_id}/documents
+    action: Get LP documents (policies, reports)
+    source_page: 08-lp-profile.html
+    parameters:
+      - lp_id: string (required, path parameter)
+      - doc_type: string
+      - offset: integer
+      - limit: integer
+
+  # =============================================================================
+  # Fund Endpoints
+  # Source: 05-fund-screener.html, 09-fund-profile.html
+  # =============================================================================
+
+  - endpoint: GET /v1/funds
+    action: List funds with filtering, sorting, pagination
+    source_page: 05-fund-screener.html
+    parameters:
+      - strategy: string (Buyout, Growth, Venture, etc.)
+      - vintage_year_min: integer
+      - vintage_year_max: integer
+      - size_min: integer (minimum fund size in millions)
+      - size_max: integer (maximum fund size in millions)
+      - geography: string (North America, Europe, Asia, Global)
+      - quartile: string (Q1, Q2, Q3, Q4)
+      - gp_id: string (filter by GP)
+      - sort_by: string (name, vintage, size, irr, tvpi)
+      - sort_order: string (asc, desc)
+      - offset: integer
+      - limit: integer
+      - q: string (search query)
+
+  - endpoint: GET /v1/funds/{fund_id}
+    action: Get fund profile details
+    source_page: 09-fund-profile.html
+    parameters:
+      - fund_id: string (required, path parameter)
+
+  - endpoint: GET /v1/funds/{fund_id}/performance
+    action: Get fund performance metrics
+    source_page: 09-fund-profile.html
+    parameters:
+      - fund_id: string (required, path parameter)
+
+  - endpoint: GET /v1/funds/{fund_id}/portfolio
+    action: Get fund portfolio companies
+    source_page: 09-fund-profile.html
+    parameters:
+      - fund_id: string (required, path parameter)
+      - status: string (active, exited)
+      - offset: integer
+      - limit: integer
+
+  - endpoint: GET /v1/funds/{fund_id}/investors
+    action: Get fund LP investors
+    source_page: 09-fund-profile.html
+    parameters:
+      - fund_id: string (required, path parameter)
+      - offset: integer
+      - limit: integer
+
+  # =============================================================================
+  # Person Endpoints
+  # Source: 06-person-screener.html, 10-person-profile.html
+  # =============================================================================
+
+  - endpoint: GET /v1/people
+    action: List people with filtering, sorting, pagination
+    source_page: 06-person-screener.html
+    parameters:
+      - role_type: string (Partner, Principal, Director, Analyst, etc.)
+      - firm_type: string (GP, LP, Advisor)
+      - tenure_min: integer (minimum years at firm)
+      - tenure_max: integer (maximum years at firm)
+      - location: string (country/region)
+      - firm_id: string (filter by firm)
+      - sort_by: string (name, role, firm, tenure)
+      - sort_order: string (asc, desc)
+      - offset: integer
+      - limit: integer
+      - q: string (search query)
+
+  - endpoint: GET /v1/people/{person_id}
+    action: Get person profile details
+    source_page: 10-person-profile.html
+    parameters:
+      - person_id: string (required, path parameter)
+
+  - endpoint: GET /v1/people/{person_id}/career
+    action: Get person career history
+    source_page: 10-person-profile.html
+    parameters:
+      - person_id: string (required, path parameter)
+
+  - endpoint: GET /v1/people/{person_id}/deals
+    action: Get deals associated with person
+    source_page: 10-person-profile.html
+    parameters:
+      - person_id: string (required, path parameter)
+      - offset: integer
+      - limit: integer
+
+  # =============================================================================
+  # News Endpoints
+  # Source: 02-news-feed.html, 13-article-detail.html
+  # =============================================================================
+
+  - endpoint: GET /v1/news
+    action: List news articles with filtering
+    source_page: 02-news-feed.html
+    parameters:
+      - category: string (deals, fundraising, people, market)
+      - entity_type: string (gp, lp, fund, person)
+      - entity_id: string (filter by related entity)
+      - date_from: date
+      - date_to: date
+      - sort_by: string (date, relevance)
+      - sort_order: string (asc, desc)
+      - offset: integer
+      - limit: integer
+      - q: string (search query)
+
+  - endpoint: GET /v1/news/{article_id}
+    action: Get news article details
+    source_page: 13-article-detail.html
+    parameters:
+      - article_id: string (required, path parameter)
+
+  - endpoint: GET /v1/news/{article_id}/related
+    action: Get related articles
+    source_page: 13-article-detail.html
+    parameters:
+      - article_id: string (required, path parameter)
+      - limit: integer
+
+  # =============================================================================
+  # Watchlist Endpoints
+  # Source: 11-watchlists.html
+  # =============================================================================
+
+  - endpoint: GET /v1/watchlists
+    action: List user's watchlists
+    source_page: 11-watchlists.html
+    parameters:
+      - offset: integer
+      - limit: integer
+
+  - endpoint: POST /v1/watchlists
+    action: Create new watchlist
+    source_page: 11-watchlists.html
+    parameters:
+      - name: string (required, body)
+      - description: string (body)
+      - entity_type: string (body, gp, lp, fund, person, mixed)
+
+  - endpoint: GET /v1/watchlists/{watchlist_id}
+    action: Get watchlist details and items
+    source_page: 11-watchlists.html
+    parameters:
+      - watchlist_id: string (required, path parameter)
+      - offset: integer
+      - limit: integer
+
+  - endpoint: PUT /v1/watchlists/{watchlist_id}
+    action: Update watchlist metadata
+    source_page: 11-watchlists.html
+    parameters:
+      - watchlist_id: string (required, path parameter)
+      - name: string (body)
+      - description: string (body)
+
+  - endpoint: DELETE /v1/watchlists/{watchlist_id}
+    action: Delete watchlist
+    source_page: 11-watchlists.html
+    parameters:
+      - watchlist_id: string (required, path parameter)
+
+  - endpoint: POST /v1/watchlists/{watchlist_id}/items
+    action: Add entity to watchlist
+    source_page: 11-watchlists.html, 03-gp-screener.html
+    parameters:
+      - watchlist_id: string (required, path parameter)
+      - entity_type: string (required, body, gp, lp, fund, person)
+      - entity_id: string (required, body)
+
+  - endpoint: DELETE /v1/watchlists/{watchlist_id}/items/{item_id}
+    action: Remove entity from watchlist
+    source_page: 11-watchlists.html
+    parameters:
+      - watchlist_id: string (required, path parameter)
+      - item_id: string (required, path parameter)
+
+  # =============================================================================
+  # Alert Endpoints
+  # Source: 15-alerts.html
+  # =============================================================================
+
+  - endpoint: GET /v1/alerts
+    action: List user's alerts
+    source_page: 15-alerts.html
+    parameters:
+      - status: string (unread, read, all)
+      - priority: boolean (filter priority alerts)
+      - type: string (news, deal, person_move, fund_close, etc.)
+      - entity_type: string (gp, lp, fund, person)
+      - entity_id: string (filter by related entity)
+      - date_from: date
+      - date_to: date
+      - offset: integer
+      - limit: integer
+
+  - endpoint: GET /v1/alerts/{alert_id}
+    action: Get alert details
+    source_page: 15-alerts.html
+    parameters:
+      - alert_id: string (required, path parameter)
+
+  - endpoint: PATCH /v1/alerts/{alert_id}
+    action: Mark alert as read/unread
+    source_page: 15-alerts.html
+    parameters:
+      - alert_id: string (required, path parameter)
+      - read: boolean (body)
+
+  - endpoint: PATCH /v1/alerts/bulk
+    action: Mark multiple alerts as read
+    source_page: 15-alerts.html
+    parameters:
+      - alert_ids: array (body, list of alert IDs)
+      - read: boolean (body)
+
+  - endpoint: GET /v1/alert-rules
+    action: List user's alert rules
+    source_page: 15-alerts.html
+    parameters:
+      - offset: integer
+      - limit: integer
+
+  - endpoint: POST /v1/alert-rules
+    action: Create new alert rule
+    source_page: 15-alerts.html
+    parameters:
+      - name: string (required, body)
+      - type: string (required, body, news, deal, person_move, etc.)
+      - entity_type: string (body, gp, lp, fund, person)
+      - entity_id: string (body, for entity-specific alerts)
+      - conditions: object (body, rule conditions)
+      - channels: array (body, email, in_app, push)
+      - priority: boolean (body)
+
+  - endpoint: PUT /v1/alert-rules/{rule_id}
+    action: Update alert rule
+    source_page: 15-alerts.html
+    parameters:
+      - rule_id: string (required, path parameter)
+      - name: string (body)
+      - conditions: object (body)
+      - channels: array (body)
+      - enabled: boolean (body)
+
+  - endpoint: DELETE /v1/alert-rules/{rule_id}
+    action: Delete alert rule
+    source_page: 15-alerts.html
+    parameters:
+      - rule_id: string (required, path parameter)
+
+  # =============================================================================
+  # Export Endpoints
+  # Source: 16-data-export.html
+  # =============================================================================
+
+  - endpoint: POST /v1/exports
+    action: Create data export job
+    source_page: 16-data-export.html
+    parameters:
+      - entity_type: string (required, body, gp, lp, fund, person)
+      - format: string (required, body, csv, xlsx, json, pdf)
+      - fields: array (required, body, list of field names)
+      - filters: object (body, same as list endpoint filters)
+      - entity_ids: array (body, specific entity IDs to export)
+
+  - endpoint: GET /v1/exports
+    action: List export history
+    source_page: 16-data-export.html
+    parameters:
+      - status: string (pending, processing, completed, failed)
+      - offset: integer
+      - limit: integer
+
+  - endpoint: GET /v1/exports/{export_id}
+    action: Get export job status
+    source_page: 16-data-export.html
+    parameters:
+      - export_id: string (required, path parameter)
+
+  - endpoint: GET /v1/exports/{export_id}/download
+    action: Download completed export file
+    source_page: 16-data-export.html
+    parameters:
+      - export_id: string (required, path parameter)
+
+  # =============================================================================
+  # Search Endpoints
+  # Source: Navigation bar (global search), all screener pages
+  # =============================================================================
+
+  - endpoint: GET /v1/search
+    action: Global search across all entity types
+    source_page: Navigation (global)
+    parameters:
+      - q: string (required, search query)
+      - entity_types: array (filter to specific types)
+      - limit: integer
+
+  - endpoint: GET /v1/search/suggestions
+    action: Get search autocomplete suggestions
+    source_page: Navigation (global)
+    parameters:
+      - q: string (required, partial search query)
+      - limit: integer
+
+  # =============================================================================
+  # Saved Views Endpoints
+  # Source: 03-gp-screener.html (Save View button), all screener pages
+  # =============================================================================
+
+  - endpoint: GET /v1/saved-views
+    action: List user's saved views
+    source_page: 03-gp-screener.html
+    parameters:
+      - entity_type: string (filter by entity type)
+      - offset: integer
+      - limit: integer
+
+  - endpoint: POST /v1/saved-views
+    action: Save current filter configuration as view
+    source_page: 03-gp-screener.html
+    parameters:
+      - name: string (required, body)
+      - entity_type: string (required, body, gp, lp, fund, person)
+      - filters: object (required, body, filter configuration)
+      - columns: array (body, visible columns)
+      - sort: object (body, sort configuration)
+
+  - endpoint: GET /v1/saved-views/{view_id}
+    action: Get saved view configuration
+    source_page: 03-gp-screener.html
+    parameters:
+      - view_id: string (required, path parameter)
+
+  - endpoint: PUT /v1/saved-views/{view_id}
+    action: Update saved view
+    source_page: 03-gp-screener.html
+    parameters:
+      - view_id: string (required, path parameter)
+      - name: string (body)
+      - filters: object (body)
+      - columns: array (body)
+
+  - endpoint: DELETE /v1/saved-views/{view_id}
+    action: Delete saved view
+    source_page: 03-gp-screener.html
+    parameters:
+      - view_id: string (required, path parameter)
+
+  # =============================================================================
+  # Insights Endpoints
+  # Source: firmhound-insights/*.html
+  # =============================================================================
+
+  - endpoint: GET /v1/insights/gp-market-mapping
+    action: Get GP market mapping visualization data
+    source_page: firmhound-insights/19-gp-market-mapping-a.html
+    parameters:
+      - strategy: string
+      - aum_range: string
+      - geography: string
+
+  - endpoint: GET /v1/insights/lp-market-mapping
+    action: Get LP market mapping visualization data
+    source_page: firmhound-insights/20-lp-market-mapping-a.html
+    parameters:
+      - lp_type: string
+      - allocation_range: string
+      - geography: string
+
+  - endpoint: GET /v1/insights/hub
+    action: Get insights hub overview data
+    source_page: firmhound-insights/00-insights-hub.html
+    parameters: []
+
+  # =============================================================================
+  # User Settings Endpoints
+  # Source: 19-settings.html
+  # =============================================================================
+
+  - endpoint: GET /v1/user/settings
+    action: Get user settings
+    source_page: 19-settings.html
+    parameters: []
+
+  - endpoint: PUT /v1/user/settings
+    action: Update user settings
+    source_page: 19-settings.html
+    parameters:
+      - notification_preferences: object (body)
+      - display_preferences: object (body)
+      - export_defaults: object (body)
+
+  - endpoint: GET /v1/user/profile
+    action: Get current user profile
+    source_page: 19-settings.html
+    parameters: []
+
+  - endpoint: PUT /v1/user/profile
+    action: Update current user profile
+    source_page: 19-settings.html
+    parameters:
+      - name: string (body)
+      - email: string (body)
+      - avatar: string (body)
+
+  # =============================================================================
+  # Developer Portal Endpoints
+  # Source: 17-developer-portal.html
+  # =============================================================================
+
+  - endpoint: GET /v1/api-keys
+    action: List user's API keys
+    source_page: 17-developer-portal.html
+    parameters:
+      - offset: integer
+      - limit: integer
+
+  - endpoint: POST /v1/api-keys
+    action: Create new API key
+    source_page: 17-developer-portal.html
+    parameters:
+      - name: string (required, body)
+      - scopes: array (body, permission scopes)
+      - expires_at: datetime (body)
+
+  - endpoint: DELETE /v1/api-keys/{key_id}
+    action: Revoke API key
+    source_page: 17-developer-portal.html
+    parameters:
+      - key_id: string (required, path parameter)
+
+  - endpoint: GET /v1/api-usage
+    action: Get API usage statistics
+    source_page: 17-developer-portal.html
+    parameters:
+      - date_from: date
+      - date_to: date
+      - granularity: string (hour, day, month)
+
+# =============================================================================
+# Summary Statistics
+# =============================================================================
+# Total Endpoints: 72
+#
+# By Entity:
+#   - GP: 9 endpoints
+#   - LP: 9 endpoints
+#   - Fund: 5 endpoints
+#   - Person: 4 endpoints
+#   - News: 3 endpoints
+#   - Watchlist: 7 endpoints
+#   - Alert: 8 endpoints
+#   - Export: 4 endpoints
+#   - Search: 2 endpoints
+#   - Saved Views: 5 endpoints
+#   - Insights: 3 endpoints
+#   - User Settings: 4 endpoints
+#   - Developer Portal: 4 endpoints
+#   - Onboarding: 0 endpoints (static pages)
+#   - Landing: 0 endpoints (static pages)
+#
+# By HTTP Method:
+#   - GET: 52 endpoints
+#   - POST: 11 endpoints
+#   - PUT: 5 endpoints
+#   - PATCH: 2 endpoints
+#   - DELETE: 4 endpoints

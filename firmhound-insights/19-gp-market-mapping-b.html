@@ -1,0 +1,1499 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GP Market Mapping | Firmhound</title>
+    <!-- Brand Kit Typography: Plus Jakarta Sans + Satoshi + General Sans + Geist Mono -->
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
+    <link href="https://api.fontshare.com/v2/css?f[]=satoshi@500,600,700&f[]=general-sans@400,500,600&display=swap" rel="stylesheet">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        :root {
+            /* Brand Kit Typography */
+            --font-display: 'Plus Jakarta Sans', sans-serif;
+            --font-heading: 'Satoshi', sans-serif;
+            --font-body: 'General Sans', sans-serif;
+            --font-mono: 'Geist Mono', monospace;
+
+            /* Brand Kit Colors - Primary */
+            --amber: #de8809;
+            --amber-subtle: rgba(222, 136, 9, 0.15);
+            --black: #09090b;
+            --white: #ffffff;
+
+            /* Brand Kit Colors - Zinc Scale */
+            --zinc-50: #fafafa;
+            --zinc-100: #f4f4f5;
+            --zinc-200: #e4e4e7;
+            --zinc-400: #a1a1aa;
+            --zinc-500: #71717a;
+            --zinc-600: #52525b;
+            --zinc-700: #3f3f46;
+            --zinc-800: #27272a;
+            --zinc-900: #18181b;
+            --zinc-950: #09090b;
+            --zinc-1000: #0f0f11;
+
+            /* Brand Kit Colors - Semantic */
+            --link: #2563eb;
+            --link-dark: #60a5fa;
+            --success: #16a34a;
+            --success-light: #4ade80;
+            --success-bg: rgba(34, 197, 94, 0.15);
+            --warning: #ca8a04;
+            --warning-bg: rgba(234, 179, 8, 0.15);
+            --error: #dc2626;
+            --error-light: #f87171;
+            --error-bg: rgba(239, 68, 68, 0.15);
+
+            /* Brand Kit Shadows */
+            --shadow-card: 0 1px 3px rgba(0,0,0,0.1);
+            --shadow-elevated: 0 4px 12px rgba(0,0,0,0.08);
+
+            /* Brand Kit Radius */
+            --radius-sm: 4px;
+            --radius-md: 6px;
+            --radius-lg: 8px;
+        }
+
+        /* ======================================================================
+           DARK MODE - Beautiful Edition (Brand Kit Standard)
+           ====================================================================== */
+        body.dark-mode {
+            --bg: var(--zinc-1000);
+            --bg-elevated: var(--zinc-900);
+            --bg-card: var(--zinc-900);
+            --text: #fafafa;
+            --text-secondary: #a1a1aa;
+            --text-muted: #71717a;
+            --border: #27272a;
+            --border-subtle: #18181b;
+            --glow: rgba(222, 136, 9, 0.08);
+        }
+
+        /* Smooth transitions for mode switching */
+        body, .sidebar-filters, .main, .stats-bar, .viz-area, .bubble-chart,
+        .info-panel, .export-bar, h1, h2, h3, h4, p, span, input, button {
+            transition: background 0.3s ease, color 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        /* Page background */
+        body.dark-mode { background: #0f0f11; color: #fafafa; }
+
+        /* Sidebar */
+        body.dark-mode .sidebar-filters {
+            background: #18181b;
+            border-color: #27272a;
+        }
+        body.dark-mode .sidebar-header h1 { color: #fafafa; }
+        body.dark-mode .filter-group__title { color: #71717a; }
+        body.dark-mode .filter-option { color: #a1a1aa; }
+        body.dark-mode .filter-option:hover { background: #27272a; }
+        body.dark-mode .filter-option--active { background: #27272a; }
+        body.dark-mode .filter-option__label { color: #a1a1aa; }
+        body.dark-mode .filter-option--active .filter-option__label { color: #fafafa; }
+        body.dark-mode .filter-option__count { color: #52525b; }
+        body.dark-mode .range-slider__track { background: #27272a; }
+        body.dark-mode .range-slider__label { color: #52525b; }
+        body.dark-mode .sidebar-actions { border-color: #27272a; }
+
+        /* Stats Bar */
+        body.dark-mode .stats-bar {
+            background: #18181b;
+            border-color: #27272a;
+        }
+        body.dark-mode .stats-bar__value { color: #fafafa; }
+        body.dark-mode .stats-bar__label { color: #71717a; }
+        body.dark-mode .stats-bar__btn {
+            background: #18181b;
+            border-color: #3f3f46;
+            color: #a1a1aa;
+        }
+        body.dark-mode .stats-bar__btn:hover {
+            border-color: #52525b;
+            color: #fafafa;
+        }
+        body.dark-mode .stats-bar__btn--active {
+            background: #27272a;
+            color: #fafafa;
+        }
+
+        /* Viz Area */
+        body.dark-mode .viz-area { background: #0f0f11; }
+        body.dark-mode .bubble-chart {
+            border-color: #27272a;
+            background:
+                radial-gradient(circle at 20% 30%, rgba(222, 136, 9, 0.05) 0%, transparent 50%),
+                radial-gradient(circle at 80% 70%, rgba(37, 99, 235, 0.05) 0%, transparent 50%);
+        }
+        body.dark-mode .bubble-chart::before {
+            background-image:
+                linear-gradient(to right, #27272a 1px, transparent 1px),
+                linear-gradient(to bottom, #27272a 1px, transparent 1px);
+        }
+        body.dark-mode .axis-label { color: #52525b; }
+        body.dark-mode .legend-item__label { color: #71717a; }
+
+        /* Info Panels */
+        body.dark-mode .info-panel {
+            background: #18181b;
+            border-color: #27272a;
+            box-shadow: 0 0 0 1px rgba(255,255,255,0.02), 0 4px 24px rgba(0,0,0,0.3);
+        }
+        body.dark-mode .info-panel__title { color: #71717a; }
+        body.dark-mode .info-panel__badge {
+            background: #27272a;
+            color: #a1a1aa;
+        }
+        body.dark-mode .top-list__rank { color: #52525b; }
+        body.dark-mode .top-list__name { color: #fafafa; }
+        body.dark-mode .momentum-card { background: #27272a; }
+        body.dark-mode .momentum-card__label { color: #71717a; }
+        body.dark-mode .sector-bar__label { color: #a1a1aa; }
+        body.dark-mode .sector-bar__track { background: #27272a; }
+        body.dark-mode .sector-bar__value { color: #52525b; }
+
+        /* Export Bar */
+        body.dark-mode .export-bar {
+            background: #18181b;
+            border-color: #27272a;
+        }
+        body.dark-mode .export-bar__count { color: #fafafa; }
+        body.dark-mode .export-bar__hint { color: #71717a; }
+        body.dark-mode .export-bar__btn {
+            border-color: #3f3f46;
+            color: #fafafa;
+        }
+        body.dark-mode .export-bar__btn:hover {
+            background: #27272a;
+            border-color: #52525b;
+        }
+
+        /* Buttons */
+        body.dark-mode .btn {
+            background: #18181b;
+            border-color: #3f3f46;
+            color: #fafafa;
+        }
+        body.dark-mode .btn:hover {
+            background: #27272a;
+            border-color: #52525b;
+        }
+
+        body {
+            font-family: var(--font-body);
+            font-size: 13px;
+            color: var(--black);
+            background: var(--zinc-50);
+            -webkit-font-smoothing: antialiased;
+            overflow-x: hidden;
+        }
+
+        /* ======================================================================
+           NAVIGATION - Brand Kit: Always dark, 48px height, Plus Jakarta Sans logo
+           ====================================================================== */
+        .nav {
+            height: 48px;
+            background: var(--black);
+            display: flex;
+            align-items: center;
+            padding: 0 24px;
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            z-index: 100;
+            border-bottom: 1px solid var(--zinc-800);
+        }
+        .nav__logo {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            text-decoration: none;
+            margin-right: 32px;
+        }
+        .nav__logo-text {
+            font-family: var(--font-display);
+            font-weight: 700;
+            font-size: 15px;
+            color: var(--white);
+            letter-spacing: -0.01em;
+        }
+        .nav__links { display: flex; gap: 4px; }
+        .nav__link {
+            color: var(--zinc-400);
+            text-decoration: none;
+            font-family: var(--font-body);
+            font-size: 13px;
+            font-weight: 500;
+            padding: 6px 12px;
+            border-radius: var(--radius-sm);
+            transition: all 0.15s;
+        }
+        .nav__link:hover { color: var(--white); background: var(--zinc-800); }
+        .nav__link--active { color: var(--white); }
+
+        /* Dropdown */
+        .nav__dropdown {
+            position: relative;
+        }
+        .nav__dropdown-trigger {
+            display: flex;
+            align-items: center;
+            gap: 4px;
+            color: var(--zinc-400);
+            font-family: var(--font-body);
+            font-size: 13px;
+            font-weight: 500;
+            padding: 6px 12px;
+            border-radius: var(--radius-sm);
+            transition: all 0.15s;
+            cursor: pointer;
+            background: none;
+            border: none;
+        }
+        .nav__dropdown-trigger:hover { color: var(--white); background: var(--zinc-800); }
+        .nav__dropdown-trigger svg {
+            width: 12px;
+            height: 12px;
+            transition: transform 0.15s;
+        }
+        .nav__dropdown:hover .nav__dropdown-trigger svg { transform: rotate(180deg); }
+        .nav__dropdown-menu {
+            position: absolute;
+            top: 100%;
+            left: 0;
+            margin-top: 4px;
+            background: var(--zinc-900);
+            border: 1px solid var(--zinc-800);
+            border-radius: var(--radius-lg);
+            padding: 6px;
+            min-width: 160px;
+            opacity: 0;
+            visibility: hidden;
+            transform: translateY(-8px);
+            transition: all 0.15s;
+            box-shadow: 0 8px 24px rgba(0,0,0,0.4);
+        }
+        .nav__dropdown:hover .nav__dropdown-menu {
+            opacity: 1;
+            visibility: visible;
+            transform: translateY(0);
+        }
+        .nav__dropdown-item {
+            display: block;
+            padding: 8px 12px;
+            color: var(--zinc-400);
+            text-decoration: none;
+            font-family: var(--font-body);
+            font-size: 13px;
+            border-radius: var(--radius-sm);
+            transition: all 0.15s;
+        }
+        .nav__dropdown-item:hover {
+            color: var(--white);
+            background: var(--zinc-800);
+        }
+        .nav__right { margin-left: auto; display: flex; align-items: center; gap: 16px; }
+        .nav__search {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            background: var(--zinc-800);
+            padding: 6px 10px;
+            border-radius: var(--radius-sm);
+            font-family: var(--font-body);
+            font-size: 12px;
+            color: var(--zinc-500);
+            cursor: pointer;
+        }
+        .nav__search kbd {
+            font-family: var(--font-mono);
+            font-size: 10px;
+            background: var(--zinc-700);
+            padding: 2px 5px;
+            border-radius: 3px;
+            color: var(--zinc-400);
+        }
+        .nav__live {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            font-family: var(--font-mono);
+            font-size: 10px;
+            color: #22c55e;
+            letter-spacing: 0.02em;
+        }
+        .nav__live-dot {
+            width: 6px;
+            height: 6px;
+            background: #22c55e;
+            border-radius: 50%;
+            animation: pulse 2s infinite;
+            box-shadow: 0 0 8px rgba(34, 197, 94, 0.5);
+        }
+        @keyframes pulse {
+            0%, 100% { opacity: 1; transform: scale(1); }
+            50% { opacity: 0.5; transform: scale(0.9); }
+        }
+
+        /* Layout */
+        .layout {
+            display: grid;
+            grid-template-columns: 280px 1fr;
+            min-height: 100vh;
+            padding-top: 48px;
+        }
+
+        /* Sidebar Filters */
+        .sidebar-filters {
+            background: var(--white);
+            border-right: 1px solid var(--zinc-200);
+            padding: 24px 20px;
+            overflow-y: auto;
+            height: calc(100vh - 48px);
+            position: sticky;
+            top: 48px;
+        }
+
+        .sidebar-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 24px;
+        }
+
+        .sidebar-header h1 {
+            font-family: var(--font-display);
+            font-size: 16px;
+            font-weight: 700;
+            letter-spacing: -0.02em;
+        }
+
+        .sidebar-header__badge {
+            font-family: var(--font-mono);
+            font-size: 10px;
+            padding: 4px 8px;
+            background: var(--amber);
+            color: #fff;
+            border-radius: var(--radius-sm);
+        }
+
+        .filter-group {
+            margin-bottom: 24px;
+        }
+
+        .filter-group__header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 12px;
+            cursor: pointer;
+        }
+
+        .filter-group__title {
+            font-family: var(--font-heading);
+            font-size: 11px;
+            font-weight: 600;
+            color: var(--zinc-500);
+            text-transform: uppercase;
+            letter-spacing: 0.04em;
+        }
+
+        .filter-group__toggle {
+            font-size: 10px;
+            color: var(--zinc-500);
+        }
+
+        .filter-options {
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+        }
+
+        .filter-option {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding: 8px 10px;
+            border-radius: var(--radius-sm);
+            cursor: pointer;
+            transition: all 0.15s;
+        }
+
+        .filter-option:hover {
+            background: var(--zinc-100);
+        }
+
+        .filter-option--active {
+            background: var(--zinc-100);
+        }
+
+        .filter-option__checkbox {
+            width: 14px;
+            height: 14px;
+            border: 1px solid var(--zinc-400);
+            border-radius: 3px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .filter-option--active .filter-option__checkbox {
+            background: var(--amber);
+            border-color: var(--amber);
+        }
+
+        .filter-option--active .filter-option__checkbox::after {
+            content: '';
+            width: 8px;
+            height: 8px;
+            background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='3'%3E%3Cpath d='M4.5 12.75l6 6 9-13.5'/%3E%3C/svg%3E");
+            background-size: contain;
+        }
+
+        .filter-option__label {
+            font-family: var(--font-body);
+            font-size: 12px;
+            color: var(--zinc-600);
+            flex: 1;
+        }
+
+        .filter-option--active .filter-option__label {
+            color: var(--black);
+        }
+
+        .filter-option__count {
+            font-family: var(--font-mono);
+            font-size: 10px;
+            color: var(--zinc-500);
+        }
+
+        /* Range Slider */
+        .range-slider {
+            padding: 8px 0;
+        }
+
+        .range-slider__track {
+            height: 4px;
+            background: var(--zinc-200);
+            border-radius: 2px;
+            position: relative;
+        }
+
+        .range-slider__fill {
+            position: absolute;
+            height: 100%;
+            background: var(--amber);
+            border-radius: 2px;
+            left: 10%;
+            right: 30%;
+        }
+
+        .range-slider__labels {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 8px;
+        }
+
+        .range-slider__label {
+            font-family: var(--font-mono);
+            font-size: 10px;
+            color: var(--zinc-500);
+        }
+
+        .sidebar-actions {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+            margin-top: 24px;
+            padding-top: 24px;
+            border-top: 1px solid var(--zinc-200);
+        }
+
+        .btn {
+            font-family: var(--font-display);
+            font-size: 12px;
+            font-weight: 600;
+            padding: 10px 14px;
+            border-radius: var(--radius-md);
+            border: 1px solid var(--zinc-200);
+            background: var(--white);
+            color: var(--black);
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 6px;
+            transition: all 0.15s;
+            width: 100%;
+        }
+
+        .btn:hover {
+            border-color: var(--zinc-400);
+            background: var(--zinc-50);
+        }
+
+        .btn--primary {
+            background: var(--amber);
+            color: #fff;
+            border-color: var(--amber);
+        }
+
+        .btn--primary:hover {
+            background: #c57708;
+        }
+
+        /* EXPORT SPLIT BUTTON */
+        .export-split { display: inline-flex; position: relative; }
+        .export-split__main {
+            display: inline-flex; align-items: center; gap: 6px;
+            padding: 10px 14px; font-family: var(--font-display);
+            font-size: 12px; font-weight: 600; background: transparent;
+            color: var(--black); border: 1px solid var(--zinc-200);
+            border-right: none; border-radius: var(--radius-md) 0 0 var(--radius-md);
+            cursor: pointer; transition: all 0.15s;
+        }
+        .export-split__main:hover { background: var(--zinc-50); border-color: var(--zinc-400); }
+        .export-split__main svg { width: 14px; height: 14px; }
+        .export-split__toggle {
+            display: inline-flex; align-items: center; justify-content: center;
+            padding: 10px 10px; background: transparent;
+            border: 1px solid var(--zinc-200);
+            border-radius: 0 var(--radius-md) var(--radius-md) 0;
+            cursor: pointer; transition: all 0.15s;
+        }
+        .export-split__toggle:hover { background: var(--zinc-50); border-color: var(--zinc-400); }
+        .export-split__toggle svg { width: 12px; height: 12px; transition: transform 0.2s; }
+        .export-split:hover .export-split__toggle svg { transform: rotate(180deg); }
+        .export-split__menu {
+            position: absolute; top: 100%; right: 0; margin-top: 4px;
+            min-width: 160px; background: var(--white);
+            border: 1px solid var(--zinc-200); border-radius: var(--radius-md);
+            box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+            opacity: 0; visibility: hidden; transition: all 0.15s;
+            z-index: 100;
+        }
+        .export-split:hover .export-split__menu { opacity: 1; visibility: visible; }
+        .export-split__item {
+            display: block; padding: 10px 14px;
+            font-family: var(--font-body); font-size: 13px;
+            color: var(--zinc-700); text-decoration: none;
+            transition: background 0.1s;
+        }
+        .export-split__item:hover { background: var(--zinc-50); }
+        .export-split__divider { height: 1px; background: var(--zinc-200); margin: 8px 0; }
+        .export-split__item--advanced { color: var(--amber); font-weight: 500; }
+        body.dark-mode .export-split__main { color: #fafafa; border-color: #3f3f46; }
+        body.dark-mode .export-split__main:hover { background: #27272a; border-color: #52525b; }
+        body.dark-mode .export-split__toggle { border-color: #3f3f46; color: #a1a1aa; }
+        body.dark-mode .export-split__toggle:hover { background: #27272a; border-color: #52525b; }
+        body.dark-mode .export-split__menu { background: #18181b; border-color: #27272a; box-shadow: 0 4px 12px rgba(0,0,0,0.3); }
+        body.dark-mode .export-split__item { color: #a1a1aa; }
+        body.dark-mode .export-split__item:hover { background: #27272a; }
+        body.dark-mode .export-split__divider { background: #27272a; }
+
+        .btn--ghost {
+            background: transparent;
+            border-color: transparent;
+            color: var(--zinc-600);
+        }
+
+        .btn--ghost:hover {
+            color: var(--black);
+            background: var(--zinc-100);
+        }
+
+        /* Main Content */
+        .main {
+            display: flex;
+            flex-direction: column;
+            background: var(--zinc-50);
+        }
+
+        /* Stats Bar */
+        .stats-bar {
+            background: var(--white);
+            border-bottom: 1px solid var(--zinc-200);
+            padding: 16px 24px;
+            display: flex;
+            align-items: center;
+            gap: 48px;
+        }
+
+        .stats-bar__item {
+            display: flex;
+            align-items: baseline;
+            gap: 8px;
+        }
+
+        .stats-bar__value {
+            font-family: var(--font-mono);
+            font-size: 20px;
+            font-weight: 500;
+            color: var(--black);
+        }
+
+        .stats-bar__label {
+            font-family: var(--font-heading);
+            font-size: 11px;
+            color: var(--zinc-500);
+        }
+
+        .stats-bar__change {
+            font-family: var(--font-mono);
+            font-size: 11px;
+            margin-left: 4px;
+        }
+
+        .stats-bar__change--up { color: var(--success-light); }
+        .stats-bar__change--down { color: var(--error-light); }
+
+        .stats-bar__actions {
+            margin-left: auto;
+            display: flex;
+            gap: 8px;
+        }
+
+        .stats-bar__btn {
+            font-family: var(--font-display);
+            font-size: 11px;
+            font-weight: 500;
+            padding: 6px 12px;
+            border-radius: var(--radius-sm);
+            border: 1px solid var(--zinc-200);
+            background: transparent;
+            color: var(--zinc-600);
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            transition: all 0.15s;
+        }
+
+        .stats-bar__btn:hover {
+            border-color: var(--zinc-400);
+            color: var(--black);
+        }
+
+        .stats-bar__btn--active {
+            background: var(--zinc-100);
+            color: var(--black);
+        }
+
+        /* Visualization Area */
+        .viz-area {
+            flex: 1;
+            padding: 24px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        /* Bubble Chart */
+        .bubble-chart {
+            width: 100%;
+            height: 500px;
+            position: relative;
+            background:
+                radial-gradient(circle at 20% 30%, rgba(222, 136, 9, 0.03) 0%, transparent 50%),
+                radial-gradient(circle at 80% 70%, rgba(37, 99, 235, 0.03) 0%, transparent 50%);
+            border: 1px solid var(--zinc-200);
+            border-radius: var(--radius-lg);
+        }
+
+        /* Grid lines */
+        .bubble-chart::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background-image:
+                linear-gradient(to right, var(--zinc-200) 1px, transparent 1px),
+                linear-gradient(to bottom, var(--zinc-200) 1px, transparent 1px);
+            background-size: 80px 80px;
+            opacity: 0.5;
+        }
+
+        .bubble {
+            position: absolute;
+            border-radius: 50%;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: transform 0.2s, box-shadow 0.2s;
+            border: 2px solid rgba(255,255,255,0.1);
+        }
+
+        .bubble:hover {
+            transform: scale(1.08);
+            box-shadow: 0 0 40px rgba(222, 136, 9, 0.3);
+            z-index: 10;
+        }
+
+        .bubble__name {
+            font-family: var(--font-display);
+            font-size: 11px;
+            font-weight: 600;
+            color: #fff;
+            text-shadow: 0 1px 3px rgba(0,0,0,0.5);
+            text-align: center;
+            line-height: 1.2;
+        }
+
+        .bubble__value {
+            font-family: var(--font-mono);
+            font-size: 10px;
+            color: rgba(255,255,255,0.8);
+            margin-top: 2px;
+        }
+
+        /* Quartile colors for bubbles */
+        .bubble--q1 {
+            background: radial-gradient(circle at 30% 30%, #2563eb 0%, #1e40af 100%);
+            box-shadow: 0 4px 20px rgba(59, 130, 246, 0.4);
+        }
+        .bubble--q2 {
+            background: radial-gradient(circle at 30% 30%, #14b8a6 0%, #0d9488 100%);
+            box-shadow: 0 4px 20px rgba(20, 184, 166, 0.4);
+        }
+        .bubble--q3 {
+            background: radial-gradient(circle at 30% 30%, #8b5cf6 0%, #6d28d9 100%);
+            box-shadow: 0 4px 20px rgba(139, 92, 246, 0.3);
+        }
+        .bubble--q4 {
+            background: radial-gradient(circle at 30% 30%, #71717a 0%, #52525b 100%);
+            box-shadow: 0 4px 20px rgba(113, 113, 122, 0.3);
+        }
+
+        /* Axis labels */
+        .axis-label {
+            position: absolute;
+            font-family: var(--font-mono);
+            font-size: 10px;
+            color: var(--zinc-500);
+            text-transform: uppercase;
+            letter-spacing: 0.06em;
+        }
+
+        .axis-label--x {
+            bottom: -24px;
+            left: 50%;
+            transform: translateX(-50%);
+        }
+
+        .axis-label--y {
+            top: 50%;
+            left: -40px;
+            transform: rotate(-90deg) translateX(-50%);
+            transform-origin: center;
+        }
+
+        /* Legend */
+        .chart-legend {
+            display: flex;
+            justify-content: center;
+            gap: 24px;
+            margin-top: 16px;
+        }
+
+        .legend-item {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .legend-item__dot {
+            width: 10px;
+            height: 10px;
+            border-radius: 50%;
+        }
+
+        .legend-item__dot--q1 { background: #2563eb; }
+        .legend-item__dot--q2 { background: #14b8a6; }
+        .legend-item__dot--q3 { background: #8b5cf6; }
+        .legend-item__dot--q4 { background: #71717a; }
+
+        .legend-item__label {
+            font-family: var(--font-mono);
+            font-size: 10px;
+            color: var(--zinc-500);
+        }
+
+        /* Info Panels */
+        .info-panels {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 16px;
+            margin-top: 24px;
+        }
+
+        .info-panel {
+            background: var(--white);
+            border: 1px solid var(--zinc-200);
+            border-radius: var(--radius-md);
+            padding: 20px;
+            box-shadow: var(--shadow-card);
+        }
+
+        .info-panel__header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 16px;
+        }
+
+        .info-panel__title {
+            font-family: var(--font-heading);
+            font-size: 11px;
+            font-weight: 600;
+            color: var(--zinc-500);
+            text-transform: uppercase;
+            letter-spacing: 0.04em;
+        }
+
+        .info-panel__badge {
+            font-family: var(--font-mono);
+            font-size: 10px;
+            padding: 4px 8px;
+            background: var(--zinc-100);
+            color: var(--zinc-600);
+            border-radius: var(--radius-sm);
+        }
+
+        /* Top GPs List */
+        .top-list {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .top-list__item {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .top-list__rank {
+            font-family: var(--font-mono);
+            font-size: 10px;
+            color: var(--zinc-500);
+            width: 16px;
+        }
+
+        .top-list__name {
+            font-family: var(--font-body);
+            font-size: 12px;
+            font-weight: 500;
+            color: var(--black);
+            flex: 1;
+        }
+
+        .top-list__value {
+            font-family: var(--font-mono);
+            font-size: 11px;
+            color: var(--amber);
+        }
+
+        /* Momentum indicators */
+        .momentum-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 12px;
+        }
+
+        .momentum-card {
+            background: var(--zinc-50);
+            border-radius: var(--radius-sm);
+            padding: 12px;
+            text-align: center;
+        }
+
+        .momentum-card__value {
+            font-family: var(--font-mono);
+            font-size: 18px;
+            font-weight: 500;
+        }
+
+        .momentum-card__value--up { color: var(--success-light); }
+        .momentum-card__value--down { color: var(--error-light); }
+        .momentum-card__value--neutral { color: var(--zinc-600); }
+
+        .momentum-card__label {
+            font-family: var(--font-body);
+            font-size: 10px;
+            color: var(--zinc-500);
+            margin-top: 4px;
+        }
+
+        /* Sector breakdown */
+        .sector-bars {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+
+        .sector-bar {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .sector-bar__label {
+            font-family: var(--font-body);
+            font-size: 11px;
+            color: var(--zinc-600);
+            width: 80px;
+            flex-shrink: 0;
+        }
+
+        .sector-bar__track {
+            flex: 1;
+            height: 6px;
+            background: var(--zinc-100);
+            border-radius: 3px;
+            overflow: hidden;
+        }
+
+        .sector-bar__fill {
+            height: 100%;
+            border-radius: 3px;
+        }
+
+        .sector-bar__fill--tech { background: linear-gradient(90deg, #2563eb, #60a5fa); }
+        .sector-bar__fill--healthcare { background: linear-gradient(90deg, #14b8a6, #2dd4bf); }
+        .sector-bar__fill--industrial { background: linear-gradient(90deg, #de8809, #fbbf24); }
+        .sector-bar__fill--consumer { background: linear-gradient(90deg, #8b5cf6, #a78bfa); }
+        .sector-bar__fill--financial { background: linear-gradient(90deg, #ec4899, #f472b6); }
+
+        .sector-bar__value {
+            font-family: var(--font-mono);
+            font-size: 10px;
+            color: var(--zinc-500);
+            width: 32px;
+            text-align: right;
+        }
+
+        /* Export Bar */
+        .export-bar {
+            background: var(--white);
+            border-top: 1px solid var(--zinc-200);
+            padding: 16px 24px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .export-bar__info {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+        }
+
+        .export-bar__count {
+            font-family: var(--font-mono);
+            font-size: 13px;
+            color: var(--black);
+        }
+
+        .export-bar__hint {
+            font-family: var(--font-body);
+            font-size: 12px;
+            color: var(--zinc-500);
+        }
+
+        .export-bar__actions {
+            display: flex;
+            gap: 8px;
+        }
+
+        .export-bar__btn {
+            font-family: var(--font-display);
+            font-size: 12px;
+            font-weight: 600;
+            padding: 10px 20px;
+            border-radius: var(--radius-md);
+            border: 1px solid var(--zinc-200);
+            background: transparent;
+            color: var(--black);
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            transition: all 0.15s;
+        }
+
+        .export-bar__btn:hover {
+            background: var(--zinc-50);
+        }
+
+        .export-bar__btn--primary {
+            background: var(--amber);
+            border-color: var(--amber);
+            color: #fff;
+        }
+
+        .export-bar__btn--primary:hover {
+            background: #c57708;
+        }
+    </style>
+</head>
+<body>
+    <nav class="nav">
+        <a href="../18-about.html" class="nav__logo">
+            <svg width="20" height="20" viewBox="178 338 1642 1342"><path fill="#de8809" d="M 906.06 456.444 C 1013.06 451.54 1181.32 469.192 1254.11 558.102 C 1263.17 569.172 1273.33 585.323 1280.59 597.721 C 1303.68 638.719 1331.94 663.908 1376.37 680.42 C 1450.81 708.245 1530.13 722.363 1608.47 734.013 C 1640.37 738.758 1678.68 741.161 1680.55 781.617 C 1682.28 818.94 1666.7 840.274 1651.09 871.924 C 1647.13 879.969 1646.41 897.064 1643.96 906.027 C 1636.02 941.785 1623.71 976.999 1597.86 1004.02 C 1514.99 1092.43 1369.66 1062.52 1261.44 1067.47 C 1177.38 1071.31 1105.8 1099.03 1048.26 1162.62 C 975.971 1242.5 944.623 1365.11 934.834 1469.96 C 931.731 1503.19 932.387 1535.68 934.046 1568.78 C 749.072 1533.1 572.84 1461.67 415.232 1358.48 C 370.661 1329.69 338.316 1304.85 296.156 1274.37 C 335.621 1218.4 361.471 1177.51 391.974 1115.4 C 411.515 1076.45 437.32 1008.58 446.015 965.709 C 475.097 997.843 505.939 1026.14 539.138 1054.24 C 594.827 1101.38 659.595 1154.5 734.972 1162.02 C 803.743 1168.88 855.234 1119.57 874.18 1056.53 C 912.132 930.268 841.888 812.741 817.225 691.851 C 807.783 640.354 810.272 588.344 815.983 536.639 C 816.595 523.627 817.323 512.64 805.282 504.859 C 789.988 494.975 772.729 507.795 770.081 524.213 C 758.302 600.468 761.668 682.518 783.557 756.797 C 811.036 850.044 876.008 997.824 800.049 1084.21 C 786.591 1099.31 767.596 1108.34 747.382 1109.23 C 674.313 1112.89 577.47 1024.85 526.03 978.874 C 497.367 953.257 432.427 893.408 434.611 854.891 C 439.283 772.504 521.125 670.725 573.131 611.809 C 665.061 507.666 768.967 462.016 906.06 456.444 z M 1146.12 621.366 C 1168.59 618.836 1188.87 634.966 1191.47 657.431 C 1194.06 679.895 1177.99 700.223 1155.53 702.881 C 1132.99 705.55 1112.56 689.399 1109.95 666.844 C 1107.35 644.289 1123.56 623.907 1146.12 621.366 z"/></svg>
+            <span class="nav__logo-text">Firmhound</span>
+        </a>
+        <div class="nav__links">
+            <a href="../02-news-feed.html" class="nav__link">News</a>
+            <div class="nav__dropdown">
+                <button class="nav__dropdown-trigger">
+                    Search
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"<<path d="M6 9l6 6 6-6"/></svg>
+                </button>
+                <div class="nav__dropdown-menu">
+                    <a href="../03-gp-screener.html" class="nav__dropdown-item">GPs</a>
+                    <a href="../04-lp-screener.html" class="nav__dropdown-item">LPs</a>
+                    <a href="../05-fund-screener.html" class="nav__dropdown-item">Funds</a>
+                    <a href="../06-person-screener.html" class="nav__dropdown-item">People</a>
+                </div>
+            </div>
+            <a href="11-watchlists.html" class="nav__link">Watchlists</a>
+            <a href="../15-alerts.html" class="nav__link">Alerts</a>
+            <a href="../17-developer-portal.html" class="nav__link">Developers</a>
+            <a href="../18-about.html" class="nav__link">About</a>
+        </div>
+        <div class="nav__right">
+            <div class="nav__search">
+                <span>Search funds, GPs, LPs...</span>
+                <kbd>/</kbd>
+            </div>
+        </div>
+    </nav>
+
+    <div class="layout">
+        <aside class="sidebar-filters">
+            <div class="sidebar-header">
+                <h1>GP Mapping</h1>
+                <span class="sidebar-header__badge">847 GPs</span>
+            </div>
+
+            <div class="filter-group">
+                <div class="filter-group__header">
+                    <span class="filter-group__title">Asset Class</span>
+                    <span class="filter-group__toggle">-</span>
+                </div>
+                <div class="filter-options">
+                    <div class="filter-option filter-option--active">
+                        <div class="filter-option__checkbox"></div>
+                        <span class="filter-option__label">Private Equity</span>
+                        <span class="filter-option__count">412</span>
+                    </div>
+                    <div class="filter-option">
+                        <div class="filter-option__checkbox"></div>
+                        <span class="filter-option__label">Venture Capital</span>
+                        <span class="filter-option__count">198</span>
+                    </div>
+                    <div class="filter-option">
+                        <div class="filter-option__checkbox"></div>
+                        <span class="filter-option__label">Private Credit</span>
+                        <span class="filter-option__count">143</span>
+                    </div>
+                    <div class="filter-option">
+                        <div class="filter-option__checkbox"></div>
+                        <span class="filter-option__label">Real Estate</span>
+                        <span class="filter-option__count">94</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="filter-group">
+                <div class="filter-group__header">
+                    <span class="filter-group__title">Strategy</span>
+                    <span class="filter-group__toggle">-</span>
+                </div>
+                <div class="filter-options">
+                    <div class="filter-option filter-option--active">
+                        <div class="filter-option__checkbox"></div>
+                        <span class="filter-option__label">Buyout</span>
+                        <span class="filter-option__count">267</span>
+                    </div>
+                    <div class="filter-option">
+                        <div class="filter-option__checkbox"></div>
+                        <span class="filter-option__label">Growth Equity</span>
+                        <span class="filter-option__count">124</span>
+                    </div>
+                    <div class="filter-option">
+                        <div class="filter-option__checkbox"></div>
+                        <span class="filter-option__label">Distressed</span>
+                        <span class="filter-option__count">45</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="filter-group">
+                <div class="filter-group__header">
+                    <span class="filter-group__title">Fund Size</span>
+                    <span class="filter-group__toggle">-</span>
+                </div>
+                <div class="range-slider">
+                    <div class="range-slider__track">
+                        <div class="range-slider__fill"></div>
+                    </div>
+                    <div class="range-slider__labels">
+                        <span class="range-slider__label">$500M</span>
+                        <span class="range-slider__label">$50B+</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="filter-group">
+                <div class="filter-group__header">
+                    <span class="filter-group__title">Geography</span>
+                    <span class="filter-group__toggle">-</span>
+                </div>
+                <div class="filter-options">
+                    <div class="filter-option filter-option--active">
+                        <div class="filter-option__checkbox"></div>
+                        <span class="filter-option__label">North America</span>
+                        <span class="filter-option__count">523</span>
+                    </div>
+                    <div class="filter-option">
+                        <div class="filter-option__checkbox"></div>
+                        <span class="filter-option__label">Europe</span>
+                        <span class="filter-option__count">198</span>
+                    </div>
+                    <div class="filter-option">
+                        <div class="filter-option__checkbox"></div>
+                        <span class="filter-option__label">Asia-Pacific</span>
+                        <span class="filter-option__count">126</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="filter-group">
+                <div class="filter-group__header">
+                    <span class="filter-group__title">Performance</span>
+                    <span class="filter-group__toggle">-</span>
+                </div>
+                <div class="filter-options">
+                    <div class="filter-option">
+                        <div class="filter-option__checkbox"></div>
+                        <span class="filter-option__label">Top Quartile</span>
+                        <span class="filter-option__count">211</span>
+                    </div>
+                    <div class="filter-option">
+                        <div class="filter-option__checkbox"></div>
+                        <span class="filter-option__label">2nd Quartile</span>
+                        <span class="filter-option__count">212</span>
+                    </div>
+                    <div class="filter-option">
+                        <div class="filter-option__checkbox"></div>
+                        <span class="filter-option__label">3rd Quartile</span>
+                        <span class="filter-option__count">212</span>
+                    </div>
+                    <div class="filter-option">
+                        <div class="filter-option__checkbox"></div>
+                        <span class="filter-option__label">4th Quartile</span>
+                        <span class="filter-option__count">212</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="sidebar-actions">
+                <button class="btn btn--primary">Apply Filters</button>
+                <button class="btn btn--ghost">Clear All</button>
+            </div>
+        </aside>
+
+        <main class="main">
+            <div class="stats-bar">
+                <div class="stats-bar__item">
+                    <span class="stats-bar__value">$2.4T</span>
+                    <span class="stats-bar__label">AUM</span>
+                    <span class="stats-bar__change stats-bar__change--up">+12%</span>
+                </div>
+                <div class="stats-bar__item">
+                    <span class="stats-bar__value">847</span>
+                    <span class="stats-bar__label">GPs</span>
+                </div>
+                <div class="stats-bar__item">
+                    <span class="stats-bar__value">1,923</span>
+                    <span class="stats-bar__label">Funds</span>
+                </div>
+                <div class="stats-bar__item">
+                    <span class="stats-bar__value">42%</span>
+                    <span class="stats-bar__label">Top 10 Share</span>
+                </div>
+
+                <div class="stats-bar__actions">
+                    <button class="stats-bar__btn stats-bar__btn--active">Bubble</button>
+                    <button class="stats-bar__btn">Treemap</button>
+                    <button class="stats-bar__btn">Table</button>
+                </div>
+            </div>
+
+            <div class="viz-area">
+                <div class="bubble-chart">
+                    <!-- X axis: Fund Size, Y axis: Performance -->
+                    <span class="axis-label axis-label--x">Fund Size</span>
+                    <span class="axis-label axis-label--y">Performance</span>
+
+                    <!-- Mega caps - top right -->
+                    <div class="bubble bubble--q1" style="width: 120px; height: 120px; left: 70%; top: 12%;">
+                        <span class="bubble__name">Blackstone</span>
+                        <span class="bubble__value">$298B</span>
+                    </div>
+                    <div class="bubble bubble--q1" style="width: 100px; height: 100px; left: 78%; top: 22%;">
+                        <span class="bubble__name">KKR</span>
+                        <span class="bubble__value">$219B</span>
+                    </div>
+                    <div class="bubble bubble--q2" style="width: 95px; height: 95px; left: 65%; top: 28%;">
+                        <span class="bubble__name">Apollo</span>
+                        <span class="bubble__value">$198B</span>
+                    </div>
+
+                    <!-- Large caps -->
+                    <div class="bubble bubble--q1" style="width: 80px; height: 80px; left: 55%; top: 15%;">
+                        <span class="bubble__name">Carlyle</span>
+                        <span class="bubble__value">$156B</span>
+                    </div>
+                    <div class="bubble bubble--q1" style="width: 75px; height: 75px; left: 58%; top: 35%;">
+                        <span class="bubble__name">TPG</span>
+                        <span class="bubble__value">$139B</span>
+                    </div>
+                    <div class="bubble bubble--q1" style="width: 72px; height: 72px; left: 48%; top: 8%;">
+                        <span class="bubble__name">Thoma Bravo</span>
+                        <span class="bubble__value">$130B</span>
+                    </div>
+
+                    <!-- Mid caps -->
+                    <div class="bubble bubble--q1" style="width: 60px; height: 60px; left: 42%; top: 18%;">
+                        <span class="bubble__name">Vista</span>
+                        <span class="bubble__value">$96B</span>
+                    </div>
+                    <div class="bubble bubble--q2" style="width: 58px; height: 58px; left: 38%; top: 32%;">
+                        <span class="bubble__name">Silver Lake</span>
+                        <span class="bubble__value">$88B</span>
+                    </div>
+                    <div class="bubble bubble--q2" style="width: 55px; height: 55px; left: 32%; top: 25%;">
+                        <span class="bubble__name">Warburg</span>
+                        <span class="bubble__value">$85B</span>
+                    </div>
+                    <div class="bubble bubble--q3" style="width: 50px; height: 50px; left: 28%; top: 42%;">
+                        <span class="bubble__name">Advent</span>
+                        <span class="bubble__value">$72B</span>
+                    </div>
+
+                    <!-- Smaller players -->
+                    <div class="bubble bubble--q1" style="width: 40px; height: 40px; left: 22%; top: 15%;">
+                        <span class="bubble__name">Hellman</span>
+                    </div>
+                    <div class="bubble bubble--q2" style="width: 38px; height: 38px; left: 18%; top: 28%;">
+                        <span class="bubble__name">TA</span>
+                    </div>
+                    <div class="bubble bubble--q3" style="width: 35px; height: 35px; left: 15%; top: 45%;">
+                        <span class="bubble__name">GTCR</span>
+                    </div>
+                    <div class="bubble bubble--q1" style="width: 42px; height: 42px; left: 25%; top: 55%;">
+                        <span class="bubble__name">Insight</span>
+                    </div>
+                    <div class="bubble bubble--q2" style="width: 36px; height: 36px; left: 35%; top: 52%;">
+                        <span class="bubble__name">Summit</span>
+                    </div>
+
+                    <!-- Long tail -->
+                    <div class="bubble bubble--q3" style="width: 28px; height: 28px; left: 10%; top: 55%;"></div>
+                    <div class="bubble bubble--q4" style="width: 24px; height: 24px; left: 8%; top: 65%;"></div>
+                    <div class="bubble bubble--q4" style="width: 22px; height: 22px; left: 12%; top: 72%;"></div>
+                    <div class="bubble bubble--q3" style="width: 26px; height: 26px; left: 18%; top: 68%;"></div>
+                    <div class="bubble bubble--q4" style="width: 20px; height: 20px; left: 22%; top: 75%;"></div>
+                    <div class="bubble bubble--q3" style="width: 30px; height: 30px; left: 30%; top: 68%;"></div>
+                    <div class="bubble bubble--q4" style="width: 18px; height: 18px; left: 38%; top: 72%;"></div>
+                    <div class="bubble bubble--q4" style="width: 16px; height: 16px; left: 45%; top: 78%;"></div>
+                </div>
+
+                <div class="chart-legend">
+                    <div class="legend-item">
+                        <div class="legend-item__dot legend-item__dot--q1"></div>
+                        <span class="legend-item__label">Top Quartile</span>
+                    </div>
+                    <div class="legend-item">
+                        <div class="legend-item__dot legend-item__dot--q2"></div>
+                        <span class="legend-item__label">2nd Quartile</span>
+                    </div>
+                    <div class="legend-item">
+                        <div class="legend-item__dot legend-item__dot--q3"></div>
+                        <span class="legend-item__label">3rd Quartile</span>
+                    </div>
+                    <div class="legend-item">
+                        <div class="legend-item__dot legend-item__dot--q4"></div>
+                        <span class="legend-item__label">4th Quartile</span>
+                    </div>
+                </div>
+
+                <div class="info-panels">
+                    <div class="info-panel">
+                        <div class="info-panel__header">
+                            <span class="info-panel__title">Top by AUM</span>
+                            <span class="info-panel__badge">Top 5</span>
+                        </div>
+                        <div class="top-list">
+                            <div class="top-list__item">
+                                <span class="top-list__rank">1</span>
+                                <span class="top-list__name">Blackstone</span>
+                                <span class="top-list__value">$298B</span>
+                            </div>
+                            <div class="top-list__item">
+                                <span class="top-list__rank">2</span>
+                                <span class="top-list__name">KKR</span>
+                                <span class="top-list__value">$219B</span>
+                            </div>
+                            <div class="top-list__item">
+                                <span class="top-list__rank">3</span>
+                                <span class="top-list__name">Apollo</span>
+                                <span class="top-list__value">$198B</span>
+                            </div>
+                            <div class="top-list__item">
+                                <span class="top-list__rank">4</span>
+                                <span class="top-list__name">Carlyle</span>
+                                <span class="top-list__value">$156B</span>
+                            </div>
+                            <div class="top-list__item">
+                                <span class="top-list__rank">5</span>
+                                <span class="top-list__name">TPG</span>
+                                <span class="top-list__value">$139B</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="info-panel">
+                        <div class="info-panel__header">
+                            <span class="info-panel__title">Momentum</span>
+                            <span class="info-panel__badge">TTM</span>
+                        </div>
+                        <div class="momentum-grid">
+                            <div class="momentum-card">
+                                <div class="momentum-card__value momentum-card__value--up">+67</div>
+                                <div class="momentum-card__label">New GPs</div>
+                            </div>
+                            <div class="momentum-card">
+                                <div class="momentum-card__value momentum-card__value--down">-12</div>
+                                <div class="momentum-card__label">Exits</div>
+                            </div>
+                            <div class="momentum-card">
+                                <div class="momentum-card__value momentum-card__value--up">+12%</div>
+                                <div class="momentum-card__label">Fundraising</div>
+                            </div>
+                            <div class="momentum-card">
+                                <div class="momentum-card__value momentum-card__value--neutral">$1.2B</div>
+                                <div class="momentum-card__label">Avg Size</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="info-panel">
+                        <div class="info-panel__header">
+                            <span class="info-panel__title">Sector Mix</span>
+                            <span class="info-panel__badge">By AUM</span>
+                        </div>
+                        <div class="sector-bars">
+                            <div class="sector-bar">
+                                <span class="sector-bar__label">Technology</span>
+                                <div class="sector-bar__track">
+                                    <div class="sector-bar__fill sector-bar__fill--tech" style="width: 38%"></div>
+                                </div>
+                                <span class="sector-bar__value">38%</span>
+                            </div>
+                            <div class="sector-bar">
+                                <span class="sector-bar__label">Healthcare</span>
+                                <div class="sector-bar__track">
+                                    <div class="sector-bar__fill sector-bar__fill--healthcare" style="width: 24%"></div>
+                                </div>
+                                <span class="sector-bar__value">24%</span>
+                            </div>
+                            <div class="sector-bar">
+                                <span class="sector-bar__label">Industrial</span>
+                                <div class="sector-bar__track">
+                                    <div class="sector-bar__fill sector-bar__fill--industrial" style="width: 18%"></div>
+                                </div>
+                                <span class="sector-bar__value">18%</span>
+                            </div>
+                            <div class="sector-bar">
+                                <span class="sector-bar__label">Consumer</span>
+                                <div class="sector-bar__track">
+                                    <div class="sector-bar__fill sector-bar__fill--consumer" style="width: 12%"></div>
+                                </div>
+                                <span class="sector-bar__value">12%</span>
+                            </div>
+                            <div class="sector-bar">
+                                <span class="sector-bar__label">Financial</span>
+                                <div class="sector-bar__track">
+                                    <div class="sector-bar__fill sector-bar__fill--financial" style="width: 8%"></div>
+                                </div>
+                                <span class="sector-bar__value">8%</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="export-bar">
+                <div class="export-bar__info">
+                    <span class="export-bar__count">847 GPs in current view</span>
+                    <span class="export-bar__hint">Click any bubble for GP details</span>
+                </div>
+                <div class="export-bar__actions">
+                    <div class="export-split">
+                        <button class="export-split__main">
+                            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"<<path stroke-linecap="round" stroke-linejoin="round" d="M3 16.5v2.25A2.25 2.25 0 005.25 21h13.5A2.25 2.25 0 0021 18.75V16.5M16.5 12L12 16.5m0 0L7.5 12m4.5 4.5V3"/></svg>
+                            CSV
+                        </button>
+                        <button class="export-split__toggle">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"<<path d="M6 9l6 6 6-6"/></svg>
+                        </button>
+                        <div class="export-split__menu">
+                            <a href="#" class="export-split__item">Excel (.xlsx)</a>
+                            <a href="#" class="export-split__item">PDF Report</a>
+                            <a href="#" class="export-split__item">JSON</a>
+                            <div class="export-split__divider"></div>
+                            <a href="../14-data-export.html" class="export-split__item export-split__item--advanced">Advanced →</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <footer style="background: #09090b; padding: 32px 24px;">
+        <div style="max-width: 1200px; margin: 0 auto; display: flex; align-items: center; justify-content: space-between;">
+            <div style="display: flex; align-items: center; gap: 24px;">
+                <div style="display: flex; align-items: center; gap: 6px;">
+                    <svg width="18" height="18" viewBox="178 338 1642 1342"><path fill="#71717a" d="M 906.06 456.444 C 1013.06 451.54 1181.32 469.192 1254.11 558.102 C 1263.17 569.172 1273.33 585.323 1280.59 597.721 C 1303.68 638.719 1331.94 663.908 1376.37 680.42 C 1450.81 708.245 1530.13 722.363 1608.47 734.013 C 1640.37 738.758 1678.68 741.161 1680.55 781.617 C 1682.28 818.94 1666.7 840.274 1651.09 871.924 C 1647.13 879.969 1646.41 897.064 1643.96 906.027 C 1636.02 941.785 1623.71 976.999 1597.86 1004.02 C 1514.99 1092.43 1369.66 1062.52 1261.44 1067.47 C 1177.38 1071.31 1105.8 1099.03 1048.26 1162.62 C 975.971 1242.5 944.623 1365.11 934.834 1469.96 C 931.731 1503.19 932.387 1535.68 934.046 1568.78 C 749.072 1533.1 572.84 1461.67 415.232 1358.48 C 370.661 1329.69 338.316 1304.85 296.156 1274.37 C 335.621 1218.4 361.471 1177.51 391.974 1115.4 C 411.515 1076.45 437.32 1008.58 446.015 965.709 C 475.097 997.843 505.939 1026.14 539.138 1054.24 C 594.827 1101.38 659.595 1154.5 734.972 1162.02 C 803.743 1168.88 855.234 1119.57 874.18 1056.53 C 912.132 930.268 841.888 812.741 817.225 691.851 C 807.783 640.354 810.272 588.344 815.983 536.639 C 816.595 523.627 817.323 512.64 805.282 504.859 C 789.988 494.975 772.729 507.795 770.081 524.213 C 758.302 600.468 761.668 682.518 783.557 756.797 C 811.036 850.044 876.008 997.824 800.049 1084.21 C 786.591 1099.31 767.596 1108.34 747.382 1109.23 C 674.313 1112.89 577.47 1024.85 526.03 978.874 C 497.367 953.257 432.427 893.408 434.611 854.891 C 439.283 772.504 521.125 670.725 573.131 611.809 C 665.061 507.666 768.967 462.016 906.06 456.444 z M 1146.12 621.366 C 1168.59 618.836 1188.87 634.966 1191.47 657.431 C 1194.06 679.895 1177.99 700.223 1155.53 702.881 C 1132.99 705.55 1112.56 689.399 1109.95 666.844 C 1107.35 644.289 1123.56 623.907 1146.12 621.366 z"/></svg>
+                    <span style="font-family: 'Plus Jakarta Sans'; font-size: 14px; font-weight: 600; color: #71717a;">Firmhound</span>
+                </div>
+                <span style="font-family: 'Geist Mono'; font-size: 11px; color: #52525b;">2026</span>
+            </div>
+            <div style="display: flex; align-items: center; gap: 24px;">
+                <a href="#" style="font-family: 'General Sans'; font-size: 13px; color: #71717a; text-decoration: none;">Privacy</a>
+                <a href="#" style="font-family: 'General Sans'; font-size: 13px; color: #71717a; text-decoration: none;">Terms</a>
+                <button onclick="toggleMode()" style="display: flex; align-items: center; gap: 6px; background: transparent; color: #a1a1aa; border: 1px solid #3f3f46; padding: 6px 12px; border-radius: 6px; font-family: 'General Sans'; font-size: 12px; cursor: pointer;">
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"<<path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+                    <span>Dark</span>
+                </button>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        let isDarkMode = false;
+        function toggleMode() {
+            isDarkMode = !isDarkMode;
+            document.body.classList.toggle('dark-mode', isDarkMode);
+            const label = document.querySelector('footer button span');
+            if (label) label.textContent = isDarkMode ? 'Light' : 'Dark';
+        }
+    </script>
+</body>
+</html>

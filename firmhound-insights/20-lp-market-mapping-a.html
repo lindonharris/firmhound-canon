@@ -1,0 +1,1808 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LP Market Mapping | Firmhound</title>
+    <!-- Brand Kit Typography: Plus Jakarta Sans + Satoshi + General Sans + Geist Mono -->
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
+    <link href="https://api.fontshare.com/v2/css?f[]=satoshi@500,600,700&f[]=general-sans@400,500,600&display=swap" rel="stylesheet">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        :root {
+            /* Brand Kit Typography */
+            --font-display: 'Plus Jakarta Sans', sans-serif;
+            --font-heading: 'Satoshi', sans-serif;
+            --font-body: 'General Sans', sans-serif;
+            --font-mono: 'Geist Mono', monospace;
+
+            /* Brand Kit Colors - Primary */
+            --amber: #de8809;
+            --amber-subtle: rgba(222, 136, 9, 0.15);
+            --black: #09090b;
+            --white: #ffffff;
+
+            /* Brand Kit Colors - Zinc Scale */
+            --zinc-50: #fafafa;
+            --zinc-100: #f4f4f5;
+            --zinc-200: #e4e4e7;
+            --zinc-400: #a1a1aa;
+            --zinc-500: #71717a;
+            --zinc-600: #52525b;
+            --zinc-700: #3f3f46;
+            --zinc-800: #27272a;
+            --zinc-900: #18181b;
+            --zinc-950: #09090b;
+            --zinc-1000: #0f0f11;
+
+            /* Brand Kit Colors - Semantic */
+            --link: #2563eb;
+            --link-dark: #60a5fa;
+            --success: #16a34a;
+            --success-bg: rgba(34, 197, 94, 0.15);
+            --warning: #ca8a04;
+            --warning-bg: rgba(234, 179, 8, 0.15);
+            --error: #dc2626;
+            --error-bg: rgba(239, 68, 68, 0.15);
+
+            /* LP Type Colors */
+            --color-pension: #2563eb;
+            --color-swf: #14b8a6;
+            --color-endowment: #8b5cf6;
+            --color-foundation: #de8809;
+            --color-insurance: #ec4899;
+            --color-family: #10b981;
+
+            /* Brand Kit Shadows */
+            --shadow-card: 0 1px 3px rgba(0,0,0,0.1);
+            --shadow-elevated: 0 4px 12px rgba(0,0,0,0.08);
+
+            /* Brand Kit Radius */
+            --radius-sm: 4px;
+            --radius-md: 6px;
+            --radius-lg: 8px;
+
+            /* Light mode defaults */
+            --bg-page: var(--zinc-100);
+            --bg-card: #ffffff;
+            --bg-subtle: var(--zinc-50);
+            --border: var(--zinc-200);
+            --border-strong: var(--zinc-300);
+            --text-primary: var(--zinc-950);
+            --text-secondary: var(--zinc-600);
+            --text-muted: var(--zinc-500);
+        }
+
+        /* ======================================================================
+           DARK MODE - Beautiful Edition (Brand Kit Standard)
+           ====================================================================== */
+        body.dark-mode {
+            --bg-page: var(--zinc-1000);
+            --bg-card: var(--zinc-900);
+            --bg-subtle: var(--zinc-800);
+            --border: #27272a;
+            --border-strong: #3f3f46;
+            --text-primary: #fafafa;
+            --text-secondary: #a1a1aa;
+            --text-muted: #71717a;
+        }
+
+        /* Smooth transitions for mode switching */
+        body, .page-header, .stats-strip, .capital-section, .sidebar, .table-section,
+        .allocation-card, .top-story, .sidebar-section, .timeline-item, h1, h2, h3, h4, p, span, input {
+            transition: background 0.3s ease, color 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        /* Page background */
+        body.dark-mode { background: #0f0f11; color: #fafafa; }
+
+        /* Page Header */
+        body.dark-mode .page-header {
+            background: var(--zinc-900);
+            border-color: #27272a;
+        }
+        body.dark-mode .page-header__title h1 { color: #fafafa; }
+        body.dark-mode .page-header__tabs { background: var(--zinc-800); }
+        body.dark-mode .page-header__tab { color: #71717a; }
+        body.dark-mode .page-header__tab--active {
+            background: var(--zinc-700);
+            color: #fafafa;
+        }
+
+        /* Filter buttons */
+        body.dark-mode .filter-btn {
+            background: var(--zinc-800);
+            border-color: #3f3f46;
+            color: #a1a1aa;
+        }
+        body.dark-mode .filter-btn:hover {
+            color: #fafafa;
+            border-color: #52525b;
+        }
+        body.dark-mode .filter-btn--active {
+            background: rgba(222, 136, 9, 0.15);
+            border-color: var(--amber);
+            color: var(--amber);
+        }
+
+        /* Buttons */
+        body.dark-mode .btn {
+            background: transparent;
+            border-color: #3f3f46;
+            color: #fafafa;
+        }
+        body.dark-mode .btn:hover {
+            background: var(--zinc-800);
+            border-color: #52525b;
+        }
+
+        /* Stats Strip */
+        body.dark-mode .stats-strip {
+            background: var(--zinc-900);
+            border-color: #27272a;
+        }
+        body.dark-mode .stat-item__value { color: #fafafa; }
+        body.dark-mode .stat-item__label { color: #71717a; }
+
+        /* Content Grid */
+        body.dark-mode .content-grid { background: #27272a; }
+
+        /* Capital Section */
+        body.dark-mode .capital-section { background: var(--zinc-900); }
+        body.dark-mode .section-header h2 { color: #71717a; }
+        body.dark-mode .view-toggle { background: var(--zinc-800); }
+        body.dark-mode .view-toggle__btn { color: #71717a; }
+        body.dark-mode .view-toggle__btn--active {
+            background: var(--zinc-700);
+            color: #fafafa;
+        }
+        body.dark-mode .stacked-bar-row__label { color: #a1a1aa; }
+        body.dark-mode .stacked-bar-row__value { color: #fafafa; }
+        body.dark-mode .stacked-bar { background: var(--zinc-700); }
+        body.dark-mode .chart-legend { background: var(--zinc-800); }
+        body.dark-mode .legend-item__label { color: #a1a1aa; }
+        body.dark-mode .legend-item__value { color: #71717a; }
+
+        /* Allocation Cards */
+        body.dark-mode .allocation-card {
+            background: var(--zinc-800);
+            border-color: #3f3f46;
+        }
+        body.dark-mode .allocation-card__title { color: #fafafa; }
+        body.dark-mode .allocation-card__subtitle { color: #71717a; }
+        body.dark-mode .allocation-stat { background: var(--zinc-900); }
+        body.dark-mode .allocation-stat__value { color: #fafafa; }
+        body.dark-mode .allocation-stat__label { color: #71717a; }
+
+        /* Sidebar */
+        body.dark-mode .sidebar { background: var(--zinc-900); }
+        body.dark-mode .sidebar-section { border-color: #27272a; }
+        body.dark-mode .sidebar-section__title { color: #71717a; }
+
+        /* Top Allocators */
+        body.dark-mode .allocator-item {
+            background: var(--zinc-800);
+        }
+        body.dark-mode .allocator-item:hover { background: #1f1f23; }
+        body.dark-mode .allocator-item__rank { color: #71717a; }
+        body.dark-mode .allocator-item__name { color: #fafafa; }
+        body.dark-mode .allocator-item__meta { color: #71717a; }
+        body.dark-mode .allocator-item__value { color: var(--amber); }
+
+        /* Deployment Signals */
+        body.dark-mode .deployment-signal { background: var(--zinc-800); }
+        body.dark-mode .deployment-signal__label { color: #fafafa; }
+        body.dark-mode .deployment-signal__detail { color: #71717a; }
+
+        /* GP Relationships */
+        body.dark-mode .gp-row__name { color: var(--link-dark); }
+        body.dark-mode .gp-row__bar { background: var(--zinc-700); }
+        body.dark-mode .gp-row__value { color: #71717a; }
+
+        /* Table Section */
+        body.dark-mode .table-section {
+            background: var(--zinc-900);
+            border-color: #27272a;
+        }
+        body.dark-mode .table-header {
+            border-color: #27272a;
+        }
+        body.dark-mode .table-header__title { color: #fafafa; }
+        body.dark-mode .table-header__count { color: #71717a; }
+        body.dark-mode .data-table th {
+            background: var(--zinc-800);
+            border-color: #27272a;
+            color: #71717a;
+        }
+        body.dark-mode .data-table td {
+            border-color: #27272a;
+            color: #e4e4e7;
+        }
+        body.dark-mode .data-table td:first-child { color: var(--link-dark); }
+        body.dark-mode .data-table tr:hover td { background: #1f1f23; }
+
+        /* Pagination */
+        body.dark-mode .pagination {
+            background: var(--zinc-800);
+            border-color: #27272a;
+        }
+        body.dark-mode .pagination__info { color: #71717a; }
+        body.dark-mode .pagination__btn {
+            background: var(--zinc-900);
+            border-color: #3f3f46;
+            color: #a1a1aa;
+        }
+        body.dark-mode .pagination__btn:hover { border-color: #52525b; }
+        body.dark-mode .pagination__btn--active {
+            background: var(--amber);
+            border-color: var(--amber);
+            color: #ffffff;
+        }
+
+        body {
+            font-family: var(--font-body);
+            background: var(--bg-page);
+            color: var(--text-primary);
+            line-height: 1.5;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        /* ======================================================================
+           NAVIGATION - Brand Kit: Always dark, 48px height, Plus Jakarta Sans logo
+           ====================================================================== */
+        .nav {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 48px;
+            background: var(--black);
+            display: flex;
+            align-items: center;
+            padding: 0 24px;
+            z-index: 100;
+            border-bottom: 1px solid var(--zinc-800);
+        }
+        .nav__logo {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            text-decoration: none;
+            margin-right: 32px;
+        }
+        .nav__logo-text {
+            font-family: var(--font-display);
+            font-weight: 700;
+            font-size: 15px;
+            color: var(--white);
+            letter-spacing: -0.01em;
+        }
+        .nav__links { display: flex; gap: 4px; }
+        .nav__link {
+            color: var(--zinc-400);
+            text-decoration: none;
+            font-family: var(--font-body);
+            font-size: 13px;
+            font-weight: 500;
+            padding: 6px 12px;
+            border-radius: var(--radius-sm);
+            transition: all 0.15s;
+        }
+        .nav__link:hover { color: var(--white); background: var(--zinc-800); }
+        .nav__link--active { color: var(--white); }
+
+        /* Dropdown */
+        .nav__dropdown { position: relative; }
+        .nav__dropdown-trigger {
+            display: flex;
+            align-items: center;
+            gap: 4px;
+            color: var(--zinc-400);
+            font-family: var(--font-body);
+            font-size: 13px;
+            font-weight: 500;
+            padding: 6px 12px;
+            border-radius: var(--radius-sm);
+            transition: all 0.15s;
+            cursor: pointer;
+            background: none;
+            border: none;
+        }
+        .nav__dropdown-trigger:hover { color: var(--white); background: var(--zinc-800); }
+        .nav__dropdown-trigger svg {
+            width: 12px;
+            height: 12px;
+            transition: transform 0.15s;
+        }
+        .nav__dropdown:hover .nav__dropdown-trigger svg { transform: rotate(180deg); }
+        .nav__dropdown-menu {
+            position: absolute;
+            top: 100%;
+            left: 0;
+            margin-top: 4px;
+            background: var(--zinc-900);
+            border: 1px solid var(--zinc-800);
+            border-radius: var(--radius-lg);
+            padding: 6px;
+            min-width: 160px;
+            opacity: 0;
+            visibility: hidden;
+            transform: translateY(-8px);
+            transition: all 0.15s;
+            box-shadow: 0 8px 24px rgba(0,0,0,0.4);
+        }
+        .nav__dropdown:hover .nav__dropdown-menu {
+            opacity: 1;
+            visibility: visible;
+            transform: translateY(0);
+        }
+        .nav__dropdown-item {
+            display: block;
+            padding: 8px 12px;
+            color: var(--zinc-400);
+            text-decoration: none;
+            font-family: var(--font-body);
+            font-size: 13px;
+            border-radius: var(--radius-sm);
+            transition: all 0.15s;
+        }
+        .nav__dropdown-item:hover {
+            color: var(--white);
+            background: var(--zinc-800);
+        }
+
+        .nav__right { margin-left: auto; display: flex; align-items: center; gap: 16px; }
+        .nav__search {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            background: var(--zinc-800);
+            padding: 6px 10px;
+            border-radius: var(--radius-sm);
+            font-family: var(--font-body);
+            font-size: 12px;
+            color: var(--zinc-500);
+        }
+        .nav__search kbd {
+            font-family: var(--font-mono);
+            font-size: 10px;
+            background: var(--zinc-700);
+            padding: 2px 5px;
+            border-radius: 3px;
+            color: var(--zinc-400);
+        }
+        .nav__live {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            font-family: var(--font-mono);
+            font-size: 10px;
+            color: #22c55e;
+            letter-spacing: 0.02em;
+        }
+        .nav__live-dot {
+            width: 6px;
+            height: 6px;
+            background: #22c55e;
+            border-radius: 50%;
+            animation: pulse 2s infinite;
+            box-shadow: 0 0 8px rgba(34, 197, 94, 0.5);
+        }
+        @keyframes pulse {
+            0%, 100% { opacity: 1; transform: scale(1); }
+            50% { opacity: 0.5; transform: scale(0.9); }
+        }
+
+        /* Page Header */
+        .page-header {
+            position: fixed;
+            top: 48px;
+            left: 0;
+            right: 0;
+            background: var(--bg-card);
+            border-bottom: 1px solid var(--border);
+            padding: 16px 24px;
+            z-index: 90;
+        }
+
+        .page-header__top {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 16px;
+        }
+
+        .page-header__title {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+        }
+
+        .page-header__title h1 {
+            font-family: var(--font-display);
+            font-size: 20px;
+            font-weight: 700;
+            letter-spacing: -0.02em;
+        }
+
+        .page-header__tabs {
+            display: flex;
+            gap: 4px;
+            background: var(--bg-subtle);
+            padding: 3px;
+            border-radius: var(--radius-sm);
+        }
+
+        .page-header__tab {
+            font-family: var(--font-display);
+            font-size: 12px;
+            font-weight: 500;
+            padding: 6px 14px;
+            border-radius: 3px;
+            border: none;
+            background: transparent;
+            color: var(--text-muted);
+            cursor: pointer;
+            transition: all 0.15s;
+        }
+
+        .page-header__tab--active {
+            background: var(--bg-card);
+            color: var(--text-primary);
+            box-shadow: 0 1px 2px rgba(0,0,0,0.05);
+        }
+
+        .page-header__actions {
+            display: flex;
+            gap: 8px;
+        }
+
+        .btn {
+            font-family: var(--font-display);
+            font-size: 12px;
+            font-weight: 600;
+            padding: 8px 14px;
+            border-radius: var(--radius-md);
+            border: 1px solid var(--border);
+            background: var(--bg-card);
+            color: var(--text-primary);
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            transition: all 0.15s;
+        }
+
+        .btn:hover {
+            border-color: var(--border-strong);
+            background: var(--bg-subtle);
+        }
+
+        .btn--primary {
+            background: var(--amber);
+            color: #fff;
+            border-color: var(--amber);
+        }
+
+        .btn--primary:hover {
+            background: #c77808;
+        }
+
+        /* EXPORT SPLIT BUTTON */
+        .export-split { display: inline-flex; position: relative; }
+        .export-split__main {
+            display: inline-flex; align-items: center; gap: 6px;
+            padding: 8px 14px; font-family: var(--font-display);
+            font-size: 12px; font-weight: 600; background: var(--amber);
+            color: #fff; border: 1px solid var(--amber);
+            border-right: none; border-radius: var(--radius-sm) 0 0 var(--radius-sm);
+            cursor: pointer; transition: all 0.15s;
+        }
+        .export-split__main:hover { background: #c77808; }
+        .export-split__main svg { width: 14px; height: 14px; }
+        .export-split__toggle {
+            display: inline-flex; align-items: center; justify-content: center;
+            padding: 8px 10px; background: var(--amber);
+            border: 1px solid var(--amber);
+            border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+            cursor: pointer; transition: all 0.15s; color: #fff;
+        }
+        .export-split__toggle:hover { background: #c77808; }
+        .export-split__toggle svg { width: 12px; height: 12px; transition: transform 0.2s; }
+        .export-split:hover .export-split__toggle svg { transform: rotate(180deg); }
+        .export-split__menu {
+            position: absolute; top: 100%; right: 0; margin-top: 4px;
+            min-width: 160px; background: var(--bg-card);
+            border: 1px solid var(--border); border-radius: var(--radius-sm);
+            box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+            opacity: 0; visibility: hidden; transition: all 0.15s;
+            z-index: 100;
+        }
+        .export-split:hover .export-split__menu { opacity: 1; visibility: visible; }
+        .export-split__item {
+            display: block; padding: 10px 14px;
+            font-family: var(--font-body); font-size: 13px;
+            color: var(--text-secondary); text-decoration: none;
+            transition: background 0.1s;
+        }
+        .export-split__item:hover { background: var(--bg-subtle); }
+        .export-split__divider { height: 1px; background: var(--border); margin: 8px 0; }
+        .export-split__item--advanced { color: var(--amber); font-weight: 500; }
+        body.dark-mode .export-split__menu { background: var(--zinc-800); border-color: #3f3f46; box-shadow: 0 4px 12px rgba(0,0,0,0.3); }
+        body.dark-mode .export-split__item { color: #a1a1aa; }
+        body.dark-mode .export-split__item:hover { background: var(--zinc-700); }
+        body.dark-mode .export-split__divider { background: #3f3f46; }
+
+        /* Filter Bar */
+        .filter-bar {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            flex-wrap: wrap;
+        }
+
+        .filter-btn {
+            font-family: var(--font-display);
+            font-size: 12px;
+            font-weight: 500;
+            padding: 6px 12px;
+            border-radius: var(--radius-sm);
+            border: 1px solid var(--border);
+            background: var(--bg-card);
+            color: var(--text-secondary);
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            transition: all 0.15s;
+        }
+
+        .filter-btn:hover {
+            border-color: var(--border-strong);
+            color: var(--text-primary);
+        }
+
+        .filter-btn--active {
+            background: var(--amber-subtle);
+            color: var(--amber);
+            border-color: var(--amber);
+        }
+
+        .filter-btn svg {
+            width: 12px;
+            height: 12px;
+        }
+
+        .filter-divider {
+            width: 1px;
+            height: 24px;
+            background: var(--border);
+            margin: 0 4px;
+        }
+
+        .active-filters {
+            display: flex;
+            gap: 6px;
+            margin-left: 8px;
+        }
+
+        .filter-chip {
+            font-family: var(--font-mono);
+            font-size: 10px;
+            padding: 4px 8px;
+            border-radius: var(--radius-sm);
+            background: var(--amber);
+            color: #fff;
+            display: flex;
+            align-items: center;
+            gap: 4px;
+            cursor: pointer;
+        }
+
+        /* Main Content */
+        .main {
+            padding-top: 170px;
+            min-height: 100vh;
+        }
+
+        /* Stats Strip */
+        .stats-strip {
+            background: var(--bg-card);
+            border-bottom: 1px solid var(--border);
+            padding: 20px 24px;
+            display: flex;
+            justify-content: center;
+            gap: 80px;
+        }
+
+        .stat-item {
+            text-align: center;
+        }
+
+        .stat-item__value {
+            font-family: var(--font-mono);
+            font-size: 24px;
+            font-weight: 500;
+            color: var(--text-primary);
+            letter-spacing: -0.02em;
+        }
+
+        .stat-item__label {
+            font-family: var(--font-display);
+            font-size: 11px;
+            font-weight: 500;
+            color: var(--text-muted);
+            text-transform: uppercase;
+            letter-spacing: 0.04em;
+            margin-top: 4px;
+        }
+
+        .stat-item__change {
+            font-family: var(--font-mono);
+            font-size: 10px;
+            margin-top: 4px;
+        }
+
+        .stat-item__change--up { color: #16a34a; }
+        body.dark-mode .stat-item__change--up { color: #4ade80; }
+        .stat-item__change--down { color: #dc2626; }
+        body.dark-mode .stat-item__change--down { color: #f87171; }
+
+        /* Content Grid */
+        .content-grid {
+            display: grid;
+            grid-template-columns: 1fr 340px;
+            gap: 2px;
+            background: var(--border);
+        }
+
+        /* Capital Distribution Section */
+        .capital-section {
+            background: var(--bg-card);
+            padding: 24px;
+        }
+
+        .section-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 20px;
+        }
+
+        .section-header h2 {
+            font-family: var(--font-display);
+            font-size: 13px;
+            font-weight: 600;
+            color: var(--text-secondary);
+            text-transform: uppercase;
+            letter-spacing: 0.04em;
+        }
+
+        .view-toggle {
+            display: flex;
+            gap: 2px;
+            background: var(--bg-subtle);
+            padding: 2px;
+            border-radius: var(--radius-sm);
+        }
+
+        .view-toggle__btn {
+            font-family: var(--font-mono);
+            font-size: 10px;
+            padding: 6px 10px;
+            border: none;
+            background: transparent;
+            color: var(--text-muted);
+            cursor: pointer;
+            border-radius: 3px;
+            transition: all 0.15s;
+        }
+
+        .view-toggle__btn--active {
+            background: var(--bg-card);
+            color: var(--text-primary);
+            box-shadow: 0 1px 2px rgba(0,0,0,0.05);
+        }
+
+        /* Stacked Bar Chart */
+        .stacked-chart {
+            margin-bottom: 32px;
+        }
+
+        .stacked-bar-container {
+            display: flex;
+            flex-direction: column;
+            gap: 16px;
+        }
+
+        .stacked-bar-row {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+        }
+
+        .stacked-bar-row__label {
+            font-family: var(--font-display);
+            font-size: 12px;
+            font-weight: 500;
+            color: var(--text-secondary);
+            width: 100px;
+            flex-shrink: 0;
+        }
+
+        .stacked-bar {
+            flex: 1;
+            height: 40px;
+            display: flex;
+            border-radius: var(--radius-sm);
+            overflow: hidden;
+            background: var(--zinc-200);
+        }
+
+        .stacked-bar__segment {
+            height: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            cursor: pointer;
+            transition: opacity 0.15s;
+        }
+
+        .stacked-bar__segment:hover {
+            opacity: 0.85;
+        }
+
+        .stacked-bar__segment-label {
+            font-family: var(--font-mono);
+            font-size: 10px;
+            color: #fff;
+            font-weight: 500;
+            text-shadow: 0 1px 2px rgba(0,0,0,0.3);
+        }
+
+        .stacked-bar__segment--pension { background: var(--color-pension); }
+        .stacked-bar__segment--swf { background: var(--color-swf); }
+        .stacked-bar__segment--endowment { background: var(--color-endowment); }
+        .stacked-bar__segment--foundation { background: var(--color-foundation); }
+        .stacked-bar__segment--insurance { background: var(--color-insurance); }
+        .stacked-bar__segment--family { background: var(--color-family); }
+
+        .stacked-bar-row__value {
+            font-family: var(--font-mono);
+            font-size: 12px;
+            color: var(--text-primary);
+            width: 60px;
+            text-align: right;
+        }
+
+        /* Legend */
+        .chart-legend {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            padding: 16px;
+            background: var(--bg-subtle);
+            border-radius: var(--radius-md);
+            margin-top: 20px;
+        }
+
+        .legend-item {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            cursor: pointer;
+            transition: opacity 0.15s;
+        }
+
+        .legend-item:hover {
+            opacity: 0.7;
+        }
+
+        .legend-item__color {
+            width: 14px;
+            height: 14px;
+            border-radius: 3px;
+        }
+
+        .legend-item__color--pension { background: var(--color-pension); }
+        .legend-item__color--swf { background: var(--color-swf); }
+        .legend-item__color--endowment { background: var(--color-endowment); }
+        .legend-item__color--foundation { background: var(--color-foundation); }
+        .legend-item__color--insurance { background: var(--color-insurance); }
+        .legend-item__color--family { background: var(--color-family); }
+
+        .legend-item__label {
+            font-family: var(--font-display);
+            font-size: 11px;
+            color: var(--text-secondary);
+        }
+
+        .legend-item__value {
+            font-family: var(--font-mono);
+            font-size: 10px;
+            color: var(--text-muted);
+        }
+
+        /* Allocation Grid */
+        .allocation-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 16px;
+            margin-top: 32px;
+        }
+
+        .allocation-card {
+            background: var(--bg-subtle);
+            border: 1px solid var(--border);
+            border-radius: var(--radius-md);
+            padding: 20px;
+        }
+
+        .allocation-card__header {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 16px;
+        }
+
+        .allocation-card__icon {
+            width: 32px;
+            height: 32px;
+            border-radius: var(--radius-sm);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 14px;
+        }
+
+        .allocation-card__icon--pension { background: rgba(59, 130, 246, 0.1); color: var(--color-pension); }
+        .allocation-card__icon--swf { background: rgba(20, 184, 166, 0.1); color: var(--color-swf); }
+        .allocation-card__icon--endowment { background: rgba(139, 92, 246, 0.1); color: var(--color-endowment); }
+        .allocation-card__icon--foundation { background: rgba(245, 158, 11, 0.1); color: var(--color-foundation); }
+        .allocation-card__icon--insurance { background: rgba(236, 72, 153, 0.1); color: var(--color-insurance); }
+        .allocation-card__icon--family { background: rgba(16, 185, 129, 0.1); color: var(--color-family); }
+
+        .allocation-card__title {
+            font-family: var(--font-display);
+            font-size: 13px;
+            font-weight: 600;
+            color: var(--text-primary);
+        }
+
+        .allocation-card__subtitle {
+            font-family: var(--font-mono);
+            font-size: 10px;
+            color: var(--text-muted);
+        }
+
+        .allocation-card__stats {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 12px;
+        }
+
+        .allocation-stat {
+            text-align: center;
+            padding: 12px 8px;
+            background: var(--bg-card);
+            border-radius: var(--radius-sm);
+        }
+
+        .allocation-stat__value {
+            font-family: var(--font-mono);
+            font-size: 18px;
+            font-weight: 500;
+            color: var(--text-primary);
+        }
+
+        .allocation-stat__label {
+            font-family: var(--font-display);
+            font-size: 10px;
+            color: var(--text-muted);
+            margin-top: 2px;
+        }
+
+        /* Sidebar */
+        .sidebar {
+            background: var(--bg-card);
+            display: flex;
+            flex-direction: column;
+        }
+
+        .sidebar-section {
+            padding: 20px;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .sidebar-section:last-child {
+            border-bottom: none;
+        }
+
+        .sidebar-section__header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 16px;
+        }
+
+        .sidebar-section__title {
+            font-family: var(--font-display);
+            font-size: 11px;
+            font-weight: 600;
+            color: var(--text-muted);
+            text-transform: uppercase;
+            letter-spacing: 0.04em;
+        }
+
+        /* Top Allocators List */
+        .top-allocators {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .allocator-item {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 10px 12px;
+            background: var(--bg-subtle);
+            border-radius: var(--radius-sm);
+            cursor: pointer;
+            transition: all 0.15s;
+        }
+
+        .allocator-item:hover {
+            background: var(--zinc-200);
+        }
+
+        .allocator-item__rank {
+            font-family: var(--font-mono);
+            font-size: 10px;
+            color: var(--text-muted);
+            width: 16px;
+        }
+
+        .allocator-item__type {
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            flex-shrink: 0;
+        }
+
+        .allocator-item__type--pension { background: var(--color-pension); }
+        .allocator-item__type--swf { background: var(--color-swf); }
+        .allocator-item__type--endowment { background: var(--color-endowment); }
+
+        .allocator-item__info {
+            flex: 1;
+            min-width: 0;
+        }
+
+        .allocator-item__name {
+            font-family: var(--font-display);
+            font-size: 12px;
+            font-weight: 600;
+            color: var(--text-primary);
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+
+        .allocator-item__meta {
+            font-family: var(--font-mono);
+            font-size: 10px;
+            color: var(--text-muted);
+        }
+
+        .allocator-item__value {
+            font-family: var(--font-mono);
+            font-size: 11px;
+            color: var(--amber);
+            font-weight: 500;
+        }
+
+        /* Deployment Signals */
+        .deployment-signals {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .deployment-signal {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding: 12px;
+            background: var(--bg-subtle);
+            border-radius: var(--radius-sm);
+        }
+
+        .deployment-signal__indicator {
+            width: 6px;
+            height: 24px;
+            border-radius: 3px;
+        }
+
+        .deployment-signal__indicator--up { background: linear-gradient(180deg, #4ade80 0%, #16a34a 100%); }
+        .deployment-signal__indicator--down { background: linear-gradient(180deg, #f87171 0%, #dc2626 100%); }
+        .deployment-signal__indicator--flat { background: linear-gradient(180deg, #a1a1aa 0%, #71717a 100%); }
+
+        .deployment-signal__content {
+            flex: 1;
+        }
+
+        .deployment-signal__label {
+            font-family: var(--font-display);
+            font-size: 12px;
+            font-weight: 500;
+            color: var(--text-primary);
+        }
+
+        .deployment-signal__detail {
+            font-family: var(--font-body);
+            font-size: 11px;
+            color: var(--text-muted);
+        }
+
+        .deployment-signal__value {
+            font-family: var(--font-mono);
+            font-size: 12px;
+            font-weight: 500;
+        }
+
+        .deployment-signal__value--up { color: #16a34a; }
+        body.dark-mode .deployment-signal__value--up { color: #4ade80; }
+        .deployment-signal__value--down { color: #dc2626; }
+        body.dark-mode .deployment-signal__value--down { color: #f87171; }
+        .deployment-signal__value--flat { color: var(--text-muted); }
+
+        /* GP Relationships */
+        .gp-relationships {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+
+        .gp-row {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .gp-row__name {
+            font-family: var(--font-display);
+            font-size: 12px;
+            color: var(--link);
+            flex: 1;
+        }
+
+        .gp-row__bar {
+            width: 100px;
+            height: 6px;
+            background: var(--zinc-200);
+            border-radius: 3px;
+            overflow: hidden;
+        }
+
+        .gp-row__fill {
+            height: 100%;
+            background: var(--amber);
+            border-radius: 3px;
+        }
+
+        .gp-row__value {
+            font-family: var(--font-mono);
+            font-size: 10px;
+            color: var(--text-muted);
+            width: 32px;
+            text-align: right;
+        }
+
+        /* Table Section */
+        .table-section {
+            background: var(--bg-card);
+            border-top: 1px solid var(--border);
+        }
+
+        .table-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 16px 24px;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .table-header__title {
+            font-family: var(--font-display);
+            font-size: 13px;
+            font-weight: 600;
+            color: var(--text-primary);
+        }
+
+        .table-header__count {
+            font-family: var(--font-mono);
+            font-size: 11px;
+            color: var(--text-muted);
+        }
+
+        .data-table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        .data-table th {
+            font-family: var(--font-display);
+            font-size: 10px;
+            font-weight: 600;
+            color: var(--text-muted);
+            text-transform: uppercase;
+            letter-spacing: 0.04em;
+            padding: 12px 16px;
+            text-align: left;
+            background: var(--bg-subtle);
+            border-bottom: 1px solid var(--border);
+        }
+
+        .data-table td {
+            font-family: var(--font-mono);
+            font-size: 12px;
+            padding: 14px 16px;
+            border-bottom: 1px solid var(--border);
+            color: var(--text-primary);
+        }
+
+        .data-table tr:hover td {
+            background: var(--bg-subtle);
+        }
+
+        .data-table td:first-child {
+            font-family: var(--font-display);
+            font-weight: 600;
+            color: var(--link);
+        }
+
+        .type-badge {
+            font-family: var(--font-mono);
+            font-size: 10px;
+            padding: 3px 8px;
+            border-radius: 3px;
+            font-weight: 500;
+        }
+
+        .type-badge--pension { background: rgba(59, 130, 246, 0.1); color: var(--color-pension); }
+        .type-badge--swf { background: rgba(20, 184, 166, 0.1); color: var(--color-swf); }
+        .type-badge--endowment { background: rgba(139, 92, 246, 0.1); color: var(--color-endowment); }
+        .type-badge--foundation { background: rgba(245, 158, 11, 0.1); color: var(--color-foundation); }
+        .type-badge--insurance { background: rgba(236, 72, 153, 0.1); color: var(--color-insurance); }
+        .type-badge--family { background: rgba(16, 185, 129, 0.1); color: var(--color-family); }
+
+        /* Pagination - Brand Kit: grid 1fr auto 1fr, 10px 16px padding */
+        .pagination {
+            display: grid;
+            grid-template-columns: 1fr auto 1fr;
+            align-items: center;
+            padding: 10px 16px;
+            border-top: 1px solid var(--border);
+            background: var(--bg-subtle);
+        }
+
+        .pagination__info {
+            font-family: var(--font-mono);
+            font-size: 11px;
+            color: var(--text-muted);
+        }
+
+        .pagination__controls {
+            display: flex;
+            gap: 4px;
+        }
+
+        .pagination__btn {
+            font-family: var(--font-mono);
+            font-size: 11px;
+            width: 32px;
+            height: 32px;
+            border: 1px solid var(--border);
+            border-radius: var(--radius-sm);
+            background: var(--bg-card);
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.15s;
+        }
+
+        .pagination__btn:hover {
+            border-color: var(--border-strong);
+        }
+
+        .pagination__btn--active {
+            background: var(--amber);
+            color: #fff;
+            border-color: var(--amber);
+        }
+
+        .pagination__export {
+            justify-self: end;
+            display: flex;
+            gap: 8px;
+        }
+    </style>
+</head>
+<body>
+    <nav class="nav">
+        <a href="../18-about.html" class="nav__logo">
+            <svg width="20" height="20" viewBox="178 338 1642 1342"><path fill="#de8809" d="M 906.06 456.444 C 1013.06 451.54 1181.32 469.192 1254.11 558.102 C 1263.17 569.172 1273.33 585.323 1280.59 597.721 C 1303.68 638.719 1331.94 663.908 1376.37 680.42 C 1450.81 708.245 1530.13 722.363 1608.47 734.013 C 1640.37 738.758 1678.68 741.161 1680.55 781.617 C 1682.28 818.94 1666.7 840.274 1651.09 871.924 C 1647.13 879.969 1646.41 897.064 1643.96 906.027 C 1636.02 941.785 1623.71 976.999 1597.86 1004.02 C 1514.99 1092.43 1369.66 1062.52 1261.44 1067.47 C 1177.38 1071.31 1105.8 1099.03 1048.26 1162.62 C 975.971 1242.5 944.623 1365.11 934.834 1469.96 C 931.731 1503.19 932.387 1535.68 934.046 1568.78 C 749.072 1533.1 572.84 1461.67 415.232 1358.48 C 370.661 1329.69 338.316 1304.85 296.156 1274.37 C 335.621 1218.4 361.471 1177.51 391.974 1115.4 C 411.515 1076.45 437.32 1008.58 446.015 965.709 C 475.097 997.843 505.939 1026.14 539.138 1054.24 C 594.827 1101.38 659.595 1154.5 734.972 1162.02 C 803.743 1168.88 855.234 1119.57 874.18 1056.53 C 912.132 930.268 841.888 812.741 817.225 691.851 C 807.783 640.354 810.272 588.344 815.983 536.639 C 816.595 523.627 817.323 512.64 805.282 504.859 C 789.988 494.975 772.729 507.795 770.081 524.213 C 758.302 600.468 761.668 682.518 783.557 756.797 C 811.036 850.044 876.008 997.824 800.049 1084.21 C 786.591 1099.31 767.596 1108.34 747.382 1109.23 C 674.313 1112.89 577.47 1024.85 526.03 978.874 C 497.367 953.257 432.427 893.408 434.611 854.891 C 439.283 772.504 521.125 670.725 573.131 611.809 C 665.061 507.666 768.967 462.016 906.06 456.444 z M 1146.12 621.366 C 1168.59 618.836 1188.87 634.966 1191.47 657.431 C 1194.06 679.895 1177.99 700.223 1155.53 702.881 C 1132.99 705.55 1112.56 689.399 1109.95 666.844 C 1107.35 644.289 1123.56 623.907 1146.12 621.366 z"/></svg>
+            <span class="nav__logo-text">Firmhound</span>
+        </a>
+        <div class="nav__links">
+            <a href="../02-news-feed.html" class="nav__link">News</a>
+            <div class="nav__dropdown">
+                <button class="nav__dropdown-trigger">
+                    Search
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"<<path d="M6 9l6 6 6-6"/></svg>
+                </button>
+                <div class="nav__dropdown-menu">
+                    <a href="../03-gp-screener.html" class="nav__dropdown-item">GPs</a>
+                    <a href="../04-lp-screener.html" class="nav__dropdown-item">LPs</a>
+                    <a href="../05-fund-screener.html" class="nav__dropdown-item">Funds</a>
+                    <a href="../06-person-screener.html" class="nav__dropdown-item">People</a>
+                </div>
+            </div>
+            <a href="11-watchlists.html" class="nav__link">Watchlists</a>
+            <a href="../15-alerts.html" class="nav__link">Alerts</a>
+            <a href="../17-developer-portal.html" class="nav__link">Developers</a>
+            <a href="../18-about.html" class="nav__link">About</a>
+        </div>
+        <div class="nav__right">
+            <div class="nav__search">
+                <span>Search funds, GPs, LPs...</span>
+                <kbd>/</kbd>
+            </div>
+        </div>
+    </nav>
+
+    <header class="page-header">
+        <div class="page-header__top">
+            <div class="page-header__title">
+                <h1>LP Market Mapping</h1>
+                <div class="page-header__tabs">
+                    <button class="page-header__tab">GP Mapping</button>
+                    <button class="page-header__tab page-header__tab--active">LP Mapping</button>
+                </div>
+            </div>
+            <div class="page-header__actions">
+                <button class="btn">Save View</button>
+                <div class="export-split">
+                    <button class="export-split__main">
+                        <svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"<<path stroke-linecap="round" stroke-linejoin="round" d="M3 16.5v2.25A2.25 2.25 0 005.25 21h13.5A2.25 2.25 0 0021 18.75V16.5M16.5 12L12 16.5m0 0L7.5 12m4.5 4.5V3" transform="scale(0.58)"/></svg>
+                        CSV
+                    </button>
+                    <button class="export-split__toggle">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"<<path d="M6 9l6 6 6-6"/></svg>
+                    </button>
+                    <div class="export-split__menu">
+                        <a href="#" class="export-split__item">Excel (.xlsx)</a>
+                        <a href="#" class="export-split__item">PDF Report</a>
+                        <a href="#" class="export-split__item">JSON</a>
+                        <div class="export-split__divider"></div>
+                        <a href="../14-data-export.html" class="export-split__item export-split__item--advanced">Advanced →</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="filter-bar">
+            <button class="filter-btn filter-btn--active">
+                LP Type
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg>
+            </button>
+            <button class="filter-btn">
+                Geography
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg>
+            </button>
+            <button class="filter-btn">
+                AUM Tier
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg>
+            </button>
+            <button class="filter-btn">
+                Alt Allocation
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg>
+            </button>
+            <button class="filter-btn">
+                Activity
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg>
+            </button>
+            <button class="filter-btn">
+                Preferred Strategy
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg>
+            </button>
+
+            <div class="filter-divider"></div>
+
+            <div class="active-filters">
+                <span class="filter-chip">All Types x</span>
+            </div>
+        </div>
+    </header>
+
+    <main class="main">
+        <div class="stats-strip">
+            <div class="stat-item">
+                <div class="stat-item__value">$8.7T</div>
+                <div class="stat-item__label">Total AUM</div>
+                <div class="stat-item__change stat-item__change--up">+8% YoY</div>
+            </div>
+            <div class="stat-item">
+                <div class="stat-item__value">2,341</div>
+                <div class="stat-item__label">LPs in View</div>
+                <div class="stat-item__change stat-item__change--up">+89 new</div>
+            </div>
+            <div class="stat-item">
+                <div class="stat-item__value">$890B</div>
+                <div class="stat-item__label">TTM Commitments</div>
+                <div class="stat-item__change stat-item__change--down">-3%</div>
+            </div>
+            <div class="stat-item">
+                <div class="stat-item__value">18%</div>
+                <div class="stat-item__label">Avg Alt Allocation</div>
+                <div class="stat-item__change stat-item__change--up">+2pts</div>
+            </div>
+            <div class="stat-item">
+                <div class="stat-item__value">142</div>
+                <div class="stat-item__label">Active Deployers</div>
+                <div class="stat-item__change">-</div>
+            </div>
+        </div>
+
+        <div class="content-grid">
+            <section class="capital-section">
+                <div class="section-header">
+                    <h2>Capital Distribution by LP Type</h2>
+                    <div class="view-toggle">
+                        <button class="view-toggle__btn view-toggle__btn--active">Stacked</button>
+                        <button class="view-toggle__btn">Treemap</button>
+                        <button class="view-toggle__btn">Table</button>
+                    </div>
+                </div>
+
+                <div class="stacked-chart">
+                    <div class="stacked-bar-container">
+                        <div class="stacked-bar-row">
+                            <span class="stacked-bar-row__label">Private Equity</span>
+                            <div class="stacked-bar">
+                                <div class="stacked-bar__segment stacked-bar__segment--pension" style="width: 38%">
+                                    <span class="stacked-bar__segment-label">38%</span>
+                                </div>
+                                <div class="stacked-bar__segment stacked-bar__segment--swf" style="width: 24%">
+                                    <span class="stacked-bar__segment-label">24%</span>
+                                </div>
+                                <div class="stacked-bar__segment stacked-bar__segment--endowment" style="width: 14%">
+                                    <span class="stacked-bar__segment-label">14%</span>
+                                </div>
+                                <div class="stacked-bar__segment stacked-bar__segment--insurance" style="width: 12%">
+                                    <span class="stacked-bar__segment-label">12%</span>
+                                </div>
+                                <div class="stacked-bar__segment stacked-bar__segment--family" style="width: 8%">
+                                    <span class="stacked-bar__segment-label">8%</span>
+                                </div>
+                                <div class="stacked-bar__segment stacked-bar__segment--foundation" style="width: 4%"></div>
+                            </div>
+                            <span class="stacked-bar-row__value">$3.2T</span>
+                        </div>
+
+                        <div class="stacked-bar-row">
+                            <span class="stacked-bar-row__label">Venture Capital</span>
+                            <div class="stacked-bar">
+                                <div class="stacked-bar__segment stacked-bar__segment--endowment" style="width: 28%">
+                                    <span class="stacked-bar__segment-label">28%</span>
+                                </div>
+                                <div class="stacked-bar__segment stacked-bar__segment--family" style="width: 26%">
+                                    <span class="stacked-bar__segment-label">26%</span>
+                                </div>
+                                <div class="stacked-bar__segment stacked-bar__segment--pension" style="width: 22%">
+                                    <span class="stacked-bar__segment-label">22%</span>
+                                </div>
+                                <div class="stacked-bar__segment stacked-bar__segment--foundation" style="width: 14%">
+                                    <span class="stacked-bar__segment-label">14%</span>
+                                </div>
+                                <div class="stacked-bar__segment stacked-bar__segment--swf" style="width: 10%"></div>
+                            </div>
+                            <span class="stacked-bar-row__value">$1.8T</span>
+                        </div>
+
+                        <div class="stacked-bar-row">
+                            <span class="stacked-bar-row__label">Private Credit</span>
+                            <div class="stacked-bar">
+                                <div class="stacked-bar__segment stacked-bar__segment--insurance" style="width: 34%">
+                                    <span class="stacked-bar__segment-label">34%</span>
+                                </div>
+                                <div class="stacked-bar__segment stacked-bar__segment--pension" style="width: 32%">
+                                    <span class="stacked-bar__segment-label">32%</span>
+                                </div>
+                                <div class="stacked-bar__segment stacked-bar__segment--swf" style="width: 18%">
+                                    <span class="stacked-bar__segment-label">18%</span>
+                                </div>
+                                <div class="stacked-bar__segment stacked-bar__segment--family" style="width: 10%"></div>
+                                <div class="stacked-bar__segment stacked-bar__segment--endowment" style="width: 6%"></div>
+                            </div>
+                            <span class="stacked-bar-row__value">$2.1T</span>
+                        </div>
+
+                        <div class="stacked-bar-row">
+                            <span class="stacked-bar-row__label">Real Estate</span>
+                            <div class="stacked-bar">
+                                <div class="stacked-bar__segment stacked-bar__segment--pension" style="width: 42%">
+                                    <span class="stacked-bar__segment-label">42%</span>
+                                </div>
+                                <div class="stacked-bar__segment stacked-bar__segment--swf" style="width: 28%">
+                                    <span class="stacked-bar__segment-label">28%</span>
+                                </div>
+                                <div class="stacked-bar__segment stacked-bar__segment--insurance" style="width: 16%">
+                                    <span class="stacked-bar__segment-label">16%</span>
+                                </div>
+                                <div class="stacked-bar__segment stacked-bar__segment--family" style="width: 8%"></div>
+                                <div class="stacked-bar__segment stacked-bar__segment--endowment" style="width: 6%"></div>
+                            </div>
+                            <span class="stacked-bar-row__value">$1.6T</span>
+                        </div>
+                    </div>
+
+                    <div class="chart-legend">
+                        <div class="legend-item">
+                            <div class="legend-item__color legend-item__color--pension"></div>
+                            <span class="legend-item__label">Pension</span>
+                            <span class="legend-item__value">41%</span>
+                        </div>
+                        <div class="legend-item">
+                            <div class="legend-item__color legend-item__color--swf"></div>
+                            <span class="legend-item__label">SWF</span>
+                            <span class="legend-item__value">23%</span>
+                        </div>
+                        <div class="legend-item">
+                            <div class="legend-item__color legend-item__color--endowment"></div>
+                            <span class="legend-item__label">Endowment</span>
+                            <span class="legend-item__value">12%</span>
+                        </div>
+                        <div class="legend-item">
+                            <div class="legend-item__color legend-item__color--insurance"></div>
+                            <span class="legend-item__label">Insurance</span>
+                            <span class="legend-item__value">11%</span>
+                        </div>
+                        <div class="legend-item">
+                            <div class="legend-item__color legend-item__color--family"></div>
+                            <span class="legend-item__label">Family Office</span>
+                            <span class="legend-item__value">8%</span>
+                        </div>
+                        <div class="legend-item">
+                            <div class="legend-item__color legend-item__color--foundation"></div>
+                            <span class="legend-item__label">Foundation</span>
+                            <span class="legend-item__value">5%</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="allocation-grid">
+                    <div class="allocation-card">
+                        <div class="allocation-card__header">
+                            <div class="allocation-card__icon allocation-card__icon--pension">
+                                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"<<path d="M3 13.125C3 12.504 3.504 12 4.125 12h2.25c.621 0 1.125.504 1.125 1.125v6.75C7.5 20.496 6.996 21 6.375 21h-2.25A1.125 1.125 0 013 19.875v-6.75zM9.75 8.625c0-.621.504-1.125 1.125-1.125h2.25c.621 0 1.125.504 1.125 1.125v11.25c0 .621-.504 1.125-1.125 1.125h-2.25a1.125 1.125 0 01-1.125-1.125V8.625zM16.5 4.125c0-.621.504-1.125 1.125-1.125h2.25C20.496 3 21 3.504 21 4.125v15.75c0 .621-.504 1.125-1.125 1.125h-2.25a1.125 1.125 0 01-1.125-1.125V4.125z"/></svg>
+                            </div>
+                            <div>
+                                <div class="allocation-card__title">Pensions</div>
+                                <div class="allocation-card__subtitle">847 LPs</div>
+                            </div>
+                        </div>
+                        <div class="allocation-card__stats">
+                            <div class="allocation-stat">
+                                <div class="allocation-stat__value">$3.6T</div>
+                                <div class="allocation-stat__label">Total AUM</div>
+                            </div>
+                            <div class="allocation-stat">
+                                <div class="allocation-stat__value">22%</div>
+                                <div class="allocation-stat__label">Avg Alt %</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="allocation-card">
+                        <div class="allocation-card__header">
+                            <div class="allocation-card__icon allocation-card__icon--swf">
+                                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"<<path d="M8.25 21v-4.875c0-.621.504-1.125 1.125-1.125h2.25c.621 0 1.125.504 1.125 1.125V21m0 0h4.5V3.545M12.75 21h7.5V10.75M2.25 21h1.5m18 0h-18M2.25 9l4.5-1.636M18.75 3l-1.5.545m0 6.205l3 1m1.5.5l-1.5-.5M6.75 7.364V3h-3v18m3-13.636l10.5-3.819"/></svg>
+                            </div>
+                            <div>
+                                <div class="allocation-card__title">Sovereign Wealth</div>
+                                <div class="allocation-card__subtitle">89 LPs</div>
+                            </div>
+                        </div>
+                        <div class="allocation-card__stats">
+                            <div class="allocation-stat">
+                                <div class="allocation-stat__value">$2.0T</div>
+                                <div class="allocation-stat__label">Total AUM</div>
+                            </div>
+                            <div class="allocation-stat">
+                                <div class="allocation-stat__value">18%</div>
+                                <div class="allocation-stat__label">Avg Alt %</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="allocation-card">
+                        <div class="allocation-card__header">
+                            <div class="allocation-card__icon allocation-card__icon--endowment">
+                                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"<<path d="M4.26 10.147a60.436 60.436 0 00-.491 6.347A48.627 48.627 0 0112 20.904a48.627 48.627 0 018.232-4.41 60.46 60.46 0 00-.491-6.347m-15.482 0a50.57 50.57 0 00-2.658-.813A59.905 59.905 0 0112 3.493a59.902 59.902 0 0110.399 5.84c-.896.248-1.783.52-2.658.814m-15.482 0A50.697 50.697 0 0112 13.489a50.702 50.702 0 017.74-3.342M6.75 15a.75.75 0 100-1.5.75.75 0 000 1.5zm0 0v-3.675A55.378 55.378 0 0112 8.443m-7.007 11.55A5.981 5.981 0 006.75 15.75v-1.5"/></svg>
+                            </div>
+                            <div>
+                                <div class="allocation-card__title">Endowments</div>
+                                <div class="allocation-card__subtitle">342 LPs</div>
+                            </div>
+                        </div>
+                        <div class="allocation-card__stats">
+                            <div class="allocation-stat">
+                                <div class="allocation-stat__value">$1.0T</div>
+                                <div class="allocation-stat__label">Total AUM</div>
+                            </div>
+                            <div class="allocation-stat">
+                                <div class="allocation-stat__value">34%</div>
+                                <div class="allocation-stat__label">Avg Alt %</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <aside class="sidebar">
+                <section class="sidebar-section">
+                    <div class="sidebar-section__header">
+                        <h3 class="sidebar-section__title">Top Allocators</h3>
+                    </div>
+                    <div class="top-allocators">
+                        <div class="allocator-item">
+                            <span class="allocator-item__rank">1</span>
+                            <div class="allocator-item__type allocator-item__type--pension"></div>
+                            <div class="allocator-item__info">
+                                <div class="allocator-item__name">CalPERS</div>
+                                <div class="allocator-item__meta">Pension - California</div>
+                            </div>
+                            <span class="allocator-item__value">$469B</span>
+                        </div>
+                        <div class="allocator-item">
+                            <span class="allocator-item__rank">2</span>
+                            <div class="allocator-item__type allocator-item__type--swf"></div>
+                            <div class="allocator-item__info">
+                                <div class="allocator-item__name">GIC</div>
+                                <div class="allocator-item__meta">SWF - Singapore</div>
+                            </div>
+                            <span class="allocator-item__value">$440B</span>
+                        </div>
+                        <div class="allocator-item">
+                            <span class="allocator-item__rank">3</span>
+                            <div class="allocator-item__type allocator-item__type--pension"></div>
+                            <div class="allocator-item__info">
+                                <div class="allocator-item__name">CPP Investments</div>
+                                <div class="allocator-item__meta">Pension - Canada</div>
+                            </div>
+                            <span class="allocator-item__value">$420B</span>
+                        </div>
+                        <div class="allocator-item">
+                            <span class="allocator-item__rank">4</span>
+                            <div class="allocator-item__type allocator-item__type--swf"></div>
+                            <div class="allocator-item__info">
+                                <div class="allocator-item__name">Abu Dhabi Investment</div>
+                                <div class="allocator-item__meta">SWF - UAE</div>
+                            </div>
+                            <span class="allocator-item__value">$380B</span>
+                        </div>
+                        <div class="allocator-item">
+                            <span class="allocator-item__rank">5</span>
+                            <div class="allocator-item__type allocator-item__type--endowment"></div>
+                            <div class="allocator-item__info">
+                                <div class="allocator-item__name">Harvard Management</div>
+                                <div class="allocator-item__meta">Endowment - MA</div>
+                            </div>
+                            <span class="allocator-item__value">$51B</span>
+                        </div>
+                    </div>
+                </section>
+
+                <section class="sidebar-section">
+                    <div class="sidebar-section__header">
+                        <h3 class="sidebar-section__title">Deployment Signals</h3>
+                    </div>
+                    <div class="deployment-signals">
+                        <div class="deployment-signal">
+                            <div class="deployment-signal__indicator deployment-signal__indicator--up"></div>
+                            <div class="deployment-signal__content">
+                                <div class="deployment-signal__label">Private Credit</div>
+                                <div class="deployment-signal__detail">Insurance leading reallocation</div>
+                            </div>
+                            <span class="deployment-signal__value deployment-signal__value--up">+18%</span>
+                        </div>
+                        <div class="deployment-signal">
+                            <div class="deployment-signal__indicator deployment-signal__indicator--up"></div>
+                            <div class="deployment-signal__content">
+                                <div class="deployment-signal__label">Infrastructure</div>
+                                <div class="deployment-signal__detail">SWFs increasing exposure</div>
+                            </div>
+                            <span class="deployment-signal__value deployment-signal__value--up">+12%</span>
+                        </div>
+                        <div class="deployment-signal">
+                            <div class="deployment-signal__indicator deployment-signal__indicator--down"></div>
+                            <div class="deployment-signal__content">
+                                <div class="deployment-signal__label">Venture Capital</div>
+                                <div class="deployment-signal__detail">Pensions reducing exposure</div>
+                            </div>
+                            <span class="deployment-signal__value deployment-signal__value--down">-8%</span>
+                        </div>
+                        <div class="deployment-signal">
+                            <div class="deployment-signal__indicator deployment-signal__indicator--flat"></div>
+                            <div class="deployment-signal__content">
+                                <div class="deployment-signal__label">Buyout</div>
+                                <div class="deployment-signal__detail">Stable allocation levels</div>
+                            </div>
+                            <span class="deployment-signal__value deployment-signal__value--flat">-</span>
+                        </div>
+                    </div>
+                </section>
+
+                <section class="sidebar-section">
+                    <div class="sidebar-section__header">
+                        <h3 class="sidebar-section__title">Common GP Relationships</h3>
+                    </div>
+                    <div class="gp-relationships">
+                        <div class="gp-row">
+                            <span class="gp-row__name">Blackstone</span>
+                            <div class="gp-row__bar">
+                                <div class="gp-row__fill" style="width: 87%"></div>
+                            </div>
+                            <span class="gp-row__value">87%</span>
+                        </div>
+                        <div class="gp-row">
+                            <span class="gp-row__name">KKR</span>
+                            <div class="gp-row__bar">
+                                <div class="gp-row__fill" style="width: 72%"></div>
+                            </div>
+                            <span class="gp-row__value">72%</span>
+                        </div>
+                        <div class="gp-row">
+                            <span class="gp-row__name">Apollo</span>
+                            <div class="gp-row__bar">
+                                <div class="gp-row__fill" style="width: 68%"></div>
+                            </div>
+                            <span class="gp-row__value">68%</span>
+                        </div>
+                        <div class="gp-row">
+                            <span class="gp-row__name">Carlyle</span>
+                            <div class="gp-row__bar">
+                                <div class="gp-row__fill" style="width: 61%"></div>
+                            </div>
+                            <span class="gp-row__value">61%</span>
+                        </div>
+                        <div class="gp-row">
+                            <span class="gp-row__name">TPG</span>
+                            <div class="gp-row__bar">
+                                <div class="gp-row__fill" style="width: 54%"></div>
+                            </div>
+                            <span class="gp-row__value">54%</span>
+                        </div>
+                    </div>
+                </section>
+            </aside>
+        </div>
+
+        <section class="table-section">
+            <div class="table-header">
+                <div class="table-header__title">LPs in Current View</div>
+                <div class="table-header__count">2,341 results</div>
+            </div>
+            <table class="data-table">
+                <thead>
+                    <tr>
+                        <th>LP Name</th>
+                        <th>Type</th>
+                        <th>Total AUM</th>
+                        <th>Alt Allocation</th>
+                        <th>TTM Commits</th>
+                        <th>Geography</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>CalPERS</td>
+                        <td><span class="type-badge type-badge--pension">Pension</span></td>
+                        <td>$469B</td>
+                        <td>28%</td>
+                        <td>$12.4B</td>
+                        <td>California, US</td>
+                    </tr>
+                    <tr>
+                        <td>GIC</td>
+                        <td><span class="type-badge type-badge--swf">SWF</span></td>
+                        <td>$440B</td>
+                        <td>22%</td>
+                        <td>$18.2B</td>
+                        <td>Singapore</td>
+                    </tr>
+                    <tr>
+                        <td>CPP Investments</td>
+                        <td><span class="type-badge type-badge--pension">Pension</span></td>
+                        <td>$420B</td>
+                        <td>32%</td>
+                        <td>$15.8B</td>
+                        <td>Ontario, Canada</td>
+                    </tr>
+                    <tr>
+                        <td>Abu Dhabi Investment Authority</td>
+                        <td><span class="type-badge type-badge--swf">SWF</span></td>
+                        <td>$380B</td>
+                        <td>18%</td>
+                        <td>$9.2B</td>
+                        <td>UAE</td>
+                    </tr>
+                    <tr>
+                        <td>Harvard Management Company</td>
+                        <td><span class="type-badge type-badge--endowment">Endowment</span></td>
+                        <td>$51B</td>
+                        <td>42%</td>
+                        <td>$3.8B</td>
+                        <td>Massachusetts, US</td>
+                    </tr>
+                    <tr>
+                        <td>Yale Investments Office</td>
+                        <td><span class="type-badge type-badge--endowment">Endowment</span></td>
+                        <td>$41B</td>
+                        <td>48%</td>
+                        <td>$2.9B</td>
+                        <td>Connecticut, US</td>
+                    </tr>
+                </tbody>
+            </table>
+            <div class="pagination">
+                <span class="pagination__info">Showing 1-6 of 2,341</span>
+                <div class="pagination__controls">
+                    <button class="pagination__btn pagination__btn--active">1</button>
+                    <button class="pagination__btn">2</button>
+                    <button class="pagination__btn">3</button>
+                    <button class="pagination__btn">...</button>
+                    <button class="pagination__btn">391</button>
+                </div>
+                <div class="pagination__export">
+                    <button class="btn">CSV</button>
+                    <button class="btn btn--primary">PDF Report</button>
+                </div>
+            </div>
+        </section>
+    </main>
+
+<footer style="background: #09090b; padding: 32px 24px;">
+    <div style="max-width: 1200px; margin: 0 auto; display: flex; align-items: center; justify-content: space-between;">
+        <div style="display: flex; align-items: center; gap: 24px;">
+            <div style="display: flex; align-items: center; gap: 6px;">
+                <svg width="18" height="18" viewBox="178 338 1642 1342"><path fill="#71717a" d="M 906.06 456.444 C 1013.06 451.54 1181.32 469.192 1254.11 558.102 C 1263.17 569.172 1273.33 585.323 1280.59 597.721 C 1303.68 638.719 1331.94 663.908 1376.37 680.42 C 1450.81 708.245 1530.13 722.363 1608.47 734.013 C 1640.37 738.758 1678.68 741.161 1680.55 781.617 C 1682.28 818.94 1666.7 840.274 1651.09 871.924 C 1647.13 879.969 1646.41 897.064 1643.96 906.027 C 1636.02 941.785 1623.71 976.999 1597.86 1004.02 C 1514.99 1092.43 1369.66 1062.52 1261.44 1067.47 C 1177.38 1071.31 1105.8 1099.03 1048.26 1162.62 C 975.971 1242.5 944.623 1365.11 934.834 1469.96 C 931.731 1503.19 932.387 1535.68 934.046 1568.78 C 749.072 1533.1 572.84 1461.67 415.232 1358.48 C 370.661 1329.69 338.316 1304.85 296.156 1274.37 C 335.621 1218.4 361.471 1177.51 391.974 1115.4 C 411.515 1076.45 437.32 1008.58 446.015 965.709 C 475.097 997.843 505.939 1026.14 539.138 1054.24 C 594.827 1101.38 659.595 1154.5 734.972 1162.02 C 803.743 1168.88 855.234 1119.57 874.18 1056.53 C 912.132 930.268 841.888 812.741 817.225 691.851 C 807.783 640.354 810.272 588.344 815.983 536.639 C 816.595 523.627 817.323 512.64 805.282 504.859 C 789.988 494.975 772.729 507.795 770.081 524.213 C 758.302 600.468 761.668 682.518 783.557 756.797 C 811.036 850.044 876.008 997.824 800.049 1084.21 C 786.591 1099.31 767.596 1108.34 747.382 1109.23 C 674.313 1112.89 577.47 1024.85 526.03 978.874 C 497.367 953.257 432.427 893.408 434.611 854.891 C 439.283 772.504 521.125 670.725 573.131 611.809 C 665.061 507.666 768.967 462.016 906.06 456.444 z M 1146.12 621.366 C 1168.59 618.836 1188.87 634.966 1191.47 657.431 C 1194.06 679.895 1177.99 700.223 1155.53 702.881 C 1132.99 705.55 1112.56 689.399 1109.95 666.844 C 1107.35 644.289 1123.56 623.907 1146.12 621.366 z"/></svg>
+                <span style="font-family: 'Plus Jakarta Sans'; font-size: 14px; font-weight: 600; color: #71717a;">Firmhound</span>
+            </div>
+            <span style="font-family: 'Geist Mono'; font-size: 11px; color: #52525b;">2026</span>
+        </div>
+        <div style="display: flex; align-items: center; gap: 24px;">
+            <a href="#" style="font-family: 'General Sans'; font-size: 13px; color: #71717a; text-decoration: none;">Privacy</a>
+            <a href="#" style="font-family: 'General Sans'; font-size: 13px; color: #71717a; text-decoration: none;">Terms</a>
+            <button onclick="toggleMode()" style="display: flex; align-items: center; gap: 6px; background: transparent; color: #a1a1aa; border: 1px solid #3f3f46; padding: 6px 12px; border-radius: 6px; font-family: 'General Sans'; font-size: 12px; cursor: pointer;">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"<<path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+                <span>Dark</span>
+            </button>
+        </div>
+    </div>
+</footer>
+<script>
+let isDarkMode = false;
+function toggleMode() {
+    isDarkMode = !isDarkMode;
+    document.body.classList.toggle('dark-mode', isDarkMode);
+    const label = document.querySelector('footer button span');
+    if (label) label.textContent = isDarkMode ? 'Light' : 'Dark';
+}
+</script>
+</body>
+</html>

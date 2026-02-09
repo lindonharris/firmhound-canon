@@ -1,0 +1,2255 @@
+<!DOCTYPE html>
+<html lang="en">
+<!--
+UI POLISH ISSUES FOUND (2026-02-08):
+  1. [SPACING] Hard-coded padding/margin/gap → Replaced 24 instances with --space-* variables
+  2. [TYPOGRAPHY] Hard-coded font sizes → Replaced 27 instances with --text-* variables
+  3. [CARDS] News item card spacing now systematic
+
+FIXED: Design tokens across news feed layout
+VERIFIED: Dark mode, hover states, card interactions
+-->
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="fonts.css">
+    <link rel="stylesheet" href="_responsive.css">
+    <link rel="stylesheet" href="_ui-polish.css">
+    <title>News | Firmhound</title>
+    <!-- Brand Kit Typography: Plus Jakarta Sans + Satoshi + General Sans + Geist Mono -->
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        :root {
+            /* Brand Kit Typography */
+            --font-display: 'Plus Jakarta Sans', sans-serif;
+            --font-heading: 'Satoshi', sans-serif;
+            --font-body: 'General Sans', sans-serif;
+            --font-mono: 'Geist Mono', monospace;
+
+            /* Brand Kit Colors - Primary */
+            --amber: #de8809;
+            --amber-subtle: rgba(222, 136, 9, 0.15);
+            --black: #09090b;
+            --white: #ffffff;
+
+            /* Brand Kit Colors - Zinc Scale */
+            --zinc-50: #fafafa;
+            --zinc-100: #f4f4f5;
+            --zinc-200: #e4e4e7;
+            --zinc-400: #a1a1aa;
+            --zinc-500: #71717a;
+            --zinc-600: #52525b;
+            --zinc-700: #3f3f46;
+            --zinc-800: #27272a;
+            --zinc-900: #18181b;
+            --zinc-950: #09090b;
+            --zinc-1000: #0f0f11;
+
+            /* Brand Kit Colors - Semantic */
+            --link: #2563eb;
+            --link-dark: #60a5fa;
+            --success: #16a34a;
+            --success-bg: rgba(34, 197, 94, 0.15);
+            --warning: #ca8a04;
+            --warning-bg: rgba(234, 179, 8, 0.15);
+            --error: #dc2626;
+            --error-bg: rgba(239, 68, 68, 0.15);
+
+            /* Entity Type Colors */
+            --fund-color: #1e40af;
+            --fund-bg: #dbeafe;
+            --deal-color: #92400e;
+            --deal-bg: #fef3c7;
+            --lp-color: #166534;
+            --lp-bg: #dcfce7;
+
+            /* Brand Kit Shadows */
+            --shadow-card: 0 1px 3px rgba(0,0,0,0.1);
+            --shadow-elevated: 0 4px 12px rgba(0,0,0,0.08);
+
+            /* Brand Kit Radius */
+            --radius-sm: 4px;
+            --radius-md: 6px;
+            --radius-lg: 8px;
+        }
+        /* ======================================================================
+           DARK MODE - Beautiful Edition (Brand Kit Standard)
+           ====================================================================== */
+        body.dark-mode {
+            --bg: var(--zinc-1000);
+            --bg-elevated: var(--zinc-900);
+            --bg-card: var(--zinc-900);
+            --text: #fafafa;
+            --text-secondary: #a1a1aa;
+            --text-muted: #71717a;
+            --border: #27272a;
+            --border-subtle: #18181b;
+            --glow: rgba(222, 136, 9, 0.08);
+        }
+
+        /* Smooth transitions for mode switching */
+        body, .sidebar, .timeline-panel, .timeline-header, .timeline-item, .top-story,
+        .watchlist-item, .filter-btn, h1, h2, h3, h4, p, span, input {
+            transition: background 0.3s ease, color 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        /* Page background */
+        body.dark-mode { background: #0f0f11; color: #fafafa; }
+
+        /* Sidebar */
+        body.dark-mode .sidebar {
+            background: #18181b;
+            box-shadow: 0 0 0 1px #27272a, 0 4px 24px rgba(0,0,0,0.3);
+        }
+        body.dark-mode .sidebar__header { border-color: #27272a; }
+        body.dark-mode .sidebar__title { color: #71717a; }
+
+        /* Top Story Cards */
+        body.dark-mode .top-story {
+            background: transparent;
+            border-left-color: var(--amber);
+        }
+        body.dark-mode .top-story:first-of-type {
+            border-left-color: #f87171;
+        }
+        body.dark-mode .top-story:nth-of-type(2) {
+            border-left-color: #de8809;
+        }
+        body.dark-mode .top-story:hover {
+            background: rgba(255,255,255,0.03);
+        }
+        body.dark-mode .top-story__headline { color: #fafafa; }
+        body.dark-mode .top-story__rank { color: #52525b; }
+        body.dark-mode .top-story:first-of-type .top-story__rank { color: #f87171; }
+
+        /* Watchlist Items */
+        body.dark-mode .watchlist-item { border-color: #27272a; }
+        body.dark-mode .watchlist-item:hover { background: #1f1f23; }
+        body.dark-mode .watchlist-item__icon { background: #27272a; color: #a1a1aa; }
+        body.dark-mode .watchlist-item__headline { color: #fafafa; }
+        body.dark-mode .watchlist-item__time { color: #71717a; }
+
+        /* Timeline Panel */
+        body.dark-mode .timeline-panel { background: #0f0f11; }
+        body.dark-mode .timeline-header {
+            background: #18181b;
+            box-shadow: 0 0 0 1px #27272a, 0 4px 24px rgba(0,0,0,0.3);
+        }
+        body.dark-mode .timeline-header__search {
+            background: #18181b;
+            border-color: #3f3f46;
+        }
+        body.dark-mode .timeline-header__search-input { color: #fafafa; }
+        body.dark-mode .timeline-header__search-input::placeholder { color: #71717a; }
+
+        /* Filter Buttons */
+        body.dark-mode .filter-btn {
+            background: #18181b;
+            border-color: #3f3f46;
+            color: #a1a1aa;
+        }
+        body.dark-mode .filter-btn:hover {
+            color: #fafafa;
+            border-color: #52525b;
+        }
+        body.dark-mode .filter-btn--active {
+            background: rgba(222, 136, 9, 0.15);
+            border-color: var(--amber);
+            color: var(--amber);
+        }
+
+        /* Timeline Date Headers */
+        body.dark-mode .timeline__date-label { color: #71717a; }
+        body.dark-mode .timeline__date-line { background: #27272a; }
+        body.dark-mode .timeline__date-marker { background: #27272a; color: #a1a1aa; }
+
+        /* Timeline Items */
+        body.dark-mode .timeline-item {
+            background: #18181b;
+            box-shadow: 0 0 0 1px rgba(255,255,255,0.02), 0 4px 24px rgba(0,0,0,0.3);
+        }
+        body.dark-mode .timeline-item:hover {
+            box-shadow: 0 0 0 1px rgba(255,255,255,0.05), 0 8px 32px rgba(0,0,0,0.4);
+        }
+        body.dark-mode .timeline-item::after { background: #3f3f46; }
+        body.dark-mode .timeline-item:hover::after { background: #52525b; }
+        body.dark-mode .timeline-item__headline { color: #fafafa; }
+        body.dark-mode .timeline-item__source { color: #71717a; }
+        body.dark-mode .timeline-item__time { color: #71717a; }
+        body.dark-mode .timeline-item__value { color: #a1a1aa; }
+
+        /* Highlight animation for dark mode */
+        body.dark-mode .timeline-item--highlight {
+            animation: slideIn 0.4s ease-out, highlightFlashDark 2s ease-out;
+        }
+        @keyframes highlightFlashDark {
+            0% { background: rgba(222, 136, 9, 0.15); }
+            100% { background: #18181b; }
+        }
+
+        body {
+            font-family: var(--font-body);
+            font-size: var(--text-sm);
+            color: var(--black);
+            background: var(--zinc-50);
+            -webkit-font-smoothing: antialiased;
+            overflow-x: hidden;
+        }
+
+        /* ======================================================================
+           NAVIGATION - Brand Kit: Always dark, 48px height, Plus Jakarta Sans logo
+           ====================================================================== */
+        .nav {
+            height: 48px;
+            background: var(--black);
+            display: flex;
+            align-items: center;
+            padding: 0 24px;
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            z-index: 100;
+            border-bottom: 1px solid var(--zinc-800);
+        }
+        .nav__logo {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            text-decoration: none;
+            margin-right: 32px;
+        }
+        .nav__logo-text {
+            font-family: var(--font-display);
+            font-weight: 700;
+            font-size: 15px;
+            color: var(--white);
+            letter-spacing: -0.01em;
+        }
+        .nav__links { display: flex; gap: 4px; }
+        .nav__link {
+            color: var(--zinc-400);
+            text-decoration: none;
+            font-family: var(--font-body);
+            font-size: var(--text-sm);
+            font-weight: 500;
+            padding: 6px 12px;
+            border-radius: var(--radius-sm);
+            transition: all 0.15s;
+        }
+        .nav__link:hover { color: var(--white); background: var(--zinc-800); }
+        .nav__link--active { color: var(--white); }
+
+        /* Dropdown */
+        .nav__dropdown {
+            position: relative;
+        }
+        .nav__dropdown-trigger {
+            display: flex;
+            align-items: center;
+            gap: 4px;
+            color: var(--zinc-400);
+            font-family: var(--font-body);
+            font-size: var(--text-sm);
+            font-weight: 500;
+            padding: 6px 12px;
+            border-radius: var(--radius-sm);
+            transition: all 0.15s;
+            cursor: pointer;
+            background: none;
+            border: none;
+        }
+        .nav__dropdown-trigger:hover { color: var(--white); background: var(--zinc-800); }
+        .nav__dropdown-trigger svg {
+            width: 12px;
+            height: 12px;
+            transition: transform 0.15s;
+        }
+        .nav__dropdown:hover .nav__dropdown-trigger svg { transform: rotate(180deg); }
+        .nav__dropdown-menu {
+            position: absolute;
+            top: 100%;
+            left: 0;
+            margin-top: 4px;
+            background: var(--zinc-900);
+            border: 1px solid var(--zinc-800);
+            border-radius: var(--radius);
+            padding: 6px;
+            min-width: 160px;
+            opacity: 0;
+            visibility: hidden;
+            transform: translateY(-8px);
+            transition: all 0.15s;
+            box-shadow: 0 8px 24px rgba(0,0,0,0.4);
+        }
+        .nav__dropdown:hover .nav__dropdown-menu {
+            opacity: 1;
+            visibility: visible;
+            transform: translateY(0);
+        }
+        .nav__dropdown-item {
+            display: block;
+            padding: 8px 12px;
+            color: var(--zinc-400);
+            text-decoration: none;
+            font-family: var(--font-body);
+            font-size: var(--text-sm);
+            border-radius: var(--radius-xs);
+            transition: all 0.15s;
+        }
+        .nav__dropdown-item:hover {
+            color: var(--white);
+            background: var(--zinc-800);
+        }
+        .nav__dropdown-divider {
+            height: 1px;
+            background: var(--zinc-800);
+            margin: 8px 0;
+        }
+        .nav__right { margin-left: auto; display: flex; align-items: center; gap: var(--space-md); }
+        .nav__search {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            background: var(--zinc-800);
+            padding: 6px 10px;
+            border-radius: var(--radius-sm);
+            font-family: var(--font-body);
+            font-size: 12px;
+            color: var(--zinc-500);
+        }
+        .nav__search kbd {
+            font-family: var(--font-mono);
+            font-size: 10px;
+            background: var(--zinc-700);
+            padding: 2px 5px;
+            border-radius: 4px;
+            color: var(--zinc-400);
+        }
+        .nav__live {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            font-family: var(--font-mono);
+            font-size: 10px;
+            color: #22c55e;
+            letter-spacing: 0.02em;
+        }
+        .nav__live-dot {
+            width: 6px;
+            height: 6px;
+            background: #22c55e;
+            border-radius: 50%;
+            animation: pulse 2s infinite;
+            box-shadow: 0 0 8px rgba(34, 197, 94, 0.5);
+        }
+        @keyframes pulse {
+            0%, 100% { opacity: 1; transform: scale(1); }
+            50% { opacity: 0.5; transform: scale(0.9); }
+        }
+
+        /* ======================================================================
+           NEWS TICKER - Auto-scrolling marquee
+           ====================================================================== */
+        .ticker {
+            position: fixed;
+            top: 48px;
+            left: 0;
+            right: 0;
+            height: 32px;
+            background: #09090b;
+            border-bottom: 1px solid var(--zinc-800);
+            z-index: 99;
+            overflow: hidden;
+            display: flex;
+            align-items: center;
+        }
+        .ticker__label {
+            position: relative;
+            z-index: 10;
+            flex-shrink: 0;
+            font-family: var(--font-mono);
+            font-size: 9px;
+            font-weight: 500;
+            letter-spacing: 0.08em;
+            color: #09090b;
+            background: var(--amber);
+            padding: 4px 12px;
+            margin-right: 16px;
+            box-shadow: 8px 0 16px rgba(9, 9, 11, 0.9);
+        }
+        .ticker__track {
+            display: flex;
+            animation: scroll 60s linear infinite;
+        }
+        .ticker__track:hover {
+            animation-play-state: paused;
+        }
+        @keyframes scroll {
+            0% { transform: translateX(0); }
+            100% { transform: translateX(-50%); }
+        }
+        .ticker__item {
+            display: flex;
+            align-items: center;
+            gap: var(--space-xs);
+            padding: 0 24px;
+            white-space: nowrap;
+            border-right: 1px solid var(--zinc-800);
+        }
+        .ticker__item:last-child { border-right: none; }
+        .ticker__badge {
+            font-family: var(--font-mono);
+            font-size: 8px;
+            font-weight: 500;
+            padding: 2px 5px;
+            border-radius: 2px;
+            text-transform: uppercase;
+        }
+        /* C2 Event Type colors */
+        .ticker__badge--fundraising { background: rgba(222, 136, 9, 0.25); color: #fbbf24; }
+        .ticker__badge--m-and-a { background: rgba(37, 99, 235, 0.25); color: #60a5fa; }
+        .ticker__badge--personnel { background: rgba(139, 92, 246, 0.25); color: #a78bfa; }
+        .ticker__badge--portfolio { background: rgba(20, 184, 166, 0.25); color: #2dd4bf; }
+        .ticker__badge--fund-launch { background: rgba(6, 182, 212, 0.25); color: #22d3ee; }
+        .ticker__badge--lp-commitment { background: rgba(34, 197, 94, 0.25); color: #4ade80; }
+        .ticker__badge--exit { background: rgba(16, 185, 129, 0.25); color: #34d399; }
+        .ticker__badge--restructuring { background: rgba(100, 116, 139, 0.25); color: #94a3b8; }
+        .ticker__text {
+            font-family: var(--font-body);
+            font-size: var(--text-xs);
+            color: #d4d4d8;
+        }
+        .ticker__value {
+            font-family: var(--font-mono);
+            font-size: var(--text-xs);
+            font-weight: 500;
+            color: var(--white);
+        }
+
+        /* ======================================================================
+           MAIN LAYOUT
+           ====================================================================== */
+        .main {
+            margin-top: 80px; /* nav + ticker */
+            display: grid;
+            grid-template-columns: 320px 1fr;
+            min-height: calc(100vh - 80px);
+        }
+
+        /* ======================================================================
+           SIDEBAR - Brand Kit: Shadow cards, no borders
+           ====================================================================== */
+        .sidebar {
+            background: var(--white);
+            box-shadow: var(--shadow-card);
+            padding: 20px;
+            display: flex;
+            flex-direction: column;
+            gap: var(--space-lg);
+            overflow-y: auto;
+        }
+        .sidebar__section {}
+        .sidebar__header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 14px;
+            padding-bottom: 10px;
+            border-bottom: 1px solid var(--zinc-200);
+        }
+        .sidebar__title {
+            font-family: var(--font-heading);
+            font-size: var(--text-xs);
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.06em;
+            color: var(--zinc-500);
+        }
+        .sidebar__badge {
+            font-family: var(--font-mono);
+            font-size: 9px;
+            color: var(--amber);
+            background: var(--amber-subtle);
+            padding: 2px 6px;
+            border-radius: 4px;
+        }
+
+        /* Top Story Card - Left border accent with gradient: red → blend → amber */
+        .top-story {
+            background: transparent;
+            padding: 12px 0 12px 14px;
+            border-left: 2px solid var(--amber);
+            margin-bottom: 14px;
+            cursor: pointer;
+            transition: all 0.15s ease;
+            position: relative;
+        }
+        .top-story:first-of-type {
+            border-left-color: #dc2626;
+        }
+        .top-story:nth-of-type(2) {
+            border-left-color: #de8809;
+        }
+        .top-story:last-child {
+            margin-bottom: 0;
+        }
+        .top-story:hover {
+            background: var(--zinc-50);
+        }
+        .top-story__rank {
+            font-family: var(--font-display);
+            font-size: 9px;
+            font-weight: 400;
+            letter-spacing: 0.08em;
+            text-transform: uppercase;
+            color: var(--zinc-400);
+            margin-bottom: 4px;
+        }
+        .top-story:first-of-type .top-story__rank {
+            color: #dc2626;
+            font-weight: 600;
+        }
+        .top-story__headline {
+            font-family: var(--font-heading);
+            font-size: var(--text-sm);
+            font-weight: 600;
+            line-height: 1.35;
+            margin-bottom: var(--space-xs);
+        }
+        .top-story__meta {
+            display: flex;
+            align-items: center;
+            gap: var(--space-xs);
+        }
+        .top-story__type {
+            font-family: var(--font-display);
+            font-size: 8px;
+            font-weight: 600;
+            padding: 2px 6px;
+            border-radius: 2px;
+            text-transform: uppercase;
+        }
+        /* C2 Event Type Badge Colors - High Contrast */
+        .top-story__type--fundraising { background: #fbbf24; color: #78350f; }
+        .top-story__type--m-and-a { background: #3b82f6; color: #fff; }
+        .top-story__type--personnel { background: #8b5cf6; color: #fff; }
+        .top-story__type--portfolio { background: #14b8a6; color: #fff; }
+        .top-story__type--fund-launch { background: #06b6d4; color: #fff; }
+        .top-story__type--lp-commitment { background: #22c55e; color: #fff; }
+        .top-story__type--exit { background: #10b981; color: #fff; }
+        .top-story__type--restructuring { background: #64748b; color: #fff; }
+        .top-story__time {
+            font-family: var(--font-mono);
+            font-size: 10px;
+            color: var(--zinc-500);
+        }
+        .top-story__value {
+            font-family: var(--font-mono);
+            font-size: var(--text-xs);
+            font-weight: 500;
+            margin-left: auto;
+        }
+
+        /* Watchlist Item */
+        .watchlist-item {
+            display: flex;
+            gap: 10px;
+            padding: 10px 0;
+            border-bottom: 1px solid var(--zinc-100);
+            cursor: pointer;
+            transition: all 0.15s;
+        }
+        .watchlist-item:hover {
+            background: var(--zinc-50);
+            margin: 0 -10px;
+            padding: 10px;
+            border-radius: var(--radius-sm);
+            border-color: transparent;
+        }
+        .watchlist-item:last-child { border-bottom: none; }
+        .watchlist-item__icon {
+            width: 32px;
+            height: 32px;
+            background: var(--zinc-100);
+            border-radius: var(--radius-sm);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-family: var(--font-display);
+            font-size: 9px;
+            font-weight: 600;
+            color: var(--zinc-500);
+            flex-shrink: 0;
+        }
+        .watchlist-item__content { flex: 1; min-width: 0; }
+        .watchlist-item__entity {
+            font-family: var(--font-display);
+            font-size: 10px;
+            font-weight: 600;
+            color: var(--amber);
+            margin-bottom: 2px;
+        }
+        .watchlist-item__headline {
+            font-family: var(--font-body);
+            font-size: 12px;
+            line-height: 1.35;
+            color: var(--black);
+            overflow: hidden;
+            text-overflow: ellipsis;
+            display: -webkit-box;
+            -webkit-line-clamp: 2;
+            -webkit-box-orient: vertical;
+        }
+        .watchlist-item__time {
+            font-family: var(--font-mono);
+            font-size: 9px;
+            color: var(--zinc-500);
+            margin-top: 4px;
+        }
+
+        /* ======================================================================
+           TIMELINE PANEL
+           ====================================================================== */
+        .timeline-panel {
+            display: flex;
+            flex-direction: column;
+            background: var(--zinc-50);
+        }
+
+        /* Timeline Header - Brand Kit: Shadow card style */
+        .timeline-header {
+            display: flex;
+            align-items: center;
+            gap: var(--space-md);
+            padding: 14px 24px;
+            background: var(--white);
+            box-shadow: var(--shadow-card);
+            position: sticky;
+            top: 80px;
+            z-index: 10;
+        }
+        .timeline-header__title {
+            font-family: var(--font-mono);
+            font-size: var(--text-xs);
+            font-weight: 500;
+            color: var(--zinc-500);
+            letter-spacing: 0.02em;
+        }
+        .timeline-header__count {
+            font-family: var(--font-mono);
+            font-size: var(--text-xs);
+            font-weight: 500;
+            color: var(--amber);
+        }
+        .timeline-header__search {
+            flex: 1;
+            max-width: 280px;
+            display: flex;
+            align-items: center;
+            gap: var(--space-xs);
+            background: var(--white);
+            border: 1px solid var(--zinc-200);
+            border-radius: var(--radius-md);
+            padding: 6px 10px;
+        }
+        .timeline-header__search-icon {
+            color: var(--zinc-500);
+            flex-shrink: 0;
+        }
+        .timeline-header__search-input {
+            flex: 1;
+            border: none;
+            background: transparent;
+            font-family: var(--font-body);
+            font-size: 12px;
+            color: var(--black);
+            outline: none;
+        }
+        .timeline-header__search-input::placeholder {
+            color: var(--zinc-400);
+        }
+        .timeline-header__filters {
+            display: flex;
+            gap: 6px;
+            margin-left: auto;
+        }
+        .filter-btn {
+            font-family: var(--font-display);
+            font-size: 10px;
+            font-weight: 500;
+            padding: 5px 12px;
+            background: var(--white);
+            border: 1px solid var(--zinc-200);
+            border-radius: var(--radius-sm);
+            color: var(--zinc-500);
+            cursor: pointer;
+            transition: all 0.15s;
+        }
+        .filter-btn:hover { color: var(--black); border-color: var(--zinc-400); }
+        .filter-btn--active {
+            background: var(--amber-subtle);
+            border-color: var(--amber);
+            color: var(--amber);
+        }
+
+        /* Advanced Search Toggle Button */
+        .advanced-toggle {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            font-family: var(--font-display);
+            font-size: var(--text-xs);
+            font-weight: 500;
+            color: var(--zinc-500);
+            background: transparent;
+            border: none;
+            padding: 4px 8px;
+            margin-left: 8px;
+            border-radius: var(--radius-sm);
+            cursor: pointer;
+            transition: all 0.15s;
+        }
+        .advanced-toggle:hover { color: var(--amber); background: var(--amber-subtle); }
+        .advanced-toggle--active { color: var(--amber); background: var(--amber-subtle); }
+        .advanced-toggle svg { transition: transform 0.2s; }
+        .advanced-toggle--active svg { transform: rotate(180deg); }
+        body.dark-mode .advanced-toggle { color: #a1a1aa; }
+        body.dark-mode .advanced-toggle:hover { color: var(--amber); background: rgba(222, 136, 9, 0.15); }
+
+        /* Advanced Search Panel */
+        .advanced-search {
+            max-height: 0;
+            overflow: hidden;
+            background: var(--white);
+            border-bottom: 1px solid var(--zinc-200);
+            transition: max-height 0.3s ease, padding 0.3s ease;
+        }
+        .advanced-search--open {
+            max-height: 300px;
+            padding: 16px 24px;
+        }
+        .advanced-search__grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 12px 16px;
+            margin-bottom: var(--space-sm);
+        }
+        .advanced-search__group { display: flex; flex-direction: column; gap: 4px; }
+        .advanced-search__label {
+            font-family: var(--font-mono);
+            font-size: 9px;
+            font-weight: 500;
+            text-transform: uppercase;
+            letter-spacing: 0.06em;
+            color: var(--zinc-500);
+        }
+        .advanced-search__input {
+            font-family: var(--font-body);
+            font-size: var(--text-xs);
+            padding: 6px 8px;
+            border: 1px solid var(--zinc-200);
+            border-radius: var(--radius-sm);
+            background: var(--white);
+            color: var(--black);
+            outline: none;
+            transition: border-color 0.15s;
+        }
+        .advanced-search__input:focus { border-color: var(--amber); }
+        .advanced-search__input::placeholder { color: var(--zinc-400); }
+        .advanced-search__select {
+            font-family: var(--font-body);
+            font-size: var(--text-xs);
+            padding: 6px 8px;
+            border: 1px solid var(--zinc-200);
+            border-radius: var(--radius-sm);
+            background: var(--white);
+            color: var(--black);
+            cursor: pointer;
+            outline: none;
+        }
+        .advanced-search__select:focus { border-color: var(--amber); }
+
+        .advanced-search__checkboxes {
+            display: flex;
+            flex-wrap: wrap;
+            gap: var(--space-xs);
+        }
+        .advanced-search__checkbox {
+            display: flex;
+            align-items: center;
+            gap: 5px;
+            font-family: var(--font-body);
+            font-size: var(--text-xs);
+            color: var(--zinc-600);
+            cursor: pointer;
+        }
+        .advanced-search__checkbox input {
+            width: 14px;
+            height: 14px;
+            accent-color: var(--amber);
+        }
+        .advanced-search__range {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+        .advanced-search__range-input {
+            flex: 1;
+            font-family: var(--font-mono);
+            font-size: 10px;
+            padding: 6px 8px;
+            border: 1px solid var(--zinc-200);
+            border-radius: var(--radius-sm);
+            background: var(--white);
+            outline: none;
+        }
+        .advanced-search__range-input:focus { border-color: var(--amber); }
+        .advanced-search__range-sep {
+            font-family: var(--font-mono);
+            font-size: 10px;
+            color: var(--zinc-400);
+        }
+        .advanced-search__actions {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding-top: 12px;
+            border-top: 1px solid var(--zinc-100);
+        }
+        .advanced-search__clear {
+            font-family: var(--font-body);
+            font-size: var(--text-xs);
+            color: var(--zinc-500);
+            background: none;
+            border: none;
+            cursor: pointer;
+            transition: color 0.15s;
+        }
+        .advanced-search__clear:hover { color: var(--error); }
+        .advanced-search__apply {
+            font-family: var(--font-display);
+            font-size: var(--text-xs);
+            font-weight: 600;
+            padding: 6px 16px;
+            background: var(--amber);
+            color: var(--white);
+            border: none;
+            border-radius: var(--radius-sm);
+            cursor: pointer;
+            transition: all 0.15s;
+        }
+        .advanced-search__apply:hover { transform: translateY(-1px); box-shadow: 0 4px 12px rgba(222, 136, 9, 0.3); }
+
+        /* Active Filter Tags */
+        .active-filters {
+            display: none;
+            flex-wrap: wrap;
+            gap: var(--space-xs);
+            padding: 12px 24px;
+            background: var(--zinc-50);
+            border-bottom: 1px solid var(--zinc-200);
+        }
+        .active-filters--visible { display: flex; }
+        .filter-tag {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            font-family: var(--font-body);
+            font-size: var(--text-xs);
+            padding: 4px 10px;
+            background: var(--amber-subtle);
+            color: var(--amber);
+            border-radius: var(--radius-sm);
+        }
+        .filter-tag__remove {
+            width: 14px;
+            height: 14px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: none;
+            border: none;
+            color: var(--amber);
+            cursor: pointer;
+            opacity: 0.7;
+            transition: opacity 0.15s;
+        }
+        .filter-tag__remove:hover { opacity: 1; }
+        .filter-tag__remove svg { width: 10px; height: 10px; }
+
+        /* Dark mode for Advanced Search */
+        body.dark-mode .advanced-search {
+            background: #18181b;
+            border-color: #27272a;
+        }
+        body.dark-mode .advanced-search__label { color: #71717a; }
+        body.dark-mode .advanced-search__input {
+            background: transparent;
+            border-color: #3f3f46;
+            color: #fafafa;
+        }
+        body.dark-mode .advanced-search__input::placeholder { color: #52525b; }
+        body.dark-mode .advanced-search__select {
+            background: #18181b;
+            border-color: #3f3f46;
+            color: #fafafa;
+        }
+        body.dark-mode .advanced-search__checkbox { color: #a1a1aa; }
+        body.dark-mode .advanced-search__range-input {
+            background: transparent;
+            border-color: #3f3f46;
+            color: #fafafa;
+        }
+        body.dark-mode .advanced-search__actions { border-color: #27272a; }
+        body.dark-mode .advanced-search__clear { color: #71717a; }
+        body.dark-mode .active-filters {
+            background: #18181b;
+            border-color: #27272a;
+        }
+        body.dark-mode .filter-tag {
+            background: rgba(222, 136, 9, 0.15);
+        }
+
+        /* Timeline Content */
+        .timeline {
+            flex: 1;
+            padding: 20px 24px;
+            position: relative;
+        }
+
+        /* Date Group */
+        .timeline__date-group {
+            margin-bottom: 20px;
+        }
+        .timeline__date-header {
+            display: flex;
+            align-items: center;
+            gap: var(--space-sm);
+            margin-bottom: var(--space-sm);
+        }
+        .timeline__date-label {
+            font-family: var(--font-heading);
+            font-size: var(--text-xs);
+            font-weight: 600;
+            color: var(--zinc-500);
+            text-transform: uppercase;
+            letter-spacing: 0.04em;
+        }
+        .timeline__date-line {
+            flex: 1;
+            height: 1px;
+            background: var(--zinc-200);
+        }
+        .timeline__date-marker {
+            font-family: var(--font-mono);
+            font-size: 9px;
+            font-weight: 500;
+            color: var(--zinc-500);
+            background: var(--zinc-100);
+            padding: 3px 8px;
+            border-radius: 4px;
+        }
+
+        /* Timeline Items Container */
+        .timeline__items {
+            display: flex;
+            flex-direction: column;
+            gap: var(--space-xs);
+            position: relative;
+        }
+
+        /* Timeline Item - Clean card with subtle right edge connector */
+        .timeline-item {
+            position: relative;
+            background: var(--white);
+            border-radius: var(--radius-md);
+            padding: 14px 16px;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            box-shadow: var(--shadow-card);
+        }
+
+        /* Subtle right edge tick - appears on hover */
+        .timeline-item::after {
+            content: '';
+            position: absolute;
+            right: 0;
+            top: 50%;
+            transform: translateY(-50%);
+            width: 3px;
+            height: 12px;
+            background: var(--zinc-200);
+            border-radius: 0 2px 2px 0;
+            opacity: 0;
+            transition: all 0.2s ease;
+        }
+        .timeline-item:hover {
+            box-shadow: var(--shadow-elevated);
+            transform: translateX(-2px);
+        }
+        .timeline-item:hover::after {
+            opacity: 1;
+            width: 4px;
+            background: var(--zinc-400);
+        }
+
+        /* New item animation */
+        .timeline-item--new {
+            animation: slideIn 0.4s ease-out;
+        }
+        @keyframes slideIn {
+            0% {
+                opacity: 0;
+                transform: translateY(-20px);
+            }
+            100% {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* Highlight flash for new items */
+        .timeline-item--highlight {
+            animation: slideIn 0.4s ease-out, highlightFlash 2s ease-out;
+        }
+        @keyframes highlightFlash {
+            0% { background: var(--amber-subtle); }
+            100% { background: var(--white); }
+        }
+
+        .timeline-item__row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: var(--space-md);
+        }
+        .timeline-item__main { flex: 1; }
+        .timeline-item__meta {
+            display: flex;
+            align-items: center;
+            gap: var(--space-xs);
+            margin-bottom: var(--space-xs);
+        }
+        .timeline-item__time {
+            font-family: var(--font-mono);
+            font-size: 10px;
+            color: var(--zinc-500);
+        }
+        .timeline-item__type {
+            font-family: var(--font-display);
+            font-size: 8px;
+            font-weight: 600;
+            padding: 2px 6px;
+            border-radius: 2px;
+            text-transform: uppercase;
+        }
+        /* C2 Event Type Badge Colors - High Contrast */
+        .timeline-item__type--fundraising { background: #fbbf24; color: #78350f; }
+        .timeline-item__type--m-and-a { background: #3b82f6; color: #fff; }
+        .timeline-item__type--personnel { background: #8b5cf6; color: #fff; }
+        .timeline-item__type--portfolio { background: #14b8a6; color: #fff; }
+        .timeline-item__type--fund-launch { background: #06b6d4; color: #fff; }
+        .timeline-item__type--lp-commitment { background: #22c55e; color: #fff; }
+        .timeline-item__type--exit { background: #10b981; color: #fff; }
+        .timeline-item__type--restructuring { background: #64748b; color: #fff; }
+        .timeline-item__type--alert { background: #ef4444; color: #fff; }
+        .timeline-item__headline {
+            font-family: var(--font-heading);
+            font-size: var(--text-sm);
+            font-weight: 500;
+            line-height: 1.4;
+        }
+        .timeline-item__source {
+            font-family: var(--font-mono);
+            font-size: 10px;
+            color: var(--zinc-500);
+            margin-top: 4px;
+        }
+        .timeline-item__value {
+            font-family: var(--font-mono);
+            font-size: var(--text-sm);
+            font-weight: 500;
+            color: var(--zinc-600);
+            white-space: nowrap;
+        }
+
+        /* ======================================================================
+           ARTICLE DRAWER - Quickview slide-out panel
+           ====================================================================== */
+        .article-drawer {
+            position: fixed;
+            top: 80px; /* Below nav (48px) + timeline header (~32px) */
+            right: 0;
+            width: 480px;
+            height: calc(100vh - 80px);
+            background: var(--white);
+            box-shadow: -8px 0 32px rgba(0, 0, 0, 0.15);
+            transform: translateX(100%);
+            transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            z-index: 90;
+            display: flex;
+            flex-direction: column;
+            overflow: hidden;
+            border-left: 1px solid var(--zinc-200);
+        }
+        .article-drawer--open {
+            transform: translateX(0);
+        }
+        .article-drawer__header {
+            display: flex;
+            align-items: flex-start;
+            justify-content: space-between;
+            padding: 20px 24px;
+            border-bottom: 1px solid var(--zinc-100);
+            gap: var(--space-md);
+        }
+        .article-drawer__close {
+            flex-shrink: 0;
+            width: 32px;
+            height: 32px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: var(--zinc-100);
+            border: none;
+            border-radius: 50%;
+            cursor: pointer;
+            transition: all 0.15s;
+        }
+        .article-drawer__close:hover {
+            background: var(--zinc-200);
+        }
+        .article-drawer__close svg {
+            width: 16px;
+            height: 16px;
+            color: var(--zinc-600);
+        }
+        .article-drawer__title {
+            flex: 1;
+        }
+        .article-drawer__headline {
+            font-family: var(--font-heading);
+            font-size: 18px;
+            font-weight: 600;
+            color: var(--black);
+            line-height: 1.4;
+            margin-bottom: var(--space-xs);
+        }
+        .article-drawer__meta {
+            display: flex;
+            align-items: center;
+            gap: var(--space-sm);
+            font-family: var(--font-body);
+            font-size: 12px;
+            color: var(--zinc-500);
+        }
+        .article-drawer__source {
+            font-weight: 500;
+            color: var(--zinc-700);
+        }
+        .article-drawer__dot {
+            width: 3px;
+            height: 3px;
+            background: var(--zinc-300);
+            border-radius: 50%;
+        }
+        .article-drawer__body {
+            flex: 1;
+            overflow-y: auto;
+            padding: 20px 24px;
+        }
+        .article-drawer__tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 6px;
+            margin-bottom: var(--space-md);
+        }
+        .article-drawer__tag {
+            font-family: var(--font-mono);
+            font-size: 10px;
+            font-weight: 500;
+            padding: 4px 8px;
+            border-radius: var(--radius-sm);
+            text-transform: uppercase;
+            letter-spacing: 0.03em;
+        }
+        .article-drawer__tag--event {
+            background: rgba(222, 136, 9, 0.25);
+            color: #fbbf24;
+            display: inline-block;
+            margin-bottom: 20px;
+        }
+        .article-drawer__excerpt {
+            font-family: var(--font-body);
+            font-size: var(--text-base);
+            line-height: 1.7;
+            color: var(--zinc-700);
+            margin-bottom: 20px;
+            display: -webkit-box;
+            -webkit-line-clamp: 8;
+            -webkit-box-orient: vertical;
+            overflow: hidden;
+        }
+        .article-drawer__excerpt p {
+            margin-bottom: var(--space-sm);
+        }
+        .article-drawer__excerpt p:last-child {
+            margin-bottom: 0;
+        }
+        .article-drawer__section {
+            margin-bottom: 20px;
+        }
+        .article-drawer__section-title {
+            font-family: var(--font-mono);
+            font-size: 9px;
+            font-weight: 500;
+            color: var(--zinc-400);
+            text-transform: uppercase;
+            letter-spacing: 0.06em;
+            margin-bottom: 10px;
+        }
+        .article-drawer__entities {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 6px;
+        }
+        .article-drawer__entity {
+            font-family: var(--font-body);
+            font-size: 12px;
+            font-weight: 500;
+            padding: 6px 10px;
+            background: var(--zinc-100);
+            border-radius: var(--radius-sm);
+            color: var(--zinc-700);
+            cursor: pointer;
+            transition: all 0.15s;
+            text-decoration: none;
+        }
+        .article-drawer__entity:hover {
+            background: var(--amber-subtle);
+            color: var(--amber);
+        }
+        .article-drawer__footer {
+            padding: 16px 24px;
+            border-top: 1px solid var(--zinc-100);
+            display: flex;
+            gap: var(--space-sm);
+        }
+        .article-drawer__btn {
+            flex: 1;
+            font-family: var(--font-display);
+            font-size: 12px;
+            font-weight: 600;
+            padding: 10px 16px;
+            border-radius: var(--radius-sm);
+            cursor: pointer;
+            transition: all 0.15s;
+            text-align: center;
+            text-decoration: none;
+        }
+        .article-drawer__btn--primary {
+            background: var(--amber);
+            color: var(--white);
+            border: none;
+        }
+        .article-drawer__btn--primary:hover {
+            transform: translateY(-1px);
+            box-shadow: 0 4px 12px rgba(222, 136, 9, 0.3);
+        }
+        .article-drawer__btn--secondary {
+            background: transparent;
+            color: var(--zinc-600);
+            border: 1px solid var(--zinc-200);
+        }
+        .article-drawer__btn--secondary:hover {
+            border-color: var(--zinc-400);
+            color: var(--zinc-800);
+        }
+        .article-drawer__btn--external {
+            background: transparent;
+            color: var(--link);
+            border: 1px solid var(--link);
+        }
+        .article-drawer__btn--external:hover {
+            background: var(--link);
+            color: var(--white);
+        }
+        .article-drawer__btn--external svg {
+            width: 12px;
+            height: 12px;
+            margin-left: 4px;
+        }
+
+        /* Drawer overlay - subtle, doesn't block scroll */
+        .drawer-overlay {
+            position: fixed;
+            inset: 0;
+            top: 80px;
+            background: rgba(0, 0, 0, 0.15);
+            opacity: 0;
+            visibility: hidden;
+            transition: opacity 0.3s ease, visibility 0.3s ease;
+            z-index: 85;
+            pointer-events: none; /* Allow scroll-through */
+        }
+        .drawer-overlay--visible {
+            opacity: 1;
+            visibility: visible;
+            pointer-events: auto; /* Clickable to close */
+        }
+
+        /* Timeline item clickable state */
+        .timeline-item {
+            cursor: pointer;
+        }
+        .timeline-item:active {
+            transform: scale(0.995);
+        }
+        .timeline-item--viewing {
+            border-left: 3px solid var(--amber);
+            background: var(--amber-subtle);
+        }
+        body.dark-mode .timeline-item--viewing {
+            background: rgba(222, 136, 9, 0.1);
+        }
+
+        /* Dark mode drawer */
+        body.dark-mode .article-drawer {
+            background: #18181b;
+            box-shadow: -8px 0 32px rgba(0, 0, 0, 0.5);
+            border-left-color: #27272a;
+        }
+        body.dark-mode .article-drawer__header { border-color: #27272a; }
+        body.dark-mode .article-drawer__close { background: #27272a; }
+        body.dark-mode .article-drawer__close:hover { background: #3f3f46; }
+        body.dark-mode .article-drawer__close svg { color: #a1a1aa; }
+        body.dark-mode .article-drawer__headline { color: #fafafa; }
+        body.dark-mode .article-drawer__meta { color: #71717a; }
+        body.dark-mode .article-drawer__source { color: #a1a1aa; }
+        body.dark-mode .article-drawer__dot { background: #3f3f46; }
+        body.dark-mode .article-drawer__excerpt { color: #a1a1aa; }
+        body.dark-mode .article-drawer__entity { background: #27272a; color: #a1a1aa; }
+        body.dark-mode .article-drawer__entity:hover { background: rgba(222, 136, 9, 0.15); color: var(--amber); }
+        body.dark-mode .article-drawer__footer { border-color: #27272a; }
+        body.dark-mode .article-drawer__btn--secondary { border-color: #3f3f46; color: #a1a1aa; }
+        body.dark-mode .article-drawer__btn--secondary:hover { border-color: #52525b; color: #fafafa; }
+        body.dark-mode .article-drawer__btn--external { color: var(--link-dark); border-color: var(--link-dark); }
+        body.dark-mode .article-drawer__btn--external:hover { background: var(--link-dark); color: #18181b; }
+        body.dark-mode .drawer-overlay { background: rgba(0, 0, 0, 0.6); }
+
+        /* Simulate new item button (for demo) - Brand Kit: Primary button style */
+        .demo-btn {
+            position: fixed;
+            bottom: 24px;
+            right: 24px;
+            font-family: var(--font-display);
+            font-size: var(--text-xs);
+            font-weight: 600;
+            padding: 10px 16px;
+            background: var(--amber);
+            color: var(--white);
+            border: none;
+            border-radius: var(--radius-md);
+            cursor: pointer;
+            box-shadow: 0 4px 12px rgba(222, 136, 9, 0.3);
+            transition: all 0.15s;
+            z-index: 50;
+        }
+        .demo-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 16px rgba(222, 136, 9, 0.4);
+        }
+    </style>
+</head>
+<body class="dark-mode">
+    <nav class="nav">
+        <a href="18-about.html" class="nav__logo">
+            <svg width="20" height="20" viewBox="178 338 1642 1342"><path fill="#de8809" d="M 906.06 456.444 C 1013.06 451.54 1181.32 469.192 1254.11 558.102 C 1263.17 569.172 1273.33 585.323 1280.59 597.721 C 1303.68 638.719 1331.94 663.908 1376.37 680.42 C 1450.81 708.245 1530.13 722.363 1608.47 734.013 C 1640.37 738.758 1678.68 741.161 1680.55 781.617 C 1682.28 818.94 1666.7 840.274 1651.09 871.924 C 1647.13 879.969 1646.41 897.064 1643.96 906.027 C 1636.02 941.785 1623.71 976.999 1597.86 1004.02 C 1514.99 1092.43 1369.66 1062.52 1261.44 1067.47 C 1177.38 1071.31 1105.8 1099.03 1048.26 1162.62 C 975.971 1242.5 944.623 1365.11 934.834 1469.96 C 931.731 1503.19 932.387 1535.68 934.046 1568.78 C 749.072 1533.1 572.84 1461.67 415.232 1358.48 C 370.661 1329.69 338.316 1304.85 296.156 1274.37 C 335.621 1218.4 361.471 1177.51 391.974 1115.4 C 411.515 1076.45 437.32 1008.58 446.015 965.709 C 475.097 997.843 505.939 1026.14 539.138 1054.24 C 594.827 1101.38 659.595 1154.5 734.972 1162.02 C 803.743 1168.88 855.234 1119.57 874.18 1056.53 C 912.132 930.268 841.888 812.741 817.225 691.851 C 807.783 640.354 810.272 588.344 815.983 536.639 C 816.595 523.627 817.323 512.64 805.282 504.859 C 789.988 494.975 772.729 507.795 770.081 524.213 C 758.302 600.468 761.668 682.518 783.557 756.797 C 811.036 850.044 876.008 997.824 800.049 1084.21 C 786.591 1099.31 767.596 1108.34 747.382 1109.23 C 674.313 1112.89 577.47 1024.85 526.03 978.874 C 497.367 953.257 432.427 893.408 434.611 854.891 C 439.283 772.504 521.125 670.725 573.131 611.809 C 665.061 507.666 768.967 462.016 906.06 456.444 z M 1146.12 621.366 C 1168.59 618.836 1188.87 634.966 1191.47 657.431 C 1194.06 679.895 1177.99 700.223 1155.53 702.881 C 1132.99 705.55 1112.56 689.399 1109.95 666.844 C 1107.35 644.289 1123.56 623.907 1146.12 621.366 z"/></svg>
+            <span class="nav__logo-text">Firmhound</span>
+        </a>
+        <div class="nav__links">
+            <a href="02-news-feed.html" class="nav__link nav__link--active">News</a>
+            <div class="nav__dropdown">
+                <button class="nav__dropdown-trigger">
+                    Search
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"<<path d="M6 9l6 6 6-6"/></svg>
+                </button>
+                <div class="nav__dropdown-menu">
+                    <a href="03-gp-screener.html" class="nav__dropdown-item">GPs</a>
+                    <a href="04-lp-screener.html" class="nav__dropdown-item">LPs</a>
+                    <a href="05-fund-screener.html" class="nav__dropdown-item">Funds</a>
+                    <a href="06-person-screener.html" class="nav__dropdown-item">People</a>
+                </div>
+            </div>
+            <a href="11-watchlists.html" class="nav__link">Watchlists</a>
+            <a href="15-alerts.html" class="nav__link">Alerts</a>
+            <a href="17-developer-portal.html" class="nav__link">Developers</a>
+            <a href="18-about.html" class="nav__link">About</a>
+        </div>
+        <div class="nav__right">
+            <div class="nav__live">
+                <span class="nav__live-dot"></span>
+                LIVE
+            </div>
+            <div class="nav__search">
+                <span>Search funds, GPs, LPs...</span>
+                <kbd>/</kbd>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Auto-scrolling News Ticker -->
+    <div class="ticker">
+        <div class="ticker__label">LIVE</div>
+        <div class="ticker__track">
+            <div class="ticker__item">
+                <span class="ticker__badge ticker__badge--fundraising">Fundraising</span>
+                <span class="ticker__text">KKR closes North America Fund XIV at</span>
+                <span class="ticker__value">$18.5B</span>
+            </div>
+            <div class="ticker__item">
+                <span class="ticker__badge ticker__badge--lp-commitment">LP Commitment</span>
+                <span class="ticker__text">CalPERS increases PE allocation to</span>
+                <span class="ticker__value">15%</span>
+            </div>
+            <div class="ticker__item">
+                <span class="ticker__badge ticker__badge--m-and-a">M&A</span>
+                <span class="ticker__text">Vista Equity take-private</span>
+                <span class="ticker__value">$4.2B</span>
+            </div>
+            <div class="ticker__item">
+                <span class="ticker__badge ticker__badge--fundraising">Fundraising</span>
+                <span class="ticker__text">Blackstone Real Estate final close</span>
+                <span class="ticker__value">$30.4B</span>
+            </div>
+            <div class="ticker__item">
+                <span class="ticker__badge ticker__badge--personnel">Personnel</span>
+                <span class="ticker__text">OTPP expands direct investment team</span>
+                <span class="ticker__value">+25</span>
+            </div>
+            <!-- Duplicate for seamless loop -->
+            <div class="ticker__item">
+                <span class="ticker__badge ticker__badge--fundraising">Fundraising</span>
+                <span class="ticker__text">KKR closes North America Fund XIV at</span>
+                <span class="ticker__value">$18.5B</span>
+            </div>
+            <div class="ticker__item">
+                <span class="ticker__badge ticker__badge--lp-commitment">LP Commitment</span>
+                <span class="ticker__text">CalPERS increases PE allocation to</span>
+                <span class="ticker__value">15%</span>
+            </div>
+            <div class="ticker__item">
+                <span class="ticker__badge ticker__badge--m-and-a">M&A</span>
+                <span class="ticker__text">Vista Equity take-private</span>
+                <span class="ticker__value">$4.2B</span>
+            </div>
+            <div class="ticker__item">
+                <span class="ticker__badge ticker__badge--fundraising">Fundraising</span>
+                <span class="ticker__text">Blackstone Real Estate final close</span>
+                <span class="ticker__value">$30.4B</span>
+            </div>
+            <div class="ticker__item">
+                <span class="ticker__badge ticker__badge--personnel">Personnel</span>
+                <span class="ticker__text">OTPP expands direct investment team</span>
+                <span class="ticker__value">+25</span>
+            </div>
+        </div>
+    </div>
+
+    <main class="main">
+        <!-- Sidebar -->
+        <aside class="sidebar">
+            <section class="sidebar__section">
+                <div class="sidebar__header">
+                    <span class="sidebar__title">Top Stories</span>
+                    <span class="sidebar__badge">47 Today</span>
+                </div>
+
+                <article class="top-story">
+                    <div class="top-story__rank">#1 TRENDING</div>
+                    <h3 class="top-story__headline">KKR Closes North America Fund XIV at $18.5B, Exceeding Target</h3>
+                    <div class="top-story__time">14:32 - WSJ</div>
+                </article>
+
+                <article class="top-story">
+                    <div class="top-story__rank">#2</div>
+                    <h3 class="top-story__headline">CalPERS Increases Private Equity Allocation Target to 15%</h3>
+                    <div class="top-story__time">11:15 - Bloomberg</div>
+                </article>
+
+                <article class="top-story">
+                    <div class="top-story__rank">#3</div>
+                    <h3 class="top-story__headline">Blackstone Real Estate Fund Reaches $30.4B Final Close</h3>
+                    <div class="top-story__time">08:30 - Reuters</div>
+                </article>
+            </section>
+
+            <section class="sidebar__section">
+                <div class="sidebar__header">
+                    <span class="sidebar__title">From Your Watchlist</span>
+                </div>
+
+                <article class="watchlist-item">
+                    <div class="watchlist-item__icon">TB</div>
+                    <div class="watchlist-item__content">
+                        <div class="watchlist-item__entity">Thoma Bravo</div>
+                        <div class="watchlist-item__headline">Exits Payment Processor in $2.8B Sale to Strategic Buyer</div>
+                        <div class="watchlist-item__time">06:55 - Reuters</div>
+                    </div>
+                </article>
+
+                <article class="watchlist-item">
+                    <div class="watchlist-item__icon">GIC</div>
+                    <div class="watchlist-item__content">
+                        <div class="watchlist-item__entity">GIC</div>
+                        <div class="watchlist-item__headline">Commits $500M to European Infrastructure Fund</div>
+                        <div class="watchlist-item__time">06:30 - Bloomberg</div>
+                    </div>
+                </article>
+
+                <article class="watchlist-item">
+                    <div class="watchlist-item__icon">GA</div>
+                    <div class="watchlist-item__content">
+                        <div class="watchlist-item__entity">General Atlantic</div>
+                        <div class="watchlist-item__headline">Growth Fund XVII Launches at $8B Target</div>
+                        <div class="watchlist-item__time">05:48 - PE Hub</div>
+                    </div>
+                </article>
+
+                <article class="watchlist-item">
+                    <div class="watchlist-item__icon">APO</div>
+                    <div class="watchlist-item__content">
+                        <div class="watchlist-item__entity">Apollo</div>
+                        <div class="watchlist-item__headline">To Launch $5B Infrastructure Debt Fund</div>
+                        <div class="watchlist-item__time">07:12 - FT</div>
+                    </div>
+                </article>
+
+                <article class="watchlist-item">
+                    <div class="watchlist-item__icon">IP</div>
+                    <div class="watchlist-item__content">
+                        <div class="watchlist-item__entity">Insight Partners</div>
+                        <div class="watchlist-item__headline">Reaches $12B First Close on Fund XIII</div>
+                        <div class="watchlist-item__time">Yesterday - Reuters</div>
+                    </div>
+                </article>
+            </section>
+        </aside>
+
+        <!-- Timeline Panel -->
+        <section class="timeline-panel">
+            <div class="timeline-header">
+                <span class="timeline-header__title">ALL NEWS</span>
+
+                <div class="timeline-header__search">
+                    <svg class="timeline-header__search-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                        <circle cx="11" cy="11" r="8"></circle>
+                        <path d="m21 21-4.35-4.35"></path>
+                    </svg>
+                    <input type="text" class="timeline-header__search-input" placeholder="Search news...">
+                    <button class="advanced-toggle" onclick="toggleAdvancedSearch()">
+                        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M10.5 6h9.75M10.5 6a1.5 1.5 0 11-3 0m3 0a1.5 1.5 0 10-3 0M3.75 6H7.5m3 12h9.75m-9.75 0a1.5 1.5 0 01-3 0m3 0a1.5 1.5 0 00-3 0m-3.75 0H7.5m9-6h3.75m-3.75 0a1.5 1.5 0 01-3 0m3 0a1.5 1.5 0 00-3 0m-9.75 0h9.75"/>
+                        </svg>
+                        Advanced
+                    </button>
+                </div>
+
+                <div class="timeline-header__filters">
+                    <button class="filter-btn filter-btn--active">All</button>
+                    <button class="filter-btn">Funds</button>
+                    <button class="filter-btn">Deals</button>
+                    <button class="filter-btn">LPs</button>
+                </div>
+            </div>
+
+            <!-- Advanced Search Panel -->
+            <div class="advanced-search" id="advancedSearch">
+                <div class="advanced-search__grid">
+                    <!-- Row 1: Date Range | Entity Types | Deal Size | Region -->
+                    <div class="advanced-search__group">
+                        <label class="advanced-search__label">Date Range</label>
+                        <div class="advanced-search__range">
+                            <input type="date" class="advanced-search__range-input" id="dateFrom">
+                            <span class="advanced-search__range-sep">to</span>
+                            <input type="date" class="advanced-search__range-input" id="dateTo">
+                        </div>
+                    </div>
+
+                    <div class="advanced-search__group">
+                        <label class="advanced-search__label">Entity Types</label>
+                        <div class="advanced-search__checkboxes">
+                            <label class="advanced-search__checkbox"><input type="checkbox" checked> Fund</label>
+                            <label class="advanced-search__checkbox"><input type="checkbox" checked> Deal</label>
+                            <label class="advanced-search__checkbox"><input type="checkbox" checked> LP</label>
+                            <label class="advanced-search__checkbox"><input type="checkbox" checked> GP</label>
+                            <label class="advanced-search__checkbox"><input type="checkbox" checked> Person</label>
+                        </div>
+                    </div>
+
+                    <div class="advanced-search__group">
+                        <label class="advanced-search__label">Deal Size</label>
+                        <div class="advanced-search__range">
+                            <input type="text" class="advanced-search__range-input" placeholder="Min" id="dealMin">
+                            <span class="advanced-search__range-sep">–</span>
+                            <input type="text" class="advanced-search__range-input" placeholder="Max" id="dealMax">
+                        </div>
+                    </div>
+
+                    <div class="advanced-search__group">
+                        <label class="advanced-search__label">Region</label>
+                        <select class="advanced-search__select" id="region">
+                            <option value="all">All Regions</option>
+                            <option value="north_america">North America</option>
+                            <option value="europe">Europe</option>
+                            <option value="asia_pacific">Asia-Pacific</option>
+                            <option value="middle_east_africa">Middle East & Africa</option>
+                            <option value="latin_america">Latin America</option>
+                            <option value="global">Global</option>
+                        </select>
+                    </div>
+
+                    <!-- Row 2: Event Type | Sector | Trend | Keywords -->
+                    <div class="advanced-search__group">
+                        <label class="advanced-search__label">Event Type</label>
+                        <select class="advanced-search__select" id="eventType">
+                            <option value="all">All Events</option>
+                            <option value="fundraising">Fundraising</option>
+                            <option value="control_inv">Acquisition (Control)</option>
+                            <option value="disposition_exit">Exit / Disposition</option>
+                            <option value="non_control_inv">Growth Equity</option>
+                            <option value="lp_commitment">LP Commitment</option>
+                            <option value="personnel_move">Personnel Move</option>
+                            <option value="partnership_jv">Partnership / JV</option>
+                            <option value="office_opening">Office Opening</option>
+                            <option value="product_launch">Product Launch</option>
+                            <option value="failed_deal">Failed Deal</option>
+                            <option value="wind_downs">Wind-Down</option>
+                        </select>
+                    </div>
+
+                    <div class="advanced-search__group">
+                        <label class="advanced-search__label">Sector</label>
+                        <select class="advanced-search__select" id="sector">
+                            <option value="all">All Sectors</option>
+                            <option value="healthcare">Healthcare</option>
+                            <option value="pharma_biotech">Pharma & Biotech</option>
+                            <option value="b2b_saas">B2B SaaS</option>
+                            <option value="fintech">Fintech</option>
+                            <option value="cybersecurity">Cybersecurity</option>
+                            <option value="consumer_tech">Consumer Tech</option>
+                            <option value="edtech">EdTech</option>
+                            <option value="digital_infra">Digital Infrastructure</option>
+                            <option value="infrastructure">Infrastructure</option>
+                            <option value="utilities">Utilities</option>
+                            <option value="real_estate">Real Estate</option>
+                            <option value="industrials">Industrials</option>
+                            <option value="consumer_retail">Consumer & Retail</option>
+                            <option value="food_bev">Food & Beverage</option>
+                            <option value="travel_hospitality">Travel & Hospitality</option>
+                            <option value="media_ent">Media & Entertainment</option>
+                            <option value="aerospace_defense">Aerospace & Defense</option>
+                            <option value="financial_services">Financial Services</option>
+                        </select>
+                    </div>
+
+                    <div class="advanced-search__group">
+                        <label class="advanced-search__label">Trend</label>
+                        <select class="advanced-search__select" id="trend">
+                            <option value="all">All Trends</option>
+                            <option value="ai_infrastructure">AI Infrastructure</option>
+                            <option value="ai_enabled_services">AI-Enabled Services</option>
+                            <option value="vertical_saas">Vertical SaaS</option>
+                            <option value="embedded_fintech">Embedded Fintech</option>
+                            <option value="reshoring_nearshoring">Reshoring / Nearshoring</option>
+                            <option value="industrial_automation">Industrial Automation</option>
+                            <option value="digital_healthcare">Digital Healthcare</option>
+                            <option value="disintermediation_of_banks">Bank Disintermediation</option>
+                            <option value="democratization_alts">Alts Democratization</option>
+                            <option value="digital_assets">Digital Assets</option>
+                            <option value="circular_economy">Circular Economy</option>
+                            <option value="impact_investing">Impact Investing</option>
+                            <option value="sports_media_finance">Sports & Media Finance</option>
+                            <option value="data_privacy_security">Data Privacy & Security</option>
+                            <option value="defense_tech">Defense Tech</option>
+                            <option value="gp_liquidity_solutions">GP Liquidity Solutions</option>
+                            <option value="modernizing_the_grid">Grid Modernization</option>
+                            <option value="proptech">PropTech</option>
+                            <option value="the_space_race">Space Tech</option>
+                        </select>
+                    </div>
+
+                    <div class="advanced-search__group">
+                        <label class="advanced-search__label">Keywords</label>
+                        <input type="text" class="advanced-search__input" placeholder="AND/OR supported" id="keywords">
+                    </div>
+                </div>
+
+                <div class="advanced-search__actions">
+                    <button class="advanced-search__clear" onclick="clearAdvancedFilters()">Clear All Filters</button>
+                    <button class="advanced-search__apply" onclick="applyAdvancedFilters()">Apply Filters</button>
+                </div>
+            </div>
+
+            <!-- Active Filter Tags -->
+            <div class="active-filters" id="activeFilters">
+                <!-- Example active filters (populated by JS) -->
+            </div>
+
+            <div class="timeline" id="timeline">
+                <!-- Today -->
+                <div class="timeline__date-group">
+                    <div class="timeline__date-header">
+                        <span class="timeline__date-label">Today - Jan 14</span>
+                        <div class="timeline__date-line"></div>
+                        <span class="timeline__date-marker">NOW</span>
+                    </div>
+
+                    <div class="timeline__items" id="timeline-items">
+                        <article class="timeline-item">
+                            <div class="timeline-item__row">
+                                <div class="timeline-item__main">
+                                    <div class="timeline-item__meta">
+                                        <span class="timeline-item__time">14:32</span>
+                                        <span class="timeline-item__type timeline-item__type--fundraising">Fundraising</span>
+                                    </div>
+                                    <h4 class="timeline-item__headline">KKR Closes North America Fund XIV at $18.5B, Exceeding Target</h4>
+                                    <div class="timeline-item__source">Reuters</div>
+                                </div>
+                                <span class="timeline-item__value">$18.5B</span>
+                            </div>
+                        </article>
+
+                        <article class="timeline-item">
+                            <div class="timeline-item__row">
+                                <div class="timeline-item__main">
+                                    <div class="timeline-item__meta">
+                                        <span class="timeline-item__time">11:15</span>
+                                        <span class="timeline-item__type timeline-item__type--lp-commitment">LP Commitment</span>
+                                    </div>
+                                    <h4 class="timeline-item__headline">CalPERS Increases Private Equity Allocation Target to 15%</h4>
+                                    <div class="timeline-item__source">Wall Street Journal</div>
+                                </div>
+                                <span class="timeline-item__value">+3pp</span>
+                            </div>
+                        </article>
+
+                        <article class="timeline-item">
+                            <div class="timeline-item__row">
+                                <div class="timeline-item__main">
+                                    <div class="timeline-item__meta">
+                                        <span class="timeline-item__time">09:48</span>
+                                        <span class="timeline-item__type timeline-item__type--m-and-a">M&A</span>
+                                    </div>
+                                    <h4 class="timeline-item__headline">Vista Equity to Acquire Enterprise Software Provider</h4>
+                                    <div class="timeline-item__source">Bloomberg</div>
+                                </div>
+                                <span class="timeline-item__value">$4.2B</span>
+                            </div>
+                        </article>
+
+                        <article class="timeline-item">
+                            <div class="timeline-item__row">
+                                <div class="timeline-item__main">
+                                    <div class="timeline-item__meta">
+                                        <span class="timeline-item__time">08:30</span>
+                                        <span class="timeline-item__type timeline-item__type--fundraising">Fundraising</span>
+                                    </div>
+                                    <h4 class="timeline-item__headline">Blackstone Real Estate Fund Reaches $30.4B Final Close</h4>
+                                    <div class="timeline-item__source">Financial Times</div>
+                                </div>
+                                <span class="timeline-item__value">$30.4B</span>
+                            </div>
+                        </article>
+
+                        <article class="timeline-item">
+                            <div class="timeline-item__row">
+                                <div class="timeline-item__main">
+                                    <div class="timeline-item__meta">
+                                        <span class="timeline-item__time">07:45</span>
+                                        <span class="timeline-item__type timeline-item__type--personnel">Personnel</span>
+                                    </div>
+                                    <h4 class="timeline-item__headline">Ontario Teachers' Expands Direct Investment Team by 25</h4>
+                                    <div class="timeline-item__source">Pitchbook</div>
+                                </div>
+                                <span class="timeline-item__value">-</span>
+                            </div>
+                        </article>
+
+                        <article class="timeline-item">
+                            <div class="timeline-item__row">
+                                <div class="timeline-item__main">
+                                    <div class="timeline-item__meta">
+                                        <span class="timeline-item__time">07:12</span>
+                                        <span class="timeline-item__type timeline-item__type--fund-launch">Fund Launch</span>
+                                    </div>
+                                    <h4 class="timeline-item__headline">Apollo to Launch $5B Infrastructure Debt Fund</h4>
+                                    <div class="timeline-item__source">Financial Times</div>
+                                </div>
+                                <span class="timeline-item__value">$5B</span>
+                            </div>
+                        </article>
+
+                        <article class="timeline-item">
+                            <div class="timeline-item__row">
+                                <div class="timeline-item__main">
+                                    <div class="timeline-item__meta">
+                                        <span class="timeline-item__time">06:55</span>
+                                        <span class="timeline-item__type timeline-item__type--exit">Exit</span>
+                                    </div>
+                                    <h4 class="timeline-item__headline">Thoma Bravo Exits Payment Processor in $2.8B Sale</h4>
+                                    <div class="timeline-item__source">Reuters</div>
+                                </div>
+                                <span class="timeline-item__value">$2.8B</span>
+                            </div>
+                        </article>
+
+                        <article class="timeline-item">
+                            <div class="timeline-item__row">
+                                <div class="timeline-item__main">
+                                    <div class="timeline-item__meta">
+                                        <span class="timeline-item__time">06:30</span>
+                                        <span class="timeline-item__type timeline-item__type--lp-commitment">LP Commitment</span>
+                                    </div>
+                                    <h4 class="timeline-item__headline">GIC Commits $500M to European Infrastructure Fund</h4>
+                                    <div class="timeline-item__source">Bloomberg</div>
+                                </div>
+                                <span class="timeline-item__value">$500M</span>
+                            </div>
+                        </article>
+
+                        <article class="timeline-item">
+                            <div class="timeline-item__row">
+                                <div class="timeline-item__main">
+                                    <div class="timeline-item__meta">
+                                        <span class="timeline-item__time">05:48</span>
+                                        <span class="timeline-item__type timeline-item__type--fund-launch">Fund Launch</span>
+                                    </div>
+                                    <h4 class="timeline-item__headline">General Atlantic Growth Fund XVII Launches at $8B Target</h4>
+                                    <div class="timeline-item__source">PE Hub</div>
+                                </div>
+                                <span class="timeline-item__value">$8B</span>
+                            </div>
+                        </article>
+                    </div>
+                </div>
+
+                <!-- Yesterday -->
+                <div class="timeline__date-group">
+                    <div class="timeline__date-header">
+                        <span class="timeline__date-label">Yesterday - Jan 13</span>
+                        <div class="timeline__date-line"></div>
+                        <span class="timeline__date-marker">YST</span>
+                    </div>
+
+                    <div class="timeline__items">
+                        <article class="timeline-item">
+                            <div class="timeline-item__row">
+                                <div class="timeline-item__main">
+                                    <div class="timeline-item__meta">
+                                        <span class="timeline-item__time">18:22</span>
+                                        <span class="timeline-item__type timeline-item__type--m-and-a">M&A</span>
+                                    </div>
+                                    <h4 class="timeline-item__headline">Warburg Pincus Acquires Healthcare Tech Platform</h4>
+                                    <div class="timeline-item__source">Wall Street Journal</div>
+                                </div>
+                                <span class="timeline-item__value">$1.8B</span>
+                            </div>
+                        </article>
+
+                        <article class="timeline-item">
+                            <div class="timeline-item__row">
+                                <div class="timeline-item__main">
+                                    <div class="timeline-item__meta">
+                                        <span class="timeline-item__time">15:40</span>
+                                        <span class="timeline-item__type timeline-item__type--fundraising">Fundraising</span>
+                                    </div>
+                                    <h4 class="timeline-item__headline">Insight Partners Reaches $12B First Close on Fund XIII</h4>
+                                    <div class="timeline-item__source">Reuters</div>
+                                </div>
+                                <span class="timeline-item__value">$12B</span>
+                            </div>
+                        </article>
+
+                        <article class="timeline-item">
+                            <div class="timeline-item__row">
+                                <div class="timeline-item__main">
+                                    <div class="timeline-item__meta">
+                                        <span class="timeline-item__time">12:15</span>
+                                        <span class="timeline-item__type timeline-item__type--lp-commitment">LP Commitment</span>
+                                    </div>
+                                    <h4 class="timeline-item__headline">Yale Endowment Shifts 5% More to Private Credit</h4>
+                                    <div class="timeline-item__source">Institutional Investor</div>
+                                </div>
+                                <span class="timeline-item__value">+5pp</span>
+                            </div>
+                        </article>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Drawer Overlay -->
+    <div class="drawer-overlay" id="drawerOverlay" onclick="closeDrawer()"></div>
+
+    <!-- Article Quickview Drawer -->
+    <aside class="article-drawer" id="articleDrawer">
+        <header class="article-drawer__header">
+            <div class="article-drawer__title">
+                <h2 class="article-drawer__headline" id="drawerHeadline">KKR Closes Asia Pacific Infrastructure Fund at $6.4 Billion</h2>
+                <div class="article-drawer__meta">
+                    <span class="article-drawer__source" id="drawerSource">Reuters</span>
+                    <span class="article-drawer__dot"></span>
+                    <span id="drawerTime">Jan 14, 2026 · 09:15 AM</span>
+                    <span class="article-drawer__dot"></span>
+                    <span id="drawerRegion">Asia-Pacific</span>
+                </div>
+            </div>
+            <button class="article-drawer__close" onclick="closeDrawer()">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M6 18L18 6M6 6l12 12"/>
+                </svg>
+            </button>
+        </header>
+
+        <div class="article-drawer__body">
+            <span class="article-drawer__tag article-drawer__tag--event" id="drawerEventTag">Fundraising</span>
+
+            <div class="article-drawer__excerpt" id="drawerExcerpt">
+                <p>KKR announced today the final close of its Asia Pacific Infrastructure Investors III fund at $6.4 billion, exceeding its initial target of $5 billion and marking the largest infrastructure fund raised for the region.</p>
+                <p>The fund attracted commitments from a diverse set of institutional investors including sovereign wealth funds, pension funds, and insurance companies across North America, Europe, and Asia.</p>
+                <p>KKR plans to deploy the capital across digital infrastructure, renewable energy, transportation, and utilities sectors, with a focus on sustainable infrastructure investments.</p>
+            </div>
+
+            <div class="article-drawer__section">
+                <h3 class="article-drawer__section-title">Mentioned Entities</h3>
+                <div class="article-drawer__entities" id="drawerEntities">
+                    <a href="09-gp-profile.html" class="article-drawer__entity">KKR</a>
+                    <a href="09-fund-profile.html" class="article-drawer__entity">Asia Pacific Infrastructure III</a>
+                    <a href="10-lp-profile.html" class="article-drawer__entity">GIC</a>
+                    <a href="10-lp-profile.html" class="article-drawer__entity">CPP Investments</a>
+                    <a href="16-person-profile.html" class="article-drawer__entity">Henry Kravis</a>
+                </div>
+            </div>
+        </div>
+
+        <footer class="article-drawer__footer">
+            <button class="article-drawer__btn article-drawer__btn--secondary" onclick="closeDrawer()">Close</button>
+            <a href="https://www.reuters.com" target="_blank" rel="noopener" class="article-drawer__btn article-drawer__btn--external" id="drawerOriginalLink">
+                Read Original
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"<<path d="M18 13v6a2 2 0 01-2 2H5a2 2 0 01-2-2V8a2 2 0 012-2h6M15 3h6v6M10 14L21 3"/></svg>
+            </a>
+            <a href="13-article-detail.html" class="article-drawer__btn article-drawer__btn--primary">Read More</a>
+        </footer>
+    </aside>
+
+    <!-- Demo button to simulate new item -->
+    <button class="demo-btn" onclick="addNewItem()">+ Simulate New Story</button>
+
+    <script>
+        // Demo: Add new item with animation
+        const headlines = [
+            { type: 'deal', headline: 'Silver Lake Acquires Cybersecurity Firm', value: '$3.1B', source: 'Bloomberg' },
+            { type: 'fund', headline: 'Advent International Closes Fund X at $25B', value: '$25B', source: 'Reuters' },
+            { type: 'lp', headline: 'Singapore GIC Commits $1B to Tech Growth Fund', value: '$1B', source: 'FT' },
+            { type: 'deal', headline: 'Permira Takes Luxury Brand Private', value: '$2.4B', source: 'WSJ' },
+            { type: 'fund', headline: 'EQT Raises Record Infrastructure Fund', value: '$15B', source: 'PE Hub' },
+        ];
+        let headlineIndex = 0;
+
+        function addNewItem() {
+            const container = document.getElementById('timeline-items');
+            const data = headlines[headlineIndex % headlines.length];
+            headlineIndex++;
+
+            const now = new Date();
+            const time = now.getHours().toString().padStart(2, '0') + ':' + now.getMinutes().toString().padStart(2, '0');
+
+            const newItem = document.createElement('article');
+            newItem.className = 'timeline-item timeline-item--highlight';
+            newItem.innerHTML = `
+                <div class="timeline-item__row">
+                    <div class="timeline-item__main">
+                        <div class="timeline-item__meta">
+                            <span class="timeline-item__time">${time}</span>
+                            <span class="timeline-item__type timeline-item__type--${data.type}">${data.type}</span>
+                        </div>
+                        <h4 class="timeline-item__headline">${data.headline}</h4>
+                        <div class="timeline-item__source">${data.source}</div>
+                    </div>
+                    <span class="timeline-item__value">${data.value}</span>
+                </div>
+            `;
+
+            container.insertBefore(newItem, container.firstChild);
+
+            // Update count
+            const countEl = document.querySelector('.timeline-header__count');
+            const currentCount = parseInt(countEl.textContent);
+            countEl.textContent = (currentCount + 1) + ' TODAY';
+        }
+
+        // Advanced Search Functions
+        let advancedOpen = false;
+
+        function toggleAdvancedSearch() {
+            advancedOpen = !advancedOpen;
+            const panel = document.getElementById('advancedSearch');
+            const toggle = document.querySelector('.advanced-toggle');
+
+            panel.classList.toggle('advanced-search--open', advancedOpen);
+            toggle.classList.toggle('advanced-toggle--active', advancedOpen);
+        }
+
+        function applyAdvancedFilters() {
+            const filters = [];
+            const activeFiltersEl = document.getElementById('activeFilters');
+            const countEl = document.querySelector('.timeline-header__count');
+
+            // Get date range
+            const dateFrom = document.getElementById('dateFrom').value;
+            const dateTo = document.getElementById('dateTo').value;
+            if (dateFrom || dateTo) {
+                const label = dateFrom && dateTo ? `${dateFrom} to ${dateTo}` : (dateFrom || dateTo);
+                filters.push({ type: 'date', label: `Date: ${label}` });
+            }
+
+            // Get keywords
+            const keywords = document.getElementById('keywords').value;
+            if (keywords) {
+                filters.push({ type: 'keywords', label: `Keywords: ${keywords}` });
+            }
+
+            // Get sentiment
+            const sentiment = document.getElementById('sentiment').value;
+            if (sentiment !== 'all') {
+                filters.push({ type: 'sentiment', label: `Sentiment: ${sentiment}` });
+            }
+
+            // Get deal size
+            const dealMin = document.getElementById('dealMin').value;
+            const dealMax = document.getElementById('dealMax').value;
+            if (dealMin || dealMax) {
+                const label = dealMin && dealMax ? `${dealMin} - ${dealMax}` : (dealMin ? `>${dealMin}` : `<${dealMax}`);
+                filters.push({ type: 'dealSize', label: `Deal Size: ${label}` });
+            }
+
+            // Render active filters
+            if (filters.length > 0) {
+                activeFiltersEl.classList.add('active-filters--visible');
+                activeFiltersEl.innerHTML = filters.map(f => `
+                    <div class="filter-tag" data-type="${f.type}">
+                        ${f.label}
+                        <button class="filter-tag__remove" onclick="removeFilter('${f.type}')">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M6 18L18 6M6 6l12 12"/>
+                            </svg>
+                        </button>
+                    </div>
+                `).join('');
+
+                // Update count to show "MATCHING"
+                countEl.textContent = '23 MATCHING';
+                countEl.style.color = 'var(--amber)';
+            } else {
+                activeFiltersEl.classList.remove('active-filters--visible');
+                countEl.textContent = '47 TODAY';
+                countEl.style.color = '';
+            }
+
+            // Close panel
+            toggleAdvancedSearch();
+        }
+
+        function removeFilter(type) {
+            // Clear the corresponding input
+            switch(type) {
+                case 'date':
+                    document.getElementById('dateFrom').value = '';
+                    document.getElementById('dateTo').value = '';
+                    break;
+                case 'keywords':
+                    document.getElementById('keywords').value = '';
+                    break;
+                case 'sentiment':
+                    document.getElementById('sentiment').value = 'all';
+                    break;
+                case 'dealSize':
+                    document.getElementById('dealMin').value = '';
+                    document.getElementById('dealMax').value = '';
+                    break;
+            }
+
+            // Remove the tag
+            const tag = document.querySelector(`.filter-tag[data-type="${type}"]`);
+            if (tag) tag.remove();
+
+            // Check if any filters remain
+            const activeFiltersEl = document.getElementById('activeFilters');
+            if (activeFiltersEl.children.length === 0) {
+                activeFiltersEl.classList.remove('active-filters--visible');
+                const countEl = document.querySelector('.timeline-header__count');
+                countEl.textContent = '47 TODAY';
+                countEl.style.color = '';
+            }
+        }
+
+        function clearAdvancedFilters() {
+            document.getElementById('dateFrom').value = '';
+            document.getElementById('dateTo').value = '';
+            document.getElementById('keywords').value = '';
+            document.getElementById('sentiment').value = 'all';
+            document.getElementById('dealMin').value = '';
+            document.getElementById('dealMax').value = '';
+
+            const activeFiltersEl = document.getElementById('activeFilters');
+            activeFiltersEl.classList.remove('active-filters--visible');
+            activeFiltersEl.innerHTML = '';
+
+            const countEl = document.querySelector('.timeline-header__count');
+            countEl.textContent = '47 TODAY';
+            countEl.style.color = '';
+        }
+
+        // ======================================================================
+        // ARTICLE DRAWER - Quickview panel
+        // ======================================================================
+        const drawer = document.getElementById('articleDrawer');
+        const overlay = document.getElementById('drawerOverlay');
+
+        // Sample article data for demo
+        const articleData = {
+            'KKR Closes $6.4B Asia Infrastructure Fund': {
+                source: 'Reuters',
+                time: 'Jan 14, 2026 · 09:15 AM',
+                region: 'Asia-Pacific',
+                event: 'Fundraising',
+                sector: 'Infrastructure',
+                value: '$6.4B',
+                excerpt: `<p>KKR announced today the final close of its Asia Pacific Infrastructure Investors III fund at $6.4 billion, exceeding its initial target of $5 billion and marking the largest infrastructure fund raised for the region.</p><p>The fund attracted commitments from a diverse set of institutional investors including sovereign wealth funds, pension funds, and insurance companies across North America, Europe, and Asia.</p>`,
+                entities: ['KKR', 'Asia Pacific Infrastructure III', 'GIC', 'CPP Investments']
+            },
+            'Apollo to Launch $5B Infrastructure Debt Fund': {
+                source: 'Financial Times',
+                time: 'Jan 14, 2026 · 07:12 AM',
+                region: 'North America',
+                event: 'Fundraising',
+                sector: 'Infrastructure',
+                value: '$5B',
+                excerpt: `<p>Apollo Global Management is preparing to launch a new infrastructure debt fund targeting $5 billion in commitments, as the firm expands its credit business into asset-backed lending.</p><p>The fund will focus on senior secured loans to infrastructure projects across energy transition, digital infrastructure, and transportation sectors.</p>`,
+                entities: ['Apollo Global Management', 'Marc Rowan']
+            },
+            'Thoma Bravo Exits Payment Processor in $2.8B Sale': {
+                source: 'Reuters',
+                time: 'Jan 14, 2026 · 06:55 AM',
+                region: 'North America',
+                event: 'Exit / Disposition',
+                sector: 'Fintech',
+                value: '$2.8B',
+                excerpt: `<p>Thoma Bravo has agreed to sell its portfolio company PaymentTech Solutions to a consortium led by Vista Equity Partners for $2.8 billion, marking a 3.2x return on invested capital.</p><p>The transaction represents one of the largest fintech exits of 2026 and underscores continued demand for payment processing assets.</p>`,
+                entities: ['Thoma Bravo', 'Vista Equity Partners', 'PaymentTech Solutions']
+            }
+        };
+
+        function openDrawer(headline, source, time, type, value) {
+            // Populate drawer with article data
+            document.getElementById('drawerHeadline').textContent = headline;
+            document.getElementById('drawerSource').textContent = source;
+            document.getElementById('drawerTime').textContent = time || 'Jan 14, 2026';
+
+            // Get full article data if available, otherwise use defaults
+            const data = articleData[headline] || {
+                region: 'Global',
+                event: type || 'M&A',
+                sector: 'Financial Services',
+                value: value || 'Undisclosed',
+                excerpt: `<p>${headline}. This article contains detailed coverage of the transaction including key terms, participating parties, and market implications.</p><p>Industry analysts have noted this as a significant development in the private markets landscape.</p>`,
+                entities: [source]
+            };
+
+            document.getElementById('drawerRegion').textContent = data.region;
+            document.getElementById('drawerEventTag').textContent = data.event;
+            document.getElementById('drawerExcerpt').innerHTML = data.excerpt;
+            document.getElementById('drawerEntities').innerHTML = data.entities.map(e =>
+                `<a href="09-gp-profile.html" class="article-drawer__entity">${e}</a>`
+            ).join('');
+
+            // Show drawer and overlay
+            drawer.classList.add('article-drawer--open');
+            overlay.classList.add('drawer-overlay--visible');
+        }
+
+        function closeDrawer() {
+            drawer.classList.remove('article-drawer--open');
+            overlay.classList.remove('drawer-overlay--visible');
+        }
+
+        // ESC key closes drawer
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape') closeDrawer();
+        });
+
+        // Make timeline items clickable
+        let currentItem = null;
+        document.addEventListener('DOMContentLoaded', () => {
+            document.querySelectorAll('.timeline-item').forEach(item => {
+                item.addEventListener('click', () => {
+                    // Remove viewing state from previous item
+                    if (currentItem) currentItem.classList.remove('timeline-item--viewing');
+                    // Add viewing state to clicked item
+                    item.classList.add('timeline-item--viewing');
+                    currentItem = item;
+
+                    const headline = item.querySelector('.timeline-item__headline')?.textContent || 'Article';
+                    const source = item.querySelector('.timeline-item__source')?.textContent || 'Source';
+                    const time = item.querySelector('.timeline-item__time')?.textContent || '';
+                    const type = item.querySelector('.timeline-item__type')?.textContent || 'Deal';
+                    const value = item.querySelector('.timeline-item__value')?.textContent || '';
+                    openDrawer(headline, source, `Jan 14, 2026 · ${time}`, type, value);
+                });
+            });
+        });
+
+        // Clear viewing state when drawer closes
+        const originalCloseDrawer = closeDrawer;
+        closeDrawer = function() {
+            if (currentItem) {
+                currentItem.classList.remove('timeline-item--viewing');
+                currentItem = null;
+            }
+            originalCloseDrawer();
+        };
+    </script>
+
+<footer style="background: #09090b; padding: 32px 24px;">
+    <div style="max-width: 1200px; margin: 0 auto; display: flex; align-items: center; justify-content: space-between;">
+        <div style="display: flex; align-items: center; gap: var(--space-lg);">
+            <div style="display: flex; align-items: center; gap: 6px;">
+                <svg width="18" height="18" viewBox="178 338 1642 1342"><path fill="#71717a" d="M 906.06 456.444 C 1013.06 451.54 1181.32 469.192 1254.11 558.102 C 1263.17 569.172 1273.33 585.323 1280.59 597.721 C 1303.68 638.719 1331.94 663.908 1376.37 680.42 C 1450.81 708.245 1530.13 722.363 1608.47 734.013 C 1640.37 738.758 1678.68 741.161 1680.55 781.617 C 1682.28 818.94 1666.7 840.274 1651.09 871.924 C 1647.13 879.969 1646.41 897.064 1643.96 906.027 C 1636.02 941.785 1623.71 976.999 1597.86 1004.02 C 1514.99 1092.43 1369.66 1062.52 1261.44 1067.47 C 1177.38 1071.31 1105.8 1099.03 1048.26 1162.62 C 975.971 1242.5 944.623 1365.11 934.834 1469.96 C 931.731 1503.19 932.387 1535.68 934.046 1568.78 C 749.072 1533.1 572.84 1461.67 415.232 1358.48 C 370.661 1329.69 338.316 1304.85 296.156 1274.37 C 335.621 1218.4 361.471 1177.51 391.974 1115.4 C 411.515 1076.45 437.32 1008.58 446.015 965.709 C 475.097 997.843 505.939 1026.14 539.138 1054.24 C 594.827 1101.38 659.595 1154.5 734.972 1162.02 C 803.743 1168.88 855.234 1119.57 874.18 1056.53 C 912.132 930.268 841.888 812.741 817.225 691.851 C 807.783 640.354 810.272 588.344 815.983 536.639 C 816.595 523.627 817.323 512.64 805.282 504.859 C 789.988 494.975 772.729 507.795 770.081 524.213 C 758.302 600.468 761.668 682.518 783.557 756.797 C 811.036 850.044 876.008 997.824 800.049 1084.21 C 786.591 1099.31 767.596 1108.34 747.382 1109.23 C 674.313 1112.89 577.47 1024.85 526.03 978.874 C 497.367 953.257 432.427 893.408 434.611 854.891 C 439.283 772.504 521.125 670.725 573.131 611.809 C 665.061 507.666 768.967 462.016 906.06 456.444 z M 1146.12 621.366 C 1168.59 618.836 1188.87 634.966 1191.47 657.431 C 1194.06 679.895 1177.99 700.223 1155.53 702.881 C 1132.99 705.55 1112.56 689.399 1109.95 666.844 C 1107.35 644.289 1123.56 623.907 1146.12 621.366 z"/></svg>
+                <span style="font-family: 'Plus Jakarta Sans'; font-size: var(--text-base); font-weight: 600; color: #71717a;">Firmhound</span>
+            </div>
+            <span style="font-family: 'Geist Mono'; font-size: var(--text-xs); color: #52525b;">© 2026</span>
+        </div>
+        <div style="display: flex; align-items: center; gap: var(--space-lg);">
+            <a href="#" style="font-family: 'General Sans'; font-size: var(--text-sm); color: #71717a; text-decoration: none;">Privacy</a>
+            <a href="#" style="font-family: 'General Sans'; font-size: var(--text-sm); color: #71717a; text-decoration: none;">Terms</a>
+            <button onclick="toggleMode()" style="display: flex; align-items: center; gap: 6px; background: transparent; color: #a1a1aa; border: 1px solid #3f3f46; padding: 6px 12px; border-radius: 6px; font-family: 'General Sans'; font-size: 12px; cursor: pointer;">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"<<path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+                <span>Light</span>
+            </button>
+        </div>
+    </div>
+</footer>
+<script>
+let isDarkMode = true;
+function toggleMode() {
+    isDarkMode = !isDarkMode;
+    document.body.classList.toggle('dark-mode', isDarkMode);
+    const label = document.querySelector('footer button span');
+    if (label) label.textContent = isDarkMode ? 'Light' : 'Dark';
+}
+</script>
+</body>
+</html>

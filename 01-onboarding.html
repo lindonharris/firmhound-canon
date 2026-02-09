@@ -1,0 +1,1256 @@
+<!DOCTYPE html>
+<html lang="en">
+<!--
+UI POLISH ISSUES FOUND (2026-02-08):
+  1. [SPACING] Hard-coded padding/margin values → Replaced 14 instances with --space-* variables
+  2. [TYPOGRAPHY] Hard-coded font sizes → Replaced 20 instances with --text-* variables
+  3. [FORMS] Multi-step form spacing now systematic
+
+FIXED: Design tokens across onboarding flow
+VERIFIED: Dark mode, hover states from _ui-polish.css
+-->
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="fonts.css">
+    <link rel="stylesheet" href="_responsive.css">
+    <link rel="stylesheet" href="_ui-polish.css">
+    <title>Get Started | Firmhound</title>
+    <!-- Brand Kit Typography: Plus Jakarta Sans + Satoshi + General Sans + Geist Mono -->
+    <style>
+        *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+        :root {
+            /* Brand Kit Typography */
+            --font-display: 'Plus Jakarta Sans', sans-serif;
+            --font-heading: 'Satoshi', sans-serif;
+            --font-body: 'General Sans', sans-serif;
+            --font-mono: 'Geist Mono', monospace;
+
+            /* Brand Kit Colors - Primary */
+            --amber: #de8809;
+            --amber-subtle: rgba(222, 136, 9, 0.15);
+            --black: #09090b;
+            --white: #ffffff;
+
+            /* Brand Kit Colors - Zinc Scale */
+            --zinc-50: #fafafa;
+            --zinc-100: #f4f4f5;
+            --zinc-200: #e4e4e7;
+            --zinc-400: #a1a1aa;
+            --zinc-500: #71717a;
+            --zinc-600: #52525b;
+            --zinc-700: #3f3f46;
+            --zinc-800: #27272a;
+            --zinc-900: #18181b;
+            --zinc-950: #09090b;
+            --zinc-1000: #0f0f11;
+
+            /* Brand Kit Colors - Semantic */
+            --link: #2563eb;
+            --link-dark: #60a5fa;
+            --success: #16a34a;
+            --success-dark: #4ade80;
+            --success-bg: rgba(34, 197, 94, 0.15);
+            --warning: #ca8a04;
+            --warning-bg: rgba(234, 179, 8, 0.15);
+            --error: #dc2626;
+            --error-bg: rgba(239, 68, 68, 0.15);
+
+            /* Brand Kit Shadows */
+            --shadow-card: 0 1px 3px rgba(0,0,0,0.1);
+            --shadow-elevated: 0 4px 12px rgba(0,0,0,0.08);
+
+            /* Brand Kit Radius */
+            --radius-sm: 4px;
+            --radius-md: 6px;
+            --radius-lg: 8px;
+            --radius-xl: 12px;
+        }
+
+        /* ======================================================================
+           DARK MODE - Beautiful Edition (Brand Kit Standard)
+           ====================================================================== */
+        body.dark-mode {
+            --bg: var(--zinc-1000);
+            --bg-elevated: var(--zinc-900);
+            --bg-card: var(--zinc-900);
+            --text: #fafafa;
+            --text-secondary: #a1a1aa;
+            --text-muted: #71717a;
+            --border: #27272a;
+            --border-subtle: #18181b;
+            --glow: rgba(222, 136, 9, 0.08);
+        }
+
+        /* Smooth transitions for mode switching */
+        body, .sidebar, .main, .step-panel, .form-input, .form-select,
+        .checkbox-item, .preference-card, .toggle-row, .quick-action,
+        h1, h2, h3, h4, p, span, input, select {
+            transition: background 0.3s ease, color 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        /* Page background - dark mode */
+        body.dark-mode { background: #0f0f11; color: #fafafa; }
+        body.dark-mode .main { background: #0f0f11; }
+
+        /* Sidebar - dark mode (already dark, but ensure consistency) */
+        body.dark-mode .sidebar {
+            background: var(--zinc-950);
+            border-color: #27272a;
+        }
+
+        /* Form inputs - dark mode */
+        body.dark-mode .form-input,
+        body.dark-mode .form-select {
+            background: transparent;
+            border-color: #3f3f46;
+            color: #fafafa;
+        }
+        body.dark-mode .form-input::placeholder { color: #71717a; }
+        body.dark-mode .form-input:focus,
+        body.dark-mode .form-select:focus {
+            border-color: var(--amber);
+            box-shadow: 0 0 0 3px rgba(222, 136, 9, 0.2);
+        }
+        body.dark-mode .form-label { color: #fafafa; }
+
+        /* Checkbox items - dark mode */
+        body.dark-mode .checkbox-item {
+            background: #18181b;
+            border-color: #3f3f46;
+        }
+        body.dark-mode .checkbox-item:hover {
+            border-color: #52525b;
+        }
+        body.dark-mode .checkbox-item.selected {
+            border-color: var(--amber);
+            background: rgba(222, 136, 9, 0.12);
+        }
+        body.dark-mode .checkbox-label h4 { color: #fafafa; }
+        body.dark-mode .checkbox-label p { color: #71717a; }
+        body.dark-mode .checkbox-box { border-color: #52525b; }
+
+        /* Preference cards - dark mode */
+        body.dark-mode .preference-card {
+            background: #18181b;
+            border-color: #3f3f46;
+        }
+        body.dark-mode .preference-card:hover {
+            border-color: #52525b;
+        }
+        body.dark-mode .preference-card.selected {
+            border-color: var(--amber);
+            background: rgba(222, 136, 9, 0.12);
+        }
+        body.dark-mode .preference-card__title { color: #fafafa; }
+        body.dark-mode .preference-card__desc { color: #71717a; }
+        body.dark-mode .preference-card__icon { color: #71717a; }
+        body.dark-mode .preference-card.selected .preference-card__icon { color: var(--amber); }
+
+        /* Toggle rows - dark mode */
+        body.dark-mode .toggle-row { border-color: #27272a; }
+        body.dark-mode .toggle-info h4 { color: #fafafa; }
+        body.dark-mode .toggle-info p { color: #71717a; }
+        body.dark-mode .toggle { background: #3f3f46; }
+        body.dark-mode .toggle.active { background: #4ade80; }
+
+        /* Quick actions - dark mode */
+        body.dark-mode .quick-action {
+            background: #18181b;
+            border-color: #3f3f46;
+        }
+        body.dark-mode .quick-action:hover {
+            border-color: var(--amber);
+            box-shadow: 0 0 0 1px rgba(222,136,9,0.1), 0 8px 32px rgba(0,0,0,0.4);
+        }
+        body.dark-mode .quick-action__title { color: #fafafa; }
+        body.dark-mode .quick-action__icon { color: #71717a; }
+        body.dark-mode .quick-action:hover .quick-action__icon { color: var(--amber); }
+
+        /* Social buttons - dark mode */
+        body.dark-mode .social-btn {
+            background: #18181b;
+            border-color: #3f3f46;
+            color: #fafafa;
+        }
+        body.dark-mode .social-btn:hover {
+            background: #27272a;
+            border-color: #52525b;
+        }
+
+        /* Secondary button - dark mode */
+        body.dark-mode .btn--secondary {
+            background: transparent;
+            border-color: #3f3f46;
+            color: #fafafa;
+        }
+        body.dark-mode .btn--secondary:hover {
+            background: #27272a;
+            border-color: #52525b;
+        }
+        body.dark-mode .btn--primary:focus,
+        body.dark-mode .btn--secondary:focus,
+        body.dark-mode .btn--amber:focus {
+            box-shadow: 0 0 0 3px rgba(222, 136, 9, 0.2);
+        }
+
+        /* Divider - dark mode */
+        body.dark-mode .divider__line { background: #27272a; }
+        body.dark-mode .divider__text { color: #71717a; }
+
+        /* Panel header - dark mode */
+        body.dark-mode .panel__header h1 { color: #fafafa; }
+        body.dark-mode .panel__header p { color: #a1a1aa; }
+
+        /* Form footer - dark mode */
+        body.dark-mode .form-footer { color: #71717a; }
+        body.dark-mode .form-footer a { color: var(--link-dark); }
+
+        /* Password strength - dark mode */
+        body.dark-mode .password-strength__bar { background: #3f3f46; }
+        body.dark-mode .password-hint { color: #71717a; }
+
+        /* Success icon - dark mode remains same (amber gradient) */
+
+        body {
+            font-family: var(--font-body);
+            background: var(--zinc-50);
+            color: var(--black);
+            font-size: var(--text-base);
+            line-height: 1.5;
+            -webkit-font-smoothing: antialiased;
+            min-height: 100vh;
+        }
+
+        /* ======================================================================
+           LAYOUT
+           ====================================================================== */
+        .onboarding {
+            display: flex;
+            min-height: 100vh;
+        }
+
+        /* Sidebar - Brand Kit: 280px width, #09090b background */
+        .sidebar {
+            width: 280px;
+            min-width: 280px;
+            background: #09090b;
+            padding: 40px 32px;
+            display: flex;
+            flex-direction: column;
+            border-right: 1px solid var(--zinc-800);
+        }
+
+        .sidebar__logo {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            font-family: var(--font-display);
+            font-weight: 700;
+            font-size: 15px;
+            color: #fff;
+            letter-spacing: -0.01em;
+            margin-bottom: var(--space-2xl);
+            text-decoration: none;
+        }
+
+        .sidebar__logo-icon {
+            width: 20px;
+            height: 20px;
+            color: var(--amber);
+            flex-shrink: 0;
+        }
+
+        /* Steps */
+        .steps { flex: 1; }
+
+        .step {
+            display: flex;
+            gap: 14px;
+            padding: 14px 0;
+            cursor: pointer;
+            transition: opacity 0.2s;
+            position: relative;
+        }
+
+        .step--pending { opacity: 0.4; }
+        .step--active { opacity: 1; }
+        .step--completed { opacity: 0.7; }
+        .step:hover { opacity: 0.9; }
+
+        .step__indicator {
+            width: 28px;
+            height: 28px;
+            border-radius: 50%;
+            border: 2px solid var(--zinc-700);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-family: var(--font-mono);
+            font-size: var(--text-xs);
+            color: var(--zinc-500);
+            flex-shrink: 0;
+            transition: all 0.2s;
+        }
+
+        .step--active .step__indicator {
+            border-color: var(--amber);
+            color: var(--amber);
+        }
+
+        .step--completed .step__indicator {
+            border-color: var(--success);
+            background: var(--success);
+            color: #fff;
+        }
+
+        .step__content h3 {
+            font-family: var(--font-heading);
+            font-size: var(--text-sm);
+            font-weight: 600;
+            color: #fff;
+            margin-bottom: 2px;
+        }
+
+        .step__content p {
+            font-size: var(--text-xs);
+            color: var(--zinc-500);
+        }
+
+        /* Connector lines */
+        .step:not(:last-child)::after {
+            content: '';
+            position: absolute;
+            left: 13px;
+            top: 42px;
+            bottom: -14px;
+            width: 2px;
+            background: var(--zinc-800);
+        }
+
+        .step--completed:not(:last-child)::after {
+            background: var(--success);
+        }
+
+        .sidebar__footer {
+            font-size: 12px;
+            color: var(--zinc-600);
+            padding-top: 24px;
+            border-top: 1px solid var(--zinc-800);
+        }
+
+        .sidebar__footer a {
+            color: var(--zinc-400);
+            text-decoration: none;
+            transition: color 0.15s;
+        }
+
+        .sidebar__footer a:hover { color: #fff; }
+
+        /* Main Content */
+        .main {
+            flex: 1;
+            background: var(--zinc-50);
+            padding: var(--space-2xl);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow-y: auto;
+        }
+
+        /* Step Content Panels */
+        .step-panel {
+            width: 100%;
+            max-width: 480px;
+            display: none;
+        }
+
+        .step-panel--active { display: block; }
+
+        .panel__header { margin-bottom: var(--space-xl); }
+
+        .panel__header h1 {
+            font-family: var(--font-display);
+            font-size: var(--text-3xl);
+            font-weight: 700;
+            letter-spacing: -0.02em;
+            margin-bottom: var(--space-xs);
+            color: var(--black);
+        }
+
+        .panel__header p {
+            font-size: var(--text-base);
+            color: var(--zinc-600);
+        }
+
+        /* Form Elements */
+        .form-group { margin-bottom: 20px; }
+
+        .form-label {
+            display: block;
+            font-family: var(--font-body);
+            font-size: 12px;
+            font-weight: 500;
+            margin-bottom: var(--space-xs);
+            color: var(--black);
+        }
+
+        .form-input {
+            width: 100%;
+            font-family: var(--font-body);
+            font-size: var(--text-sm);
+            padding: 10px 12px;
+            border: 1px solid var(--zinc-200);
+            border-radius: var(--radius-md);
+            background: var(--white);
+            transition: border-color 0.15s, box-shadow 0.15s;
+        }
+
+        .form-input:focus {
+            outline: none;
+            border-color: var(--amber);
+            box-shadow: 0 0 0 3px rgba(222, 136, 9, 0.15);
+        }
+
+        .form-input::placeholder { color: var(--zinc-400); }
+
+        .form-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: var(--space-md);
+        }
+
+        .form-select {
+            width: 100%;
+            font-family: var(--font-body);
+            font-size: var(--text-sm);
+            padding: 10px 12px;
+            padding-right: 40px;
+            border: 1px solid var(--zinc-200);
+            border-radius: var(--radius-md);
+            background: var(--white) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' fill='%2371717a' viewBox='0 0 16 16'%3E%3Cpath d='M8 11L3 6h10l-5 5z'/%3E%3C/svg%3E") no-repeat right 12px center;
+            appearance: none;
+            cursor: pointer;
+        }
+
+        .form-select:focus {
+            outline: none;
+            border-color: var(--amber);
+            box-shadow: 0 0 0 3px rgba(222, 136, 9, 0.15);
+        }
+
+        /* Checkbox Group */
+        .checkbox-group {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            margin-top: 8px;
+        }
+
+        .checkbox-item {
+            display: flex;
+            align-items: flex-start;
+            gap: var(--space-sm);
+            padding: 14px 16px;
+            border: 1px solid var(--zinc-200);
+            border-radius: var(--radius-md);
+            cursor: pointer;
+            transition: all 0.15s;
+            background: var(--white);
+        }
+
+        .checkbox-item:hover { border-color: var(--zinc-300); }
+
+        .checkbox-item.selected {
+            border-color: var(--amber);
+            background: rgba(222, 136, 9, 0.08);
+        }
+
+        .checkbox-box {
+            width: 18px;
+            height: 18px;
+            border: 2px solid var(--zinc-300);
+            border-radius: var(--radius-sm);
+            flex-shrink: 0;
+            margin-top: 1px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.15s;
+        }
+
+        .checkbox-item.selected .checkbox-box {
+            background: var(--amber);
+            border-color: var(--amber);
+        }
+
+        .checkbox-item.selected .checkbox-box::after {
+            content: '';
+            font-size: var(--text-xs);
+            color: #fff;
+        }
+
+        .checkbox-label h4 {
+            font-family: var(--font-heading);
+            font-size: var(--text-sm);
+            font-weight: 600;
+            margin-bottom: 2px;
+        }
+
+        .checkbox-label p {
+            font-size: 12px;
+            color: var(--zinc-500);
+        }
+
+        /* Buttons */
+        .btn {
+            font-family: var(--font-display);
+            font-size: var(--text-sm);
+            font-weight: 600;
+            padding: 10px 20px;
+            border-radius: var(--radius-md);
+            cursor: pointer;
+            border: none;
+            transition: all 0.15s;
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: var(--space-xs);
+        }
+
+        .btn--primary {
+            background: var(--amber);
+            color: #fff;
+            width: 100%;
+        }
+
+        .btn--primary:hover { background: #c57708; }
+        .btn--primary:focus { outline: none; box-shadow: 0 0 0 3px rgba(222, 136, 9, 0.15); }
+
+        .btn--secondary {
+            background: transparent;
+            color: var(--zinc-600);
+            border: 1px solid var(--zinc-200);
+        }
+
+        .btn--secondary:hover {
+            background: var(--zinc-50);
+            border-color: var(--zinc-300);
+        }
+        .btn--secondary:focus { outline: none; box-shadow: 0 0 0 3px rgba(222, 136, 9, 0.15); }
+
+        .btn--amber {
+            background: var(--amber);
+            color: #fff;
+            width: 100%;
+        }
+
+        .btn--amber:hover { background: #c57708; }
+        .btn--amber:focus { outline: none; box-shadow: 0 0 0 3px rgba(222, 136, 9, 0.15); }
+
+        .form-actions {
+            display: flex;
+            gap: var(--space-sm);
+            margin-top: 24px;
+        }
+
+        .form-actions--single { display: block; }
+
+        .form-footer {
+            margin-top: 20px;
+            text-align: center;
+            font-size: 12px;
+            color: var(--zinc-500);
+        }
+
+        .form-footer a {
+            color: var(--link);
+            text-decoration: none;
+        }
+
+        .form-footer a:hover { text-decoration: underline; }
+
+        /* Divider */
+        .divider {
+            display: flex;
+            align-items: center;
+            gap: var(--space-md);
+            margin: 24px 0;
+        }
+
+        .divider__line {
+            flex: 1;
+            height: 1px;
+            background: var(--zinc-200);
+        }
+
+        .divider__text {
+            font-size: var(--text-xs);
+            color: var(--zinc-500);
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+        }
+
+        /* Social Buttons */
+        .social-btn {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            width: 100%;
+            padding: 10px;
+            border: 1px solid var(--zinc-200);
+            border-radius: var(--radius-md);
+            background: var(--white);
+            font-family: var(--font-display);
+            font-size: var(--text-sm);
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.15s;
+            margin-bottom: 10px;
+        }
+
+        .social-btn:hover {
+            background: var(--zinc-50);
+            border-color: var(--zinc-300);
+        }
+
+        .social-btn:focus {
+            outline: none;
+            border-color: var(--amber);
+            box-shadow: 0 0 0 3px rgba(222, 136, 9, 0.15);
+        }
+
+        .social-btn svg {
+            width: 18px;
+            height: 18px;
+        }
+
+        /* Password strength */
+        .password-strength {
+            display: flex;
+            gap: 4px;
+            margin-top: 8px;
+        }
+
+        .password-strength__bar {
+            flex: 1;
+            height: 3px;
+            background: var(--zinc-200);
+            border-radius: 2px;
+        }
+
+        .password-strength__bar--filled { background: var(--success); }
+
+        .password-hint {
+            font-size: var(--text-xs);
+            color: var(--zinc-500);
+            margin-top: 8px;
+        }
+
+        /* Preferences Grid */
+        .preferences-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: var(--space-sm);
+            margin-top: 8px;
+        }
+
+        .preference-card {
+            padding: var(--space-md);
+            border: 1px solid var(--zinc-200);
+            border-radius: var(--radius-md);
+            cursor: pointer;
+            transition: all 0.15s;
+            background: var(--white);
+            text-align: center;
+        }
+
+        .preference-card:hover { border-color: var(--zinc-300); }
+
+        .preference-card.selected {
+            border-color: var(--amber);
+            background: rgba(222, 136, 9, 0.08);
+        }
+
+        .preference-card__icon {
+            width: 32px;
+            height: 32px;
+            margin: 0 auto 8px;
+            color: var(--zinc-600);
+        }
+
+        .preference-card.selected .preference-card__icon { color: var(--amber); }
+
+        .preference-card__icon svg {
+            width: 100%;
+            height: 100%;
+        }
+
+        .preference-card__title {
+            font-family: var(--font-heading);
+            font-size: var(--text-sm);
+            font-weight: 600;
+            margin-bottom: 4px;
+        }
+
+        .preference-card__desc {
+            font-size: var(--text-xs);
+            color: var(--zinc-500);
+        }
+
+        /* Toggle */
+        .toggle-row {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 14px 0;
+            border-bottom: 1px solid var(--zinc-200);
+        }
+
+        .toggle-row:last-child { border-bottom: none; }
+
+        .toggle-info h4 {
+            font-family: var(--font-heading);
+            font-size: var(--text-sm);
+            font-weight: 600;
+            margin-bottom: 2px;
+        }
+
+        .toggle-info p {
+            font-size: var(--text-xs);
+            color: var(--zinc-500);
+        }
+
+        .toggle {
+            width: 44px;
+            height: 24px;
+            background: var(--zinc-200);
+            border-radius: 12px;
+            position: relative;
+            cursor: pointer;
+            transition: background 0.2s;
+        }
+
+        .toggle.active { background: #16a34a; }
+
+        .toggle::after {
+            content: '';
+            position: absolute;
+            width: 18px;
+            height: 18px;
+            background: #fff;
+            border-radius: 50%;
+            top: 3px;
+            left: 3px;
+            transition: transform 0.2s;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.2);
+        }
+
+        .toggle.active::after { transform: translateX(20px); }
+
+        /* Mode Toggle Button - Footer style (familiarizes user with theme button) */
+        .mode-toggle-btn {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            background: transparent;
+            color: var(--zinc-500);
+            border: 1px solid var(--zinc-200);
+            padding: 6px 12px;
+            border-radius: var(--radius-md);
+            font-family: var(--font-body);
+            font-size: 12px;
+            cursor: pointer;
+            transition: all 0.15s;
+        }
+        .mode-toggle-btn:hover {
+            color: var(--zinc-700);
+            border-color: var(--zinc-300);
+        }
+        body.dark-mode .mode-toggle-btn {
+            color: #a1a1aa;
+            border-color: #3f3f46;
+        }
+        body.dark-mode .mode-toggle-btn:hover {
+            color: #fafafa;
+            border-color: #52525b;
+        }
+
+        /* Success Page */
+        .success-content { text-align: center; }
+
+        .success-icon {
+            width: 72px;
+            height: 72px;
+            background: linear-gradient(135deg, var(--amber) 0%, #c77808 100%);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 24px;
+            color: #fff;
+        }
+
+        .success-icon svg {
+            width: 36px;
+            height: 36px;
+        }
+
+        .success-content h1 { text-align: center; }
+        .success-content p { text-align: center; }
+
+        .quick-actions {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: var(--space-sm);
+            margin: 32px 0;
+        }
+
+        .quick-action {
+            padding: 20px 16px;
+            border: 1px solid var(--zinc-200);
+            border-radius: var(--radius-md);
+            background: var(--white);
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.15s;
+            text-decoration: none;
+            color: inherit;
+        }
+
+        .quick-action:hover {
+            border-color: var(--amber);
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+        }
+
+        .quick-action__icon {
+            width: 28px;
+            height: 28px;
+            margin: 0 auto 8px;
+            color: var(--zinc-500);
+        }
+
+        .quick-action:hover .quick-action__icon { color: var(--amber); }
+
+        .quick-action__icon svg {
+            width: 100%;
+            height: 100%;
+        }
+
+        .quick-action__title {
+            font-family: var(--font-heading);
+            font-size: var(--text-sm);
+            font-weight: 600;
+        }
+
+        /* Dev Toggle */
+        .dev-toggle {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            background: var(--zinc-900);
+            border-radius: var(--radius-md);
+            padding: var(--space-xs);
+            display: flex;
+            gap: 4px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.3);
+            z-index: 100;
+        }
+
+        .dev-toggle__btn {
+            font-family: var(--font-mono);
+            font-size: var(--text-xs);
+            padding: 8px 12px;
+            border: none;
+            background: transparent;
+            color: var(--zinc-500);
+            cursor: pointer;
+            border-radius: var(--radius-sm);
+            transition: all 0.15s;
+        }
+
+        .dev-toggle__btn:hover {
+            color: #fff;
+            background: var(--zinc-800);
+        }
+
+        .dev-toggle__btn--active {
+            background: var(--amber);
+            color: #fff;
+        }
+
+        .dev-toggle__btn:focus {
+            outline: none;
+            box-shadow: 0 0 0 2px var(--amber);
+        }
+    </style>
+</head>
+<body class="dark-mode">
+    <div class="onboarding">
+        <aside class="sidebar">
+            <a href="18-about.html" class="sidebar__logo">
+                <svg class="sidebar__logo-icon" viewBox="178 338 1642 1342" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <path fill="currentColor" d="M 906.06 456.444 C 1013.06 451.54 1181.32 469.192 1254.11 558.102 C 1263.17 569.172 1273.33 585.323 1280.59 597.721 C 1303.68 638.719 1331.94 663.908 1376.37 680.42 C 1450.81 708.245 1530.13 722.363 1608.47 734.013 C 1640.37 738.758 1678.68 741.161 1680.55 781.617 C 1682.28 818.94 1666.7 840.274 1651.09 871.924 C 1647.13 879.969 1646.41 897.064 1643.96 906.027 C 1636.02 941.785 1623.71 976.999 1597.86 1004.02 C 1514.99 1092.43 1369.66 1062.52 1261.44 1067.47 C 1177.38 1071.31 1105.8 1099.03 1048.26 1162.62 C 975.971 1242.5 944.623 1365.11 934.834 1469.96 C 931.731 1503.19 932.387 1535.68 934.046 1568.78 C 749.072 1533.1 572.84 1461.67 415.232 1358.48 C 370.661 1329.69 338.316 1304.85 296.156 1274.37 C 335.621 1218.4 361.471 1177.51 391.974 1115.4 C 411.515 1076.45 437.32 1008.58 446.015 965.709 C 475.097 997.843 505.939 1026.14 539.138 1054.24 C 594.827 1101.38 659.595 1154.5 734.972 1162.02 C 803.743 1168.88 855.234 1119.57 874.18 1056.53 C 912.132 930.268 841.888 812.741 817.225 691.851 C 807.783 640.354 810.272 588.344 815.983 536.639 C 816.595 523.627 817.323 512.64 805.282 504.859 C 789.988 494.975 772.729 507.795 770.081 524.213 C 758.302 600.468 761.668 682.518 783.557 756.797 C 811.036 850.044 876.008 997.824 800.049 1084.21 C 786.591 1099.31 767.596 1108.34 747.382 1109.23 C 674.313 1112.89 577.47 1024.85 526.03 978.874 C 497.367 953.257 432.427 893.408 434.611 854.891 C 439.283 772.504 521.125 670.725 573.131 611.809 C 665.061 507.666 768.967 462.016 906.06 456.444 z M 1146.12 621.366 C 1168.59 618.836 1188.87 634.966 1191.47 657.431 C 1194.06 679.895 1177.99 700.223 1155.53 702.881 C 1132.99 705.55 1112.56 689.399 1109.95 666.844 C 1107.35 644.289 1123.56 623.907 1146.12 621.366 z"/>
+                </svg>
+                <span>Firmhound</span>
+            </a>
+
+            <div class="steps">
+                <div class="step step--active" data-step="1" onclick="goToStep(1)">
+                    <div class="step__indicator">1</div>
+                    <div class="step__content">
+                        <h3>Create Account</h3>
+                        <p>Set up your credentials</p>
+                    </div>
+                </div>
+                <div class="step step--pending" data-step="2" onclick="goToStep(2)">
+                    <div class="step__indicator">2</div>
+                    <div class="step__content">
+                        <h3>Your Profile</h3>
+                        <p>Tell us about yourself</p>
+                    </div>
+                </div>
+                <div class="step step--pending" data-step="3" onclick="goToStep(3)">
+                    <div class="step__indicator">3</div>
+                    <div class="step__content">
+                        <h3>Preferences</h3>
+                        <p>Customize your experience</p>
+                    </div>
+                </div>
+                <div class="step step--pending" data-step="4" onclick="goToStep(4)">
+                    <div class="step__indicator">4</div>
+                    <div class="step__content">
+                        <h3>Get Started</h3>
+                        <p>Explore the platform</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="sidebar__footer">
+                Already have an account? <a href="#">Sign in</a>
+            </div>
+        </aside>
+
+        <main class="main">
+            <!-- Step 1: Create Account -->
+            <div class="step-panel step-panel--active" data-panel="1">
+                <div class="panel__header">
+                    <h1>Create your account</h1>
+                    <p>Start your free trial. No credit card required.</p>
+                </div>
+
+                <button class="social-btn">
+                    <svg viewBox="0 0 24 24"><path fill="#4285F4" d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z"/><path fill="#34A853" d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z"/><path fill="#FBBC05" d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.07H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.93l2.85-2.22.81-.62z"/><path fill="#EA4335" d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.07l3.66 2.84c.87-2.6 3.3-4.53 6.16-4.53z"/></svg>
+                    Continue with Gmail
+                </button>
+
+                <button class="social-btn">
+                    <svg viewBox="0 0 24 24"><path fill="#F25022" d="M1 1h10v10H1z"/><path fill="#00A4EF" d="M1 13h10v10H1z"/><path fill="#7FBA00" d="M13 1h10v10H13z"/><path fill="#FFB900" d="M13 13h10v10H13z"/></svg>
+                    Continue with Microsoft
+                </button>
+
+                <div class="divider">
+                    <div class="divider__line"></div>
+                    <span class="divider__text">or</span>
+                    <div class="divider__line"></div>
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label">Work Email</label>
+                    <input type="email" class="form-input" placeholder="you@company.com">
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label">Password</label>
+                    <input type="password" class="form-input" placeholder="Create a password">
+                    <div class="password-strength">
+                        <div class="password-strength__bar password-strength__bar--filled"></div>
+                        <div class="password-strength__bar password-strength__bar--filled"></div>
+                        <div class="password-strength__bar password-strength__bar--filled"></div>
+                        <div class="password-strength__bar"></div>
+                    </div>
+                    <p class="password-hint">Use 8+ characters with a mix of letters, numbers & symbols</p>
+                </div>
+
+                <div class="form-actions form-actions--single">
+                    <button class="btn btn--primary" onclick="goToStep(2)">Create Account</button>
+                </div>
+
+                <div class="form-footer">
+                    By continuing, you agree to our <a href="#">Terms of Service</a> and <a href="#">Privacy Policy</a>
+                </div>
+            </div>
+
+            <!-- Step 2: Your Profile -->
+            <div class="step-panel" data-panel="2">
+                <div class="panel__header">
+                    <h1>Tell us about yourself</h1>
+                    <p>This helps us personalize your experience and surface relevant insights.</p>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label class="form-label">First Name</label>
+                        <input type="text" class="form-input" placeholder="John">
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">Last Name</label>
+                        <input type="text" class="form-input" placeholder="Smith">
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label">Organization</label>
+                    <input type="text" class="form-input" placeholder="Your company or institution">
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label class="form-label">Role</label>
+                        <select class="form-select">
+                            <option>Select role...</option>
+                            <option>Investment Professional</option>
+                            <option>Portfolio Manager</option>
+                            <option>CIO / Investment Director</option>
+                            <option>Analyst</option>
+                            <option>IR / Fundraising</option>
+                            <option>Consultant</option>
+                            <option>Other</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">Organization Type</label>
+                        <select class="form-select">
+                            <option>Select type...</option>
+                            <option>GP / Fund Manager</option>
+                            <option>LP / Institutional Investor</option>
+                            <option>Family Office</option>
+                            <option>Placement Agent</option>
+                            <option>Consultant / Advisor</option>
+                            <option>Other</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label">What brings you to Firmhound?</label>
+                    <div class="checkbox-group">
+                        <div class="checkbox-item selected" onclick="this.classList.toggle('selected')">
+                            <div class="checkbox-box"></div>
+                            <div class="checkbox-label">
+                                <h4>GP Research & Diligence</h4>
+                                <p>Research fund managers and track performance</p>
+                            </div>
+                        </div>
+                        <div class="checkbox-item" onclick="this.classList.toggle('selected')">
+                            <div class="checkbox-box"></div>
+                            <div class="checkbox-label">
+                                <h4>LP Intelligence</h4>
+                                <p>Identify and research institutional investors</p>
+                            </div>
+                        </div>
+                        <div class="checkbox-item" onclick="this.classList.toggle('selected')">
+                            <div class="checkbox-box"></div>
+                            <div class="checkbox-label">
+                                <h4>Market Monitoring</h4>
+                                <p>Track news, fundraising, and market trends</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="form-actions">
+                    <button class="btn btn--secondary" onclick="goToStep(1)">Back</button>
+                    <button class="btn btn--primary" style="flex:1" onclick="goToStep(3)">Continue</button>
+                </div>
+            </div>
+
+            <!-- Step 3: Preferences -->
+            <div class="step-panel" data-panel="3">
+                <div class="panel__header">
+                    <h1>Set your preferences</h1>
+                    <p>Customize how Firmhound works for you. You can change these anytime.</p>
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label">Primary Focus Areas</label>
+                    <div class="preferences-grid">
+                        <div class="preference-card selected" onclick="this.classList.toggle('selected')">
+                            <div class="preference-card__icon">
+                                <svg fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M2.25 21h19.5m-18-18v18m10.5-18v18m6-13.5V21M6.75 6.75h.75m-.75 3h.75m-.75 3h.75m3-6h.75m-.75 3h.75m-.75 3h.75M6.75 21v-3.375c0-.621.504-1.125 1.125-1.125h2.25c.621 0 1.125.504 1.125 1.125V21M3 3h12m-.75 4.5V21m3-18h3.75m-3.75 0V21"/></svg>
+                            </div>
+                            <div class="preference-card__title">Private Equity</div>
+                            <div class="preference-card__desc">Buyout, Growth</div>
+                        </div>
+                        <div class="preference-card" onclick="this.classList.toggle('selected')">
+                            <div class="preference-card__icon">
+                                <svg fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M2.25 18L9 11.25l4.306 4.307a11.95 11.95 0 015.814-5.519l2.74-1.22m0 0l-5.94-2.28m5.94 2.28l-2.28 5.941"/></svg>
+                            </div>
+                            <div class="preference-card__title">Venture Capital</div>
+                            <div class="preference-card__desc">Early, Late Stage</div>
+                        </div>
+                        <div class="preference-card" onclick="this.classList.toggle('selected')">
+                            <div class="preference-card__icon">
+                                <svg fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M2.25 18.75a60.07 60.07 0 0115.797 2.101c.727.198 1.453-.342 1.453-1.096V18.75M3.75 4.5v.75A.75.75 0 013 6h-.75m0 0v-.375c0-.621.504-1.125 1.125-1.125H20.25M2.25 6v9m18-10.5v.75c0 .414.336.75.75.75h.75m-1.5-1.5h.375c.621 0 1.125.504 1.125 1.125v9.75c0 .621-.504 1.125-1.125 1.125h-.375m1.5-1.5H21a.75.75 0 00-.75.75v.75m0 0H3.75m0 0h-.375a1.125 1.125 0 01-1.125-1.125V15m1.5 1.5v-.75A.75.75 0 003 15h-.75M15 10.5a3 3 0 11-6 0 3 3 0 016 0zm3 0h.008v.008H18V10.5zm-12 0h.008v.008H6V10.5z"/></svg>
+                            </div>
+                            <div class="preference-card__title">Private Credit</div>
+                            <div class="preference-card__desc">Direct Lending</div>
+                        </div>
+                        <div class="preference-card" onclick="this.classList.toggle('selected')">
+                            <div class="preference-card__icon">
+                                <svg fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M8.25 21v-4.875c0-.621.504-1.125 1.125-1.125h2.25c.621 0 1.125.504 1.125 1.125V21m0 0h4.5V3.545M12.75 21h7.5V10.75M2.25 21h1.5m18 0h-18M2.25 9l4.5-1.636M18.75 3l-1.5.545m0 6.205l3 1m1.5.5l-1.5-.5M6.75 7.364V3h-3v18m3-13.636l10.5-3.819"/></svg>
+                            </div>
+                            <div class="preference-card__title">Real Assets</div>
+                            <div class="preference-card__desc">RE, Infrastructure</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label">Notifications</label>
+                    <div class="toggle-row">
+                        <div class="toggle-info">
+                            <h4>Daily Intelligence Briefing</h4>
+                            <p>Curated news and insights every morning</p>
+                        </div>
+                        <div class="toggle active" onclick="this.classList.toggle('active')"></div>
+                    </div>
+                    <div class="toggle-row">
+                        <div class="toggle-info">
+                            <h4>Watchlist Alerts</h4>
+                            <p>Updates on GPs and LPs you follow</p>
+                        </div>
+                        <div class="toggle active" onclick="this.classList.toggle('active')"></div>
+                    </div>
+                    <div class="toggle-row">
+                        <div class="toggle-info">
+                            <h4>Fundraising Announcements</h4>
+                            <p>New fund launches and closes</p>
+                        </div>
+                        <div class="toggle" onclick="this.classList.toggle('active')"></div>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label">Appearance</label>
+                    <div class="toggle-row">
+                        <div class="toggle-info">
+                            <h4>Theme</h4>
+                            <p>Choose your preferred color scheme</p>
+                        </div>
+                        <button onclick="toggleMode()" class="mode-toggle-btn">
+                            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"<<path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+                            <span id="mode-label">Dark</span>
+                        </button>
+                    </div>
+                </div>
+
+                <div class="form-actions">
+                    <button class="btn btn--secondary" onclick="goToStep(2)">Back</button>
+                    <button class="btn btn--primary" style="flex:1" onclick="goToStep(3)">Continue</button>
+                </div>
+            </div>
+
+            <!-- Step 4: Get Started -->
+            <div class="step-panel" data-panel="4">
+                <div class="success-content">
+                    <div class="success-icon">
+                        <svg fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4.5 12.75l6 6 9-13.5"/></svg>
+                    </div>
+                    <div class="panel__header">
+                        <h1>You're all set!</h1>
+                        <p>Your account is ready. Here are some ways to get started with Firmhound.</p>
+                    </div>
+
+                    <div class="quick-actions">
+                        <a href="03-gp-screener.html" class="quick-action">
+                            <div class="quick-action__icon">
+                                <svg fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M2.25 21h19.5m-18-18v18m10.5-18v18m6-13.5V21M6.75 6.75h.75m-.75 3h.75m-.75 3h.75m3-6h.75m-.75 3h.75m-.75 3h.75M6.75 21v-3.375c0-.621.504-1.125 1.125-1.125h2.25c.621 0 1.125.504 1.125 1.125V21M3 3h12m-.75 4.5V21m3-18h3.75m-3.75 0V21"/></svg>
+                            </div>
+                            <div class="quick-action__title">Search GPs</div>
+                        </a>
+                        <a href="04-lp-screener.html" class="quick-action">
+                            <div class="quick-action__icon">
+                                <svg fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M8.25 21v-4.875c0-.621.504-1.125 1.125-1.125h2.25c.621 0 1.125.504 1.125 1.125V21m0 0h4.5V3.545M12.75 21h7.5V10.75M2.25 21h1.5m18 0h-18M2.25 9l4.5-1.636M18.75 3l-1.5.545m0 6.205l3 1m1.5.5l-1.5-.5M6.75 7.364V3h-3v18m3-13.636l10.5-3.819"/></svg>
+                            </div>
+                            <div class="quick-action__title">Search LPs</div>
+                        </a>
+                        <a href="02-news-feed.html" class="quick-action">
+                            <div class="quick-action__icon">
+                                <svg fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 7.5h1.5m-1.5 3h1.5m-7.5 3h7.5m-7.5 3h7.5m3-9h3.375c.621 0 1.125.504 1.125 1.125V18a2.25 2.25 0 01-2.25 2.25M16.5 7.5V18a2.25 2.25 0 002.25 2.25M16.5 7.5V4.875c0-.621-.504-1.125-1.125-1.125H4.125C3.504 3.75 3 4.254 3 4.875V18a2.25 2.25 0 002.25 2.25h13.5M6 7.5h3v3H6v-3z"/></svg>
+                            </div>
+                            <div class="quick-action__title">View News Feed</div>
+                        </a>
+                        <a href="11-watchlists.html" class="quick-action">
+                            <div class="quick-action__icon">
+                                <svg fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M11.48 3.499a.562.562 0 011.04 0l2.125 5.111a.563.563 0 00.475.345l5.518.442c.499.04.701.663.321.988l-4.204 3.602a.563.563 0 00-.182.557l1.285 5.385a.562.562 0 01-.84.61l-4.725-2.885a.563.563 0 00-.586 0L6.982 20.54a.562.562 0 01-.84-.61l1.285-5.386a.562.562 0 00-.182-.557l-4.204-3.602a.563.563 0 01.321-.988l5.518-.442a.563.563 0 00.475-.345L11.48 3.5z"/></svg>
+                            </div>
+                            <div class="quick-action__title">Build Watchlist</div>
+                        </a>
+                    </div>
+
+                    <button class="btn btn--amber" onclick="window.location.href='02-news-feed.html'">
+                        Enter Firmhound
+                    </button>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <!-- Dev Toggle for live step switching -->
+    <div class="dev-toggle">
+        <button class="dev-toggle__btn dev-toggle__btn--active" data-toggle="1" onclick="goToStep(1)">1</button>
+        <button class="dev-toggle__btn" data-toggle="2" onclick="goToStep(2)">2</button>
+        <button class="dev-toggle__btn" data-toggle="3" onclick="goToStep(3)">3</button>
+        <button class="dev-toggle__btn" data-toggle="4" onclick="goToStep(4)">4</button>
+    </div>
+
+    <script>
+        function goToStep(stepNum) {
+            // Update steps in sidebar
+            document.querySelectorAll('.step').forEach((step, index) => {
+                const num = index + 1;
+                step.classList.remove('step--active', 'step--completed', 'step--pending');
+
+                if (num < stepNum) {
+                    step.classList.add('step--completed');
+                    step.querySelector('.step__indicator').textContent = '';
+                } else if (num === stepNum) {
+                    step.classList.add('step--active');
+                    step.querySelector('.step__indicator').textContent = num;
+                } else {
+                    step.classList.add('step--pending');
+                    step.querySelector('.step__indicator').textContent = num;
+                }
+            });
+
+            // Update panels
+            document.querySelectorAll('.step-panel').forEach(panel => {
+                panel.classList.remove('step-panel--active');
+            });
+            document.querySelector(`[data-panel="${stepNum}"]`).classList.add('step-panel--active');
+
+            // Update dev toggle
+            document.querySelectorAll('.dev-toggle__btn').forEach(btn => {
+                btn.classList.remove('dev-toggle__btn--active');
+            });
+            document.querySelector(`[data-toggle="${stepNum}"]`).classList.add('dev-toggle__btn--active');
+        }
+    </script>
+
+<!-- Dark Mode Script (toggle in Preferences step) -->
+<script>
+let isDarkMode = true;
+function toggleMode() {
+    isDarkMode = !isDarkMode;
+    document.body.classList.toggle('dark-mode', isDarkMode);
+    const label = document.getElementById('mode-label');
+    if (label) label.textContent = isDarkMode ? 'Light' : 'Dark';
+}
+</script>
+</body>
+</html>

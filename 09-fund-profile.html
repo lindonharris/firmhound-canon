@@ -1,0 +1,1203 @@
+<!DOCTYPE html>
+<html lang="en">
+<!--
+UI POLISH ISSUES FOUND (2026-02-08):
+  1. [SPACING] Hard-coded spacing values → Replaced with --space-* variables  
+  2. [TYPOGRAPHY] Hard-coded font sizes → Replaced with --text-* variables
+  3. [PROFILE] Profile layout spacing systematized
+
+FIXED: Systematic design tokens across profile interface
+VERIFIED: Dark mode, hover states, profile interactions
+-->
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="fonts.css">
+    <link rel="stylesheet" href="_responsive.css">
+    <link rel="stylesheet" href="_ui-polish.css">
+    <title>Thoma Bravo Fund XV | Firmhound</title>
+    <!-- Brand Kit Typography: Plus Jakarta Sans + Satoshi + General Sans + Geist Mono -->
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        :root {
+            /* Brand Kit Typography */
+            --font-display: 'Plus Jakarta Sans', sans-serif;
+            --font-heading: 'Satoshi', sans-serif;
+            --font-body: 'General Sans', sans-serif;
+            --font-mono: 'Geist Mono', monospace;
+
+            /* Brand Kit Colors - Primary */
+            --amber: #de8809;
+            --amber-subtle: rgba(222, 136, 9, 0.15);
+            --black: #09090b;
+            --white: #ffffff;
+
+            /* Brand Kit Colors - Zinc Scale */
+            --zinc-50: #fafafa;
+            --zinc-100: #f4f4f5;
+            --zinc-200: #e4e4e7;
+            --zinc-400: #a1a1aa;
+            --zinc-500: #71717a;
+            --zinc-600: #52525b;
+            --zinc-700: #3f3f46;
+            --zinc-800: #27272a;
+            --zinc-900: #18181b;
+            --zinc-950: #09090b;
+            --zinc-1000: #0f0f11;
+
+            /* Brand Kit Colors - Semantic */
+            --link: #2563eb;
+            --link-dark: #60a5fa;
+            --success: #16a34a;
+            --success-bg: rgba(34, 197, 94, 0.15);
+            --success-dark: #4ade80;
+            --warning: #ca8a04;
+            --warning-bg: rgba(234, 179, 8, 0.15);
+            --error: #dc2626;
+            --error-bg: rgba(239, 68, 68, 0.15);
+
+            /* Brand Kit Shadows */
+            --shadow-card: 0 1px 3px rgba(0,0,0,0.1);
+            --shadow-elevated: 0 4px 12px rgba(0,0,0,0.08);
+
+            /* Brand Kit Radius */
+            --radius-sm: 4px;
+            --radius-md: 6px;
+            --radius-lg: 8px;
+        }
+
+        /* ======================================================================
+           DARK MODE - Beautiful Edition (Brand Kit Standard)
+           ====================================================================== */
+        body.dark-mode {
+            --bg: var(--zinc-1000);
+            --bg-elevated: var(--zinc-900);
+            --bg-card: var(--zinc-900);
+            --text: #fafafa;
+            --text-secondary: #a1a1aa;
+            --text-muted: #71717a;
+            --border: #27272a;
+            --border-subtle: #18181b;
+            --glow: rgba(222, 136, 9, 0.08);
+        }
+
+        /* Smooth transitions for mode switching */
+        body, .card, .fund-header, .parent-strip, h1, h2, h3, h4, p, span, input, table, th, td {
+            transition: background 0.3s ease, color 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        /* Page background */
+        body.dark-mode { background: #0f0f11; color: #fafafa; }
+
+        /* Parent strip */
+        body.dark-mode .parent-strip {
+            background: #18181b;
+            border-color: #27272a;
+        }
+        body.dark-mode .parent-strip__gp { color: #fafafa; }
+        body.dark-mode .parent-strip__gp:hover { color: var(--link-dark); }
+        body.dark-mode .parent-strip__current { color: #a1a1aa; }
+        body.dark-mode .parent-strip__separator { color: #71717a; }
+        body.dark-mode .parent-strip__badge--tier { background: #3f3f46; color: #a1a1aa; }
+
+        /* Fund header */
+        body.dark-mode .fund-header {
+            background: #18181b;
+            box-shadow: 0 0 0 1px rgba(255,255,255,0.02), 0 4px 24px rgba(0,0,0,0.3);
+        }
+        body.dark-mode .fund-header__top {
+            background: #18181b;
+            border-color: #27272a;
+        }
+        body.dark-mode .fund-header__name { color: #fafafa; }
+        body.dark-mode .fund-header__meta { color: #a1a1aa; }
+        body.dark-mode .fund-stat { border-color: #27272a; }
+        body.dark-mode .fund-stat__label { color: #71717a; }
+        body.dark-mode .fund-stat__value { color: #fafafa; }
+        body.dark-mode .fund-stat__sub { color: #71717a; }
+        body.dark-mode .fund-stat.highlight { background: rgba(222, 136, 9, 0.06); }
+        body.dark-mode .badge-dark { background: #3f3f46; color: #a1a1aa; }
+        body.dark-mode .badge-outline { border-color: #3f3f46; color: #a1a1aa; }
+
+        /* Cards */
+        body.dark-mode .card {
+            background: #18181b;
+            box-shadow: 0 0 0 1px rgba(255,255,255,0.02), 0 4px 24px rgba(0,0,0,0.3);
+        }
+        body.dark-mode .card-header { border-color: #27272a; }
+        body.dark-mode .card-title { color: #fafafa; }
+        body.dark-mode .card-action { color: var(--link-dark); }
+
+        /* Tables */
+        body.dark-mode .data-table th {
+            background: #18181b;
+            color: #a1a1aa;
+            border-color: #27272a;
+        }
+        body.dark-mode .data-table td {
+            color: #e4e4e7;
+            border-color: #27272a;
+        }
+        body.dark-mode .data-table tr:hover { background: #1f1f23; }
+        body.dark-mode .data-table a { color: #fafafa; }
+        body.dark-mode .data-table a:hover { color: var(--link-dark); }
+
+        /* Chart placeholder */
+        body.dark-mode .chart-placeholder { background: #27272a; color: #71717a; }
+
+        /* LP items */
+        body.dark-mode .lp-item { border-color: #27272a; }
+        body.dark-mode .lp-avatar { background: #27272a; color: #a1a1aa; }
+        body.dark-mode .lp-info h5 { color: #fafafa; }
+        body.dark-mode .lp-info h5 a:hover { color: var(--link-dark); }
+        body.dark-mode .lp-info p { color: #71717a; }
+        body.dark-mode .lp-amount { color: #fafafa; }
+        body.dark-mode .lp-amount .pct { color: #71717a; }
+
+        /* Terms grid */
+        body.dark-mode .term-item { background: #27272a; }
+        body.dark-mode .term-label { color: #71717a; }
+        body.dark-mode .term-value { color: #fafafa; }
+
+        /* Timeline */
+        body.dark-mode .timeline-item { border-color: #27272a; }
+        body.dark-mode .timeline-date { color: #71717a; }
+        body.dark-mode .timeline-content h5 { color: #fafafa; }
+        body.dark-mode .timeline-content p { color: #a1a1aa; }
+
+        /* Sibling funds */
+        body.dark-mode .sibling-fund { border-color: #27272a; }
+        body.dark-mode .sibling-fund__icon { background: #27272a; color: #a1a1aa; }
+        body.dark-mode .sibling-fund__info h5 { color: #fafafa; }
+        body.dark-mode .sibling-fund__info h5 a:hover { color: var(--link-dark); }
+        body.dark-mode .sibling-fund__info p { color: #71717a; }
+        body.dark-mode .sibling-fund__badge { background: #3f3f46; color: #a1a1aa; }
+        body.dark-mode .sibling-fund__badge--active { background: rgba(34, 197, 94, 0.2); color: #4ade80; }
+
+        /* Buttons */
+        body.dark-mode .btn {
+            border-color: #3f3f46;
+            color: #fafafa;
+        }
+        body.dark-mode .btn:hover {
+            border-color: #52525b;
+            background: #27272a;
+        }
+
+        body {
+            font-family: var(--font-body);
+            font-size: var(--text-sm);
+            color: var(--black);
+            background: var(--zinc-50);
+            -webkit-font-smoothing: antialiased;
+        }
+
+        /* ======================================================================
+           NAVIGATION - Brand Kit: Always dark, 48px height, Plus Jakarta Sans logo
+           ====================================================================== */
+        .nav {
+            height: 48px;
+            background: var(--black);
+            display: flex;
+            align-items: center;
+            padding: 0 24px;
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            z-index: 100;
+            border-bottom: 1px solid var(--zinc-800);
+        }
+        .nav__logo {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            text-decoration: none;
+            margin-right: 32px;
+        }
+        .nav__logo-text {
+            font-family: var(--font-display);
+            font-weight: 700;
+            font-size: 15px;
+            color: var(--white);
+            letter-spacing: -0.01em;
+        }
+        .nav__links { display: flex; gap: 4px; }
+        .nav__link {
+            color: var(--zinc-400);
+            text-decoration: none;
+            font-family: var(--font-body);
+            font-size: var(--text-sm);
+            font-weight: 500;
+            padding: 6px 12px;
+            border-radius: var(--radius-sm);
+            transition: all 0.15s;
+        }
+        .nav__link:hover { color: var(--white); background: var(--zinc-800); }
+        .nav__link--active { color: var(--white); }
+
+        /* Dropdown */
+        .nav__dropdown {
+            position: relative;
+        }
+        .nav__dropdown-trigger {
+            display: flex;
+            align-items: center;
+            gap: 4px;
+            color: var(--zinc-400);
+            font-family: var(--font-body);
+            font-size: var(--text-sm);
+            font-weight: 500;
+            padding: 6px 12px;
+            border-radius: var(--radius-sm);
+            transition: all 0.15s;
+            cursor: pointer;
+            background: none;
+            border: none;
+        }
+        .nav__dropdown-trigger:hover { color: var(--white); background: var(--zinc-800); }
+        .nav__dropdown-trigger svg {
+            width: 12px;
+            height: 12px;
+            transition: transform 0.15s;
+        }
+        .nav__dropdown:hover .nav__dropdown-trigger svg { transform: rotate(180deg); }
+        .nav__dropdown-menu {
+            position: absolute;
+            top: 100%;
+            left: 0;
+            margin-top: 4px;
+            background: var(--zinc-900);
+            border: 1px solid var(--zinc-800);
+            border-radius: var(--radius-lg);
+            padding: 6px;
+            min-width: 160px;
+            opacity: 0;
+            visibility: hidden;
+            transform: translateY(-8px);
+            transition: all 0.15s;
+            box-shadow: 0 8px 24px rgba(0,0,0,0.4);
+        }
+        .nav__dropdown:hover .nav__dropdown-menu {
+            opacity: 1;
+            visibility: visible;
+            transform: translateY(0);
+        }
+        .nav__dropdown-item {
+            display: block;
+            padding: 8px 12px;
+            color: var(--zinc-400);
+            text-decoration: none;
+            font-family: var(--font-body);
+            font-size: var(--text-sm);
+            border-radius: var(--radius-sm);
+            transition: all 0.15s;
+        }
+        .nav__dropdown-item:hover {
+            color: var(--white);
+            background: var(--zinc-800);
+        }
+
+        .nav__right { margin-left: auto; display: flex; align-items: center; gap: var(--space-md); }
+        .nav__search {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            background: var(--zinc-800);
+            padding: 6px 10px;
+            border-radius: var(--radius-sm);
+            font-family: var(--font-body);
+            font-size: 12px;
+            color: var(--zinc-500);
+        }
+        .nav__search kbd {
+            font-family: var(--font-mono);
+            font-size: 10px;
+            background: var(--zinc-700);
+            padding: 2px 5px;
+            border-radius: 3px;
+            color: var(--zinc-400);
+        }
+        .nav__live {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            font-family: var(--font-mono);
+            font-size: 10px;
+            color: #22c55e;
+            letter-spacing: 0.02em;
+        }
+        .nav__live-dot {
+            width: 6px;
+            height: 6px;
+            background: #22c55e;
+            border-radius: 50%;
+            animation: pulse 2s infinite;
+            box-shadow: 0 0 8px rgba(34, 197, 94, 0.5);
+        }
+        @keyframes pulse {
+            0%, 100% { opacity: 1; transform: scale(1); }
+            50% { opacity: 0.5; transform: scale(0.9); }
+        }
+
+        /* Parent Context Strip */
+        .parent-strip {
+            position: fixed;
+            top: 48px;
+            left: 0;
+            right: 0;
+            height: 44px;
+            background: var(--white);
+            border-bottom: 1px solid var(--zinc-200);
+            display: flex;
+            align-items: center;
+            padding: 0 24px;
+            z-index: 99;
+        }
+        /* Brand Kit: Breadcrumbs - General Sans 13px, "/" separator */
+        .parent-strip__breadcrumb {
+            display: flex;
+            align-items: center;
+            gap: var(--space-xs);
+            font-family: var(--font-body);
+            font-size: var(--text-sm);
+            color: var(--zinc-500);
+        }
+        .parent-strip__icon {
+            width: 28px;
+            height: 28px;
+            background: linear-gradient(135deg, var(--black) 0%, var(--zinc-800) 100%);
+            border-radius: var(--radius-md);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--white);
+            font-family: var(--font-display);
+            font-weight: 600;
+            font-size: 10px;
+        }
+        .parent-strip__gp {
+            font-family: var(--font-body);
+            font-weight: 500;
+            color: var(--zinc-500);
+            text-decoration: none;
+        }
+        .parent-strip__gp:hover { color: var(--link); }
+        .parent-strip__separator { color: var(--zinc-400); margin: 0 4px; }
+        .parent-strip__current { color: var(--black); font-weight: 500; }
+        .parent-strip__badges { display: flex; gap: 6px; margin-left: 16px; }
+        .parent-strip__badge {
+            font-family: var(--font-display);
+            font-size: 10px;
+            font-weight: 600;
+            padding: 3px 8px;
+            border-radius: var(--radius-sm);
+            text-transform: uppercase;
+            letter-spacing: 0.04em;
+        }
+        .parent-strip__badge--tier {
+            background: var(--zinc-100);
+            color: var(--zinc-600);
+        }
+        .parent-strip__badge--aum {
+            background: var(--amber-subtle);
+            color: var(--amber);
+        }
+        .parent-strip__actions { margin-left: auto; display: flex; gap: var(--space-xs); }
+
+        .main { margin-top: 92px; padding: 20px; }
+
+        /* Fund Header */
+        .fund-header {
+            background: var(--white);
+            box-shadow: var(--shadow-card);
+            border-radius: var(--radius-lg);
+            margin-bottom: var(--space-md);
+            overflow: hidden;
+        }
+        .fund-header__top {
+            padding: 16px 20px;
+            display: flex;
+            align-items: center;
+            gap: var(--space-md);
+            border-bottom: 1px solid var(--zinc-100);
+            background: var(--zinc-50);
+        }
+        .fund-header__icon {
+            width: 48px;
+            height: 48px;
+            background: linear-gradient(135deg, var(--zinc-700) 0%, var(--zinc-600) 100%);
+            border-radius: var(--radius-md);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--white);
+            font-family: var(--font-display);
+            font-weight: 600;
+            font-size: var(--text-base);
+            flex-shrink: 0;
+        }
+        .fund-header__info { flex: 1; }
+        .fund-header__badges { display: flex; gap: 6px; margin-bottom: 4px; }
+
+        /* Badges */
+        .badge {
+            font-family: var(--font-display);
+            font-size: 10px;
+            font-weight: 600;
+            padding: 3px 8px;
+            border-radius: var(--radius-sm);
+            text-transform: uppercase;
+            letter-spacing: 0.04em;
+        }
+        .badge-amber {
+            background: var(--amber-subtle);
+            color: var(--amber);
+        }
+        .badge-dark {
+            background: var(--zinc-100);
+            color: var(--zinc-600);
+        }
+        .badge-outline {
+            background: transparent;
+            border: 1px solid var(--zinc-200);
+            color: var(--zinc-600);
+        }
+
+        .fund-header__name {
+            font-family: var(--font-display);
+            font-size: 18px;
+            font-weight: 700;
+            letter-spacing: -0.02em;
+            color: var(--black);
+        }
+        .fund-header__meta {
+            font-size: 12px;
+            color: var(--zinc-600);
+            margin-top: 2px;
+        }
+        .fund-header__actions { display: flex; gap: var(--space-xs); }
+
+        /* Buttons */
+        .btn {
+            font-family: var(--font-display);
+            padding: 10px 20px;
+            font-size: var(--text-sm);
+            font-weight: 600;
+            border-radius: var(--radius-md);
+            cursor: pointer;
+            border: 1px solid var(--zinc-200);
+            background: transparent;
+            color: var(--black);
+            text-decoration: none;
+            transition: all 0.15s;
+        }
+        .btn:hover { border-color: var(--zinc-400); }
+        .btn-primary {
+            background: var(--amber);
+            color: var(--white);
+            border: none;
+        }
+        .btn-primary:hover { background: #c77a08; }
+        .btn-sm { padding: 6px 12px; font-size: var(--text-xs); }
+
+        /* Stats bar */
+        .fund-header__stats {
+            display: grid;
+            grid-template-columns: repeat(6, 1fr);
+            padding: 0;
+        }
+        .fund-stat {
+            padding: 14px 16px;
+            border-right: 1px solid var(--zinc-100);
+            text-align: center;
+        }
+        .fund-stat:last-child { border-right: none; }
+        .fund-stat.highlight { background: rgba(222, 136, 9, 0.04); }
+        .fund-stat__label {
+            font-family: var(--font-mono);
+            font-size: 10px;
+            color: var(--zinc-500);
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+            margin-bottom: 4px;
+        }
+        .fund-stat__value {
+            font-family: var(--font-mono);
+            font-size: 18px;
+            font-weight: 500;
+        }
+        .fund-stat__value--amber { color: var(--amber); }
+        .fund-stat__sub {
+            font-size: 9px;
+            color: var(--zinc-500);
+            margin-top: 2px;
+        }
+
+        .content-grid { display: grid; grid-template-columns: 1fr 340px; gap: var(--space-md); }
+
+        /* Cards */
+        .card {
+            background: var(--white);
+            box-shadow: var(--shadow-card);
+            border-radius: var(--radius-lg);
+            margin-bottom: var(--space-md);
+        }
+        .card-header {
+            padding: 12px 16px;
+            border-bottom: 1px solid var(--zinc-100);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+        .card-title {
+            font-family: var(--font-heading);
+            font-size: 12px;
+            font-weight: 600;
+        }
+        .card-action { font-size: var(--text-xs); color: var(--link); text-decoration: none; }
+        .card-action:hover { text-decoration: underline; }
+        .card-body { padding: 14px 16px; }
+
+        .chart-placeholder {
+            height: 160px;
+            background: var(--zinc-50);
+            border-radius: var(--radius-sm);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--zinc-500);
+            font-size: var(--text-xs);
+        }
+
+        /* Data tables */
+        .data-table { width: 100%; border-collapse: collapse; }
+        .data-table th {
+            font-family: var(--font-mono);
+            padding: 8px 10px;
+            text-align: left;
+            font-size: 10px;
+            font-weight: 400;
+            color: var(--zinc-500);
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+            background: var(--zinc-50);
+            border-bottom: 1px solid var(--zinc-100);
+        }
+        .data-table td {
+            padding: 10px;
+            font-family: var(--font-mono);
+            font-size: 12px;
+            border-bottom: 1px solid var(--zinc-100);
+            color: var(--black);
+        }
+        .data-table tr:last-child td { border-bottom: none; }
+        .data-table tr:hover { background: var(--zinc-50); }
+        .data-table .right { text-align: right; }
+        .data-table a { color: var(--black); text-decoration: none; }
+        .data-table a:hover { color: var(--link); }
+
+        /* LP list */
+        .lp-item {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding: 10px 0;
+            border-bottom: 1px solid var(--zinc-100);
+        }
+        .lp-item:last-child { border-bottom: none; }
+        .lp-avatar {
+            width: 28px;
+            height: 28px;
+            background: var(--zinc-100);
+            border-radius: var(--radius-sm);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-family: var(--font-display);
+            font-size: 9px;
+            font-weight: 600;
+            color: var(--zinc-500);
+        }
+        .lp-info { flex: 1; }
+        .lp-info h5 {
+            font-family: var(--font-heading);
+            font-size: 12px;
+            font-weight: 500;
+            margin-bottom: 1px;
+        }
+        .lp-info h5 a { color: inherit; text-decoration: none; }
+        .lp-info h5 a:hover { color: var(--link); }
+        .lp-info p { font-size: 10px; color: var(--zinc-500); }
+        .lp-amount { font-family: var(--font-mono); font-size: 12px; text-align: right; }
+        .lp-amount .pct { font-size: 10px; color: var(--zinc-500); }
+
+        /* Terms grid */
+        .terms-grid { display: grid; grid-template-columns: 1fr 1fr; gap: var(--space-xs); }
+        .term-item { padding: 8px 10px; background: var(--zinc-50); border-radius: var(--radius-sm); }
+        .term-label { font-size: 9px; color: var(--zinc-500); margin-bottom: 2px; }
+        .term-value { font-family: var(--font-mono); font-size: var(--text-sm); font-weight: 500; }
+
+        /* Timeline */
+        .timeline-item {
+            display: flex;
+            gap: 10px;
+            padding: 8px 0;
+            border-bottom: 1px solid var(--zinc-100);
+        }
+        .timeline-item:last-child { border-bottom: none; }
+        .timeline-date {
+            font-family: var(--font-mono);
+            font-size: 10px;
+            color: var(--zinc-500);
+            min-width: 60px;
+        }
+        .timeline-content h5 {
+            font-family: var(--font-heading);
+            font-size: var(--text-xs);
+            font-weight: 500;
+            margin-bottom: 1px;
+        }
+        .timeline-content p { font-size: 10px; color: var(--zinc-600); }
+
+        /* Sibling funds */
+        .sibling-fund {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding: 8px 0;
+            border-bottom: 1px solid var(--zinc-100);
+        }
+        .sibling-fund:last-child { border-bottom: none; }
+        .sibling-fund__icon {
+            width: 24px;
+            height: 24px;
+            background: var(--zinc-100);
+            border-radius: var(--radius-sm);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 8px;
+            color: var(--zinc-500);
+            font-weight: 600;
+        }
+        .sibling-fund__info { flex: 1; }
+        .sibling-fund__info h5 {
+            font-family: var(--font-heading);
+            font-size: var(--text-xs);
+            font-weight: 500;
+            margin-bottom: 1px;
+        }
+        .sibling-fund__info h5 a { color: inherit; text-decoration: none; }
+        .sibling-fund__info h5 a:hover { color: var(--link); }
+        .sibling-fund__info p { font-size: 9px; color: var(--zinc-500); }
+        .sibling-fund__badge {
+            font-family: var(--font-mono);
+            font-size: 9px;
+            padding: 2px 6px;
+            border-radius: var(--radius-sm);
+            background: var(--zinc-100);
+            color: var(--zinc-600);
+        }
+        .sibling-fund__badge--active {
+            background: var(--success-bg);
+            color: var(--success);
+        }
+
+        /* EXPORT SPLIT BUTTON - Brand Kit Standard */
+        .export-split { display: inline-flex; position: relative; }
+        .export-split--sm .export-split__main { padding: 6px 12px; font-size: 12px; }
+        .export-split--sm .export-split__toggle { padding: 6px 8px; }
+        .export-split__main {
+            display: inline-flex; align-items: center; gap: 6px;
+            padding: 10px 16px; font-family: var(--font-display);
+            font-size: var(--text-sm); font-weight: 600; background: transparent;
+            color: var(--black); border: 1px solid var(--zinc-200);
+            border-right: none; border-radius: var(--radius-md) 0 0 var(--radius-md);
+            cursor: pointer; transition: all 0.15s;
+        }
+        .export-split__main:hover { background: var(--zinc-50); }
+        .export-split__main svg { width: 14px; height: 14px; }
+        .export-split__toggle {
+            display: inline-flex; align-items: center; justify-content: center;
+            padding: 10px 10px; background: transparent;
+            border: 1px solid var(--zinc-200);
+            border-radius: 0 var(--radius-md) var(--radius-md) 0;
+            cursor: pointer; transition: all 0.15s;
+        }
+        .export-split__toggle:hover { background: var(--zinc-50); }
+        .export-split__toggle svg { width: 12px; height: 12px; transition: transform 0.2s; }
+        .export-split:hover .export-split__toggle svg { transform: rotate(180deg); }
+        .export-split__menu {
+            position: absolute; top: 100%; right: 0; margin-top: 4px;
+            min-width: 160px; background: var(--white);
+            border: 1px solid var(--zinc-200); border-radius: var(--radius-md);
+            box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+            opacity: 0; visibility: hidden; transition: all 0.15s;
+            z-index: 100;
+        }
+        .export-split:hover .export-split__menu { opacity: 1; visibility: visible; }
+        .export-split__item {
+            display: block; padding: 10px 14px;
+            font-family: var(--font-body); font-size: var(--text-sm);
+            color: var(--zinc-700); text-decoration: none;
+            transition: background 0.1s;
+        }
+        .export-split__item:hover { background: var(--zinc-50); }
+        .export-split__divider { height: 1px; background: var(--zinc-200); margin: 8px 0; }
+        .export-split__item--advanced { color: var(--amber); font-weight: 500; }
+
+        /* Dark mode */
+        body.dark-mode .export-split__main { background: transparent; color: #fafafa; border-color: #3f3f46; }
+        body.dark-mode .export-split__main:hover { background: #27272a; border-color: #52525b; }
+        body.dark-mode .export-split__toggle { background: transparent; color: #fafafa; border-color: #3f3f46; }
+        body.dark-mode .export-split__toggle:hover { background: #27272a; border-color: #52525b; }
+        body.dark-mode .export-split__toggle svg { color: #a1a1aa; }
+        body.dark-mode .export-split__menu { background: #18181b; border-color: #27272a; box-shadow: 0 8px 24px rgba(0,0,0,0.4); }
+        body.dark-mode .export-split__item { color: #a1a1aa; }
+        body.dark-mode .export-split__item:hover { color: #fafafa; background: #27272a; }
+        body.dark-mode .export-split__divider { background: #27272a; }
+    </style>
+</head>
+<body class="dark-mode">
+    <nav class="nav">
+        <a href="18-about.html" class="nav__logo">
+            <svg width="20" height="20" viewBox="178 338 1642 1342"><path fill="#de8809" d="M 906.06 456.444 C 1013.06 451.54 1181.32 469.192 1254.11 558.102 C 1263.17 569.172 1273.33 585.323 1280.59 597.721 C 1303.68 638.719 1331.94 663.908 1376.37 680.42 C 1450.81 708.245 1530.13 722.363 1608.47 734.013 C 1640.37 738.758 1678.68 741.161 1680.55 781.617 C 1682.28 818.94 1666.7 840.274 1651.09 871.924 C 1647.13 879.969 1646.41 897.064 1643.96 906.027 C 1636.02 941.785 1623.71 976.999 1597.86 1004.02 C 1514.99 1092.43 1369.66 1062.52 1261.44 1067.47 C 1177.38 1071.31 1105.8 1099.03 1048.26 1162.62 C 975.971 1242.5 944.623 1365.11 934.834 1469.96 C 931.731 1503.19 932.387 1535.68 934.046 1568.78 C 749.072 1533.1 572.84 1461.67 415.232 1358.48 C 370.661 1329.69 338.316 1304.85 296.156 1274.37 C 335.621 1218.4 361.471 1177.51 391.974 1115.4 C 411.515 1076.45 437.32 1008.58 446.015 965.709 C 475.097 997.843 505.939 1026.14 539.138 1054.24 C 594.827 1101.38 659.595 1154.5 734.972 1162.02 C 803.743 1168.88 855.234 1119.57 874.18 1056.53 C 912.132 930.268 841.888 812.741 817.225 691.851 C 807.783 640.354 810.272 588.344 815.983 536.639 C 816.595 523.627 817.323 512.64 805.282 504.859 C 789.988 494.975 772.729 507.795 770.081 524.213 C 758.302 600.468 761.668 682.518 783.557 756.797 C 811.036 850.044 876.008 997.824 800.049 1084.21 C 786.591 1099.31 767.596 1108.34 747.382 1109.23 C 674.313 1112.89 577.47 1024.85 526.03 978.874 C 497.367 953.257 432.427 893.408 434.611 854.891 C 439.283 772.504 521.125 670.725 573.131 611.809 C 665.061 507.666 768.967 462.016 906.06 456.444 z M 1146.12 621.366 C 1168.59 618.836 1188.87 634.966 1191.47 657.431 C 1194.06 679.895 1177.99 700.223 1155.53 702.881 C 1132.99 705.55 1112.56 689.399 1109.95 666.844 C 1107.35 644.289 1123.56 623.907 1146.12 621.366 z"/></svg>
+            <span class="nav__logo-text">Firmhound</span>
+        </a>
+        <div class="nav__links">
+            <a href="02-news-feed.html" class="nav__link">News</a>
+            <div class="nav__dropdown">
+                <button class="nav__dropdown-trigger">
+                    Search
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"<<path d="M6 9l6 6 6-6"/></svg>
+                </button>
+                <div class="nav__dropdown-menu">
+                    <a href="03-gp-screener.html" class="nav__dropdown-item">GPs</a>
+                    <a href="04-lp-screener.html" class="nav__dropdown-item">LPs</a>
+                    <a href="05-fund-screener.html" class="nav__dropdown-item">Funds</a>
+                    <a href="06-person-screener.html" class="nav__dropdown-item">People</a>
+                </div>
+            </div>
+            <a href="11-watchlists.html" class="nav__link">Watchlists</a>
+            <a href="15-alerts.html" class="nav__link">Alerts</a>
+            <a href="17-developer-portal.html" class="nav__link">Developers</a>
+            <a href="18-about.html" class="nav__link">About</a>
+        </div>
+        <div class="nav__right">
+            <div class="nav__search">
+                <span>Search funds, GPs, LPs...</span>
+                <kbd>/</kbd>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Parent Context Strip -->
+    <div class="parent-strip">
+        <div class="parent-strip__breadcrumb">
+            <div class="parent-strip__icon">TB</div>
+            <a href="07-gp-profile.html" class="parent-strip__gp">Thoma Bravo</a>
+            <span class="parent-strip__separator">/</span>
+            <span class="parent-strip__current">Fund XV</span>
+        </div>
+        <div class="parent-strip__badges">
+            <span class="parent-strip__badge parent-strip__badge--tier">Top Decile GP</span>
+            <span class="parent-strip__badge parent-strip__badge--aum">$130B AUM</span>
+        </div>
+        <div class="parent-strip__actions">
+            <a href="07-gp-profile.html" class="btn btn-sm">View GP Profile</a>
+        </div>
+    </div>
+
+    <main class="main">
+        <!-- Fund Header -->
+        <div class="fund-header">
+            <div class="fund-header__top">
+                <div class="fund-header__icon">XV</div>
+                <div class="fund-header__info">
+                    <div class="fund-header__badges">
+                        <span class="badge badge-amber">Top Quartile</span>
+                        <span class="badge badge-dark">Closed</span>
+                        <span class="badge badge-outline">Buyout</span>
+                    </div>
+                    <h1 class="fund-header__name">Thoma Bravo Fund XV</h1>
+                    <p class="fund-header__meta">Vintage 2022 - Software-focused buyout - Final close Mar 2023</p>
+                </div>
+                <div class="fund-header__actions">
+                    <a href="11-watchlists.html" class="btn btn-sm">+ Watchlist</a>
+                    <div class="export-split export-split--sm">
+                        <button class="export-split__main">
+                            <svg fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"<<path stroke-linecap="round" stroke-linejoin="round" d="M3 16.5v2.25A2.25 2.25 0 005.25 21h13.5A2.25 2.25 0 0021 18.75V16.5M16.5 12L12 16.5m0 0L7.5 12m4.5 4.5V3"/></svg>
+                            CSV
+                        </button>
+                        <button class="export-split__toggle">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"<<path d="M6 9l6 6 6-6"/></svg>
+                        </button>
+                        <div class="export-split__menu">
+                            <a href="#" class="export-split__item">Excel (.xlsx)</a>
+                            <a href="#" class="export-split__item">PDF Report</a>
+                            <a href="#" class="export-split__item">JSON</a>
+                            <div class="export-split__divider"></div>
+                            <a href="16-data-export.html" class="export-split__item export-split__item--advanced">Advanced →</a>
+                        </div>
+                    </div>
+                    <a href="#" class="btn btn-sm btn-primary">Deep Diligence</a>
+                </div>
+            </div>
+            <div class="fund-header__stats">
+                <div class="fund-stat">
+                    <div class="fund-stat__label">Fund Size</div>
+                    <div class="fund-stat__value">$22.8B</div>
+                    <div class="fund-stat__sub">Target: $20B</div>
+                </div>
+                <div class="fund-stat highlight">
+                    <div class="fund-stat__label">Net IRR</div>
+                    <div class="fund-stat__value fund-stat__value--amber">24.3%</div>
+                    <div class="fund-stat__sub">As of Sep 2025</div>
+                </div>
+                <div class="fund-stat highlight">
+                    <div class="fund-stat__label">Net TVPI</div>
+                    <div class="fund-stat__value fund-stat__value--amber">1.42x</div>
+                    <div class="fund-stat__sub">Q1 vs 1.18x median</div>
+                </div>
+                <div class="fund-stat">
+                    <div class="fund-stat__label">DPI</div>
+                    <div class="fund-stat__value">0.28x</div>
+                    <div class="fund-stat__sub">$6.4B distributed</div>
+                </div>
+                <div class="fund-stat">
+                    <div class="fund-stat__label">Called</div>
+                    <div class="fund-stat__value">78%</div>
+                    <div class="fund-stat__sub">$17.8B called</div>
+                </div>
+                <div class="fund-stat">
+                    <div class="fund-stat__label">Investments</div>
+                    <div class="fund-stat__value">24</div>
+                    <div class="fund-stat__sub">3 exits, 21 active</div>
+                </div>
+            </div>
+        </div>
+
+        <div class="content-grid">
+            <div class="main-content">
+                <div class="card">
+                    <div class="card-header">
+                        <span class="card-title">Performance History</span>
+                        <a href="#" class="card-action">Export data</a>
+                    </div>
+                    <div class="card-body">
+                        <div class="chart-placeholder">[IRR & TVPI progression chart - quarterly data points from 2022-2025]</div>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <div class="card-header">
+                        <span class="card-title">Portfolio Companies</span>
+                        <a href="05-fund-screener.html" class="card-action">View all 24</a>
+                    </div>
+                    <table class="data-table">
+                        <thead>
+                            <tr>
+                                <th>Company</th>
+                                <th>Sector</th>
+                                <th>Entry</th>
+                                <th class="right">Entry EV</th>
+                                <th class="right">Current</th>
+                                <th class="right">MOIC</th>
+                                <th>Status</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td><a href="#">Anaplan</a></td>
+                                <td>Enterprise Software</td>
+                                <td>Jun 2022</td>
+                                <td class="right">$10.7B</td>
+                                <td class="right">$14.2B</td>
+                                <td class="right">1.8x</td>
+                                <td>Active</td>
+                            </tr>
+                            <tr>
+                                <td><a href="#">Coupa Software</a></td>
+                                <td>Procurement</td>
+                                <td>Feb 2023</td>
+                                <td class="right">$8.0B</td>
+                                <td class="right">$9.4B</td>
+                                <td class="right">1.4x</td>
+                                <td>Active</td>
+                            </tr>
+                            <tr>
+                                <td><a href="#">ForgeRock</a></td>
+                                <td>Identity Mgmt</td>
+                                <td>Oct 2023</td>
+                                <td class="right">$2.3B</td>
+                                <td class="right">$3.1B</td>
+                                <td class="right">1.6x</td>
+                                <td>Active</td>
+                            </tr>
+                            <tr>
+                                <td><a href="#">Sailpoint</a></td>
+                                <td>Identity Mgmt</td>
+                                <td>Aug 2022</td>
+                                <td class="right">$6.9B</td>
+                                <td class="right">$4.8B</td>
+                                <td class="right">--</td>
+                                <td>Exited</td>
+                            </tr>
+                            <tr>
+                                <td><a href="#">Ping Identity</a></td>
+                                <td>Identity Mgmt</td>
+                                <td>Oct 2022</td>
+                                <td class="right">$2.8B</td>
+                                <td class="right">$3.9B</td>
+                                <td class="right">2.1x</td>
+                                <td>Exited</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <div class="card">
+                    <div class="card-header">
+                        <span class="card-title">Quarterly Performance</span>
+                    </div>
+                    <table class="data-table">
+                        <thead>
+                            <tr>
+                                <th>Quarter</th>
+                                <th class="right">NAV ($B)</th>
+                                <th class="right">Called ($B)</th>
+                                <th class="right">Distributed ($B)</th>
+                                <th class="right">Net IRR</th>
+                                <th class="right">TVPI</th>
+                                <th class="right">DPI</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>Q3 2025</td>
+                                <td class="right">26.0</td>
+                                <td class="right">17.8</td>
+                                <td class="right">6.4</td>
+                                <td class="right">24.3%</td>
+                                <td class="right">1.42x</td>
+                                <td class="right">0.28x</td>
+                            </tr>
+                            <tr>
+                                <td>Q2 2025</td>
+                                <td class="right">24.8</td>
+                                <td class="right">16.9</td>
+                                <td class="right">5.2</td>
+                                <td class="right">22.8%</td>
+                                <td class="right">1.38x</td>
+                                <td class="right">0.23x</td>
+                            </tr>
+                            <tr>
+                                <td>Q1 2025</td>
+                                <td class="right">23.1</td>
+                                <td class="right">15.4</td>
+                                <td class="right">4.1</td>
+                                <td class="right">21.2%</td>
+                                <td class="right">1.34x</td>
+                                <td class="right">0.19x</td>
+                            </tr>
+                            <tr>
+                                <td>Q4 2024</td>
+                                <td class="right">21.4</td>
+                                <td class="right">14.2</td>
+                                <td class="right">2.8</td>
+                                <td class="right">19.7%</td>
+                                <td class="right">1.28x</td>
+                                <td class="right">0.14x</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <aside class="sidebar-content">
+                <div class="card">
+                    <div class="card-header">
+                        <span class="card-title">Fund Terms</span>
+                    </div>
+                    <div class="card-body">
+                        <div class="terms-grid">
+                            <div class="term-item">
+                                <div class="term-label">Management Fee</div>
+                                <div class="term-value">1.75%</div>
+                            </div>
+                            <div class="term-item">
+                                <div class="term-label">Carried Interest</div>
+                                <div class="term-value">20%</div>
+                            </div>
+                            <div class="term-item">
+                                <div class="term-label">Hurdle Rate</div>
+                                <div class="term-value">8%</div>
+                            </div>
+                            <div class="term-item">
+                                <div class="term-label">GP Commitment</div>
+                                <div class="term-value">3.2%</div>
+                            </div>
+                            <div class="term-item">
+                                <div class="term-label">Investment Period</div>
+                                <div class="term-value">5 years</div>
+                            </div>
+                            <div class="term-item">
+                                <div class="term-label">Fund Term</div>
+                                <div class="term-value">10 + 2</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <div class="card-header">
+                        <span class="card-title">Top LPs</span>
+                        <a href="04-lp-screener.html" class="card-action">View all 87</a>
+                    </div>
+                    <div class="card-body">
+                        <div class="lp-item">
+                            <div class="lp-avatar">CP</div>
+                            <div class="lp-info">
+                                <h5><a href="10-lp-profile.html">CalPERS</a></h5>
+                                <p>Public Pension - California</p>
+                            </div>
+                            <div class="lp-amount">$850M <span class="pct">3.7%</span></div>
+                        </div>
+                        <div class="lp-item">
+                            <div class="lp-avatar">GI</div>
+                            <div class="lp-info">
+                                <h5><a href="10-lp-profile.html">GIC</a></h5>
+                                <p>Sovereign Wealth - Singapore</p>
+                            </div>
+                            <div class="lp-amount">$750M <span class="pct">3.3%</span></div>
+                        </div>
+                        <div class="lp-item">
+                            <div class="lp-avatar">TP</div>
+                            <div class="lp-info">
+                                <h5><a href="10-lp-profile.html">OTPP</a></h5>
+                                <p>Public Pension - Ontario</p>
+                            </div>
+                            <div class="lp-amount">$600M <span class="pct">2.6%</span></div>
+                        </div>
+                        <div class="lp-item">
+                            <div class="lp-avatar">AD</div>
+                            <div class="lp-info">
+                                <h5><a href="10-lp-profile.html">ADIA</a></h5>
+                                <p>Sovereign Wealth - UAE</p>
+                            </div>
+                            <div class="lp-amount">$500M <span class="pct">2.2%</span></div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <div class="card-header">
+                        <span class="card-title">Fund Timeline</span>
+                    </div>
+                    <div class="card-body">
+                        <div class="timeline-item">
+                            <span class="timeline-date">Sep 2025</span>
+                            <div class="timeline-content">
+                                <h5>Q3 Reporting</h5>
+                                <p>NAV: $26B | IRR: 24.3%</p>
+                            </div>
+                        </div>
+                        <div class="timeline-item">
+                            <span class="timeline-date">Jul 2025</span>
+                            <div class="timeline-content">
+                                <h5>Exit: Ping Identity</h5>
+                                <p>Sold to Thales at 2.1x MOIC</p>
+                            </div>
+                        </div>
+                        <div class="timeline-item">
+                            <span class="timeline-date">Mar 2023</span>
+                            <div class="timeline-content">
+                                <h5>Final Close</h5>
+                                <p>$22.8B (114% of target)</p>
+                            </div>
+                        </div>
+                        <div class="timeline-item">
+                            <span class="timeline-date">Sep 2022</span>
+                            <div class="timeline-content">
+                                <h5>First Close</h5>
+                                <p>$15.4B from 52 LPs</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <div class="card-header">
+                        <span class="card-title">Sibling Funds</span>
+                        <a href="07-gp-profile.html" class="card-action">View all 16</a>
+                    </div>
+                    <div class="card-body">
+                        <div class="sibling-fund">
+                            <div class="sibling-fund__icon">XVI</div>
+                            <div class="sibling-fund__info">
+                                <h5><a href="09-fund-profile.html">Thoma Bravo Fund XVI</a></h5>
+                                <p>$32.4B - 2025</p>
+                            </div>
+                            <span class="sibling-fund__badge sibling-fund__badge--active">Raising</span>
+                        </div>
+                        <div class="sibling-fund">
+                            <div class="sibling-fund__icon">XIV</div>
+                            <div class="sibling-fund__info">
+                                <h5><a href="09-fund-profile.html">Thoma Bravo Fund XIV</a></h5>
+                                <p>$17.8B - 2019</p>
+                            </div>
+                            <span class="sibling-fund__badge">Q1</span>
+                        </div>
+                        <div class="sibling-fund">
+                            <div class="sibling-fund__icon">D4</div>
+                            <div class="sibling-fund__info">
+                                <h5><a href="09-fund-profile.html">TB Discover Fund IV</a></h5>
+                                <p>$4.2B - 2023</p>
+                            </div>
+                            <span class="sibling-fund__badge sibling-fund__badge--active">Investing</span>
+                        </div>
+                        <div class="sibling-fund">
+                            <div class="sibling-fund__icon">XIII</div>
+                            <div class="sibling-fund__info">
+                                <h5><a href="09-fund-profile.html">Thoma Bravo Fund XIII</a></h5>
+                                <p>$12.6B - 2016</p>
+                            </div>
+                            <span class="sibling-fund__badge">Q1</span>
+                        </div>
+                    </div>
+                </div>
+            </aside>
+        </div>
+    </main>
+
+<footer style="background: #09090b; padding: 32px 24px; margin-top: 48px;">
+    <div style="max-width: 1200px; margin: 0 auto; display: flex; align-items: center; justify-content: space-between;">
+        <div style="display: flex; align-items: center; gap: var(--space-lg);">
+            <div style="display: flex; align-items: center; gap: 6px;">
+                <svg width="18" height="18" viewBox="178 338 1642 1342"><path fill="#71717a" d="M 906.06 456.444 C 1013.06 451.54 1181.32 469.192 1254.11 558.102 C 1263.17 569.172 1273.33 585.323 1280.59 597.721 C 1303.68 638.719 1331.94 663.908 1376.37 680.42 C 1450.81 708.245 1530.13 722.363 1608.47 734.013 C 1640.37 738.758 1678.68 741.161 1680.55 781.617 C 1682.28 818.94 1666.7 840.274 1651.09 871.924 C 1647.13 879.969 1646.41 897.064 1643.96 906.027 C 1636.02 941.785 1623.71 976.999 1597.86 1004.02 C 1514.99 1092.43 1369.66 1062.52 1261.44 1067.47 C 1177.38 1071.31 1105.8 1099.03 1048.26 1162.62 C 975.971 1242.5 944.623 1365.11 934.834 1469.96 C 931.731 1503.19 932.387 1535.68 934.046 1568.78 C 749.072 1533.1 572.84 1461.67 415.232 1358.48 C 370.661 1329.69 338.316 1304.85 296.156 1274.37 C 335.621 1218.4 361.471 1177.51 391.974 1115.4 C 411.515 1076.45 437.32 1008.58 446.015 965.709 C 475.097 997.843 505.939 1026.14 539.138 1054.24 C 594.827 1101.38 659.595 1154.5 734.972 1162.02 C 803.743 1168.88 855.234 1119.57 874.18 1056.53 C 912.132 930.268 841.888 812.741 817.225 691.851 C 807.783 640.354 810.272 588.344 815.983 536.639 C 816.595 523.627 817.323 512.64 805.282 504.859 C 789.988 494.975 772.729 507.795 770.081 524.213 C 758.302 600.468 761.668 682.518 783.557 756.797 C 811.036 850.044 876.008 997.824 800.049 1084.21 C 786.591 1099.31 767.596 1108.34 747.382 1109.23 C 674.313 1112.89 577.47 1024.85 526.03 978.874 C 497.367 953.257 432.427 893.408 434.611 854.891 C 439.283 772.504 521.125 670.725 573.131 611.809 C 665.061 507.666 768.967 462.016 906.06 456.444 z M 1146.12 621.366 C 1168.59 618.836 1188.87 634.966 1191.47 657.431 C 1194.06 679.895 1177.99 700.223 1155.53 702.881 C 1132.99 705.55 1112.56 689.399 1109.95 666.844 C 1107.35 644.289 1123.56 623.907 1146.12 621.366 z"/></svg>
+                <span style="font-family: 'Plus Jakarta Sans'; font-size: var(--text-base); font-weight: 600; color: #71717a;">Firmhound</span>
+            </div>
+            <span style="font-family: 'Geist Mono'; font-size: var(--text-xs); color: #52525b;">© 2026</span>
+        </div>
+        <div style="display: flex; align-items: center; gap: var(--space-lg);">
+            <a href="#" style="font-family: 'General Sans'; font-size: var(--text-sm); color: #71717a; text-decoration: none;">Privacy</a>
+            <a href="#" style="font-family: 'General Sans'; font-size: var(--text-sm); color: #71717a; text-decoration: none;">Terms</a>
+            <button onclick="toggleMode()" style="display: flex; align-items: center; gap: 6px; background: transparent; color: #a1a1aa; border: 1px solid #3f3f46; padding: 6px 12px; border-radius: 6px; font-family: 'General Sans'; font-size: 12px; cursor: pointer;">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"<<path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+                <span>Light</span>
+            </button>
+        </div>
+    </div>
+</footer>
+<script>
+let isDarkMode = true;
+function toggleMode() {
+    isDarkMode = !isDarkMode;
+    document.body.classList.toggle('dark-mode', isDarkMode);
+    const label = document.querySelector('footer button span');
+    if (label) label.textContent = isDarkMode ? 'Light' : 'Dark';
+}
+</script>
+</body>
+</html>

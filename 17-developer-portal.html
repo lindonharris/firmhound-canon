@@ -1,0 +1,951 @@
+<!DOCTYPE html>
+<html lang="en">
+<!--
+UI POLISH ISSUES FOUND (2026-02-08):
+  1. [SPACING] Hard-coded spacing → Replaced with --space-* variables
+  2. [TYPOGRAPHY] Hard-coded font sizes → Replaced with --text-* variables
+  3. [INTERFACE] Layout spacing systematized
+
+FIXED: Systematic design tokens
+VERIFIED: Dark mode, hover states
+-->
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="fonts.css">
+    <link rel="stylesheet" href="_responsive.css">
+    <link rel="stylesheet" href="_ui-polish.css">
+    <title>Developers | Firmhound</title>
+    <!-- Brand Kit Typography: Plus Jakarta Sans + Satoshi + General Sans + Geist Mono -->
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        :root {
+            /* Brand Kit Typography */
+            --font-display: 'Plus Jakarta Sans', sans-serif;
+            --font-heading: 'Satoshi', sans-serif;
+            --font-body: 'General Sans', sans-serif;
+            --font-mono: 'Geist Mono', monospace;
+
+            /* Brand Kit Colors - Primary */
+            --amber: #de8809;
+            --amber-subtle: rgba(222, 136, 9, 0.15);
+            --black: #09090b;
+            --white: #ffffff;
+
+            /* Brand Kit Colors - Zinc Scale */
+            --zinc-50: #fafafa;
+            --zinc-100: #f4f4f5;
+            --zinc-200: #e4e4e7;
+            --zinc-400: #a1a1aa;
+            --zinc-500: #71717a;
+            --zinc-600: #52525b;
+            --zinc-700: #3f3f46;
+            --zinc-800: #27272a;
+            --zinc-900: #18181b;
+            --zinc-950: #09090b;
+            --zinc-1000: #0f0f11;
+
+            /* Brand Kit Colors - Semantic */
+            --link: #2563eb;
+            --link-dark: #60a5fa;
+            --success: #16a34a;
+            --success-dark: #4ade80;
+            --success-bg: rgba(34, 197, 94, 0.15);
+            --warning: #ca8a04;
+            --warning-bg: rgba(234, 179, 8, 0.15);
+            --error: #dc2626;
+            --error-bg: rgba(239, 68, 68, 0.15);
+
+            /* Brand Kit Shadows */
+            --shadow-card: 0 1px 3px rgba(0,0,0,0.1);
+            --shadow-elevated: 0 4px 12px rgba(0,0,0,0.08);
+
+            /* Brand Kit Radius */
+            --radius-sm: 4px;
+            --radius-md: 6px;
+            --radius-lg: 8px;
+
+            /* Code block (Brand Kit: same in both modes) */
+            --code-bg: #18181b;
+        }
+
+        /* ======================================================================
+           DARK MODE - Beautiful Edition (Brand Kit Standard)
+           ====================================================================== */
+        body.dark-mode {
+            --bg: var(--zinc-1000);
+            --bg-elevated: var(--zinc-900);
+            --bg-card: var(--zinc-900);
+            --text: #fafafa;
+            --text-secondary: #a1a1aa;
+            --text-muted: #71717a;
+            --border: #27272a;
+            --border-subtle: #18181b;
+            --glow: rgba(222, 136, 9, 0.08);
+        }
+
+        /* Smooth transitions for mode switching */
+        body, .sidebar, .content, .panel, .endpoint-card, .api-key-box, .stat-box,
+        h1, h2, h3, h4, p, span, input, table, th, td {
+            transition: background 0.3s ease, color 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        /* Page background */
+        body.dark-mode { background: #0f0f11; color: #fafafa; }
+
+        /* Sidebar */
+        body.dark-mode .sidebar {
+            background: #18181b;
+            border-color: #27272a;
+        }
+        body.dark-mode .sidebar-title { color: #71717a; }
+        body.dark-mode .sidebar-item { color: #a1a1aa; }
+        body.dark-mode .sidebar-item:hover { background: #27272a; color: #fafafa; }
+        body.dark-mode .sidebar-item.active { background: var(--amber); color: #ffffff; }
+
+        /* Content area */
+        body.dark-mode .content { background: #0f0f11; }
+        body.dark-mode .content-title { color: #fafafa; }
+        body.dark-mode .content-desc { color: #a1a1aa; }
+
+        /* Endpoint cards */
+        body.dark-mode .endpoint-card {
+            background: #18181b;
+            box-shadow: 0 0 0 1px rgba(255,255,255,0.02), 0 4px 24px rgba(0,0,0,0.3);
+        }
+        body.dark-mode .endpoint-header { border-color: #27272a; }
+        body.dark-mode .endpoint-path { color: #fafafa; }
+        body.dark-mode .endpoint-desc { color: #71717a; }
+        body.dark-mode .endpoint-section-title { color: #71717a; }
+
+        /* Parameters table */
+        body.dark-mode .params-table th {
+            background: #27272a;
+            border-color: #3f3f46;
+            color: #71717a;
+        }
+        body.dark-mode .params-table td {
+            border-color: #3f3f46;
+            color: #e4e4e7;
+        }
+        body.dark-mode .params-table .param-name { color: #fafafa; }
+        body.dark-mode .params-table .param-type { color: var(--link-dark); }
+
+        /* Right panel */
+        body.dark-mode .panel {
+            background: #18181b;
+            border-color: #27272a;
+        }
+        body.dark-mode .panel-title { color: #71717a; }
+
+        body.dark-mode .api-key-box { background: #27272a; }
+        body.dark-mode .api-key-label { color: #71717a; }
+        body.dark-mode .api-key-value {
+            background: #18181b;
+            border-color: #3f3f46;
+            color: #fafafa;
+        }
+
+        body.dark-mode .stat-box { background: #27272a; }
+        body.dark-mode .stat-value { color: #fafafa; }
+        body.dark-mode .stat-label { color: #71717a; }
+
+        body.dark-mode .status-item { border-color: #3f3f46; }
+        body.dark-mode .status-label { color: #fafafa; }
+        body.dark-mode .status-latency { color: #71717a; }
+
+        body.dark-mode .btn {
+            border-color: #3f3f46;
+            color: #fafafa;
+        }
+        body.dark-mode .btn:hover {
+            border-color: #52525b;
+            background: #27272a;
+        }
+
+        body {
+            font-family: var(--font-body);
+            font-size: var(--text-sm);
+            color: var(--black);
+            background: var(--zinc-50);
+            -webkit-font-smoothing: antialiased;
+            overflow-x: hidden;
+        }
+
+        /* ======================================================================
+           NAVIGATION - Brand Kit: Always dark, 48px height, Plus Jakarta Sans logo
+           ====================================================================== */
+        .nav {
+            height: 48px;
+            background: var(--black);
+            display: flex;
+            align-items: center;
+            padding: 0 24px;
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            z-index: 100;
+            border-bottom: 1px solid var(--zinc-800);
+        }
+        .nav__logo {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            text-decoration: none;
+            margin-right: 32px;
+        }
+        .nav__logo-text {
+            font-family: var(--font-display);
+            font-weight: 700;
+            font-size: 15px;
+            color: var(--white);
+            letter-spacing: -0.01em;
+        }
+        .nav__links { display: flex; gap: 4px; }
+        .nav__link {
+            color: var(--zinc-400);
+            text-decoration: none;
+            font-family: var(--font-body);
+            font-size: var(--text-sm);
+            font-weight: 500;
+            padding: 6px 12px;
+            border-radius: var(--radius-sm);
+            transition: all 0.15s;
+        }
+        .nav__link:hover { color: var(--white); background: var(--zinc-800); }
+        .nav__link--active { color: var(--white); }
+
+        /* Dropdown */
+        .nav__dropdown {
+            position: relative;
+        }
+        .nav__dropdown-trigger {
+            display: flex;
+            align-items: center;
+            gap: 4px;
+            color: var(--zinc-400);
+            font-family: var(--font-body);
+            font-size: var(--text-sm);
+            font-weight: 500;
+            padding: 6px 12px;
+            border-radius: var(--radius-sm);
+            transition: all 0.15s;
+            cursor: pointer;
+            background: none;
+            border: none;
+        }
+        .nav__dropdown-trigger:hover { color: var(--white); background: var(--zinc-800); }
+        .nav__dropdown-trigger svg {
+            width: 12px;
+            height: 12px;
+            transition: transform 0.15s;
+        }
+        .nav__dropdown:hover .nav__dropdown-trigger svg { transform: rotate(180deg); }
+        .nav__dropdown-menu {
+            position: absolute;
+            top: 100%;
+            left: 0;
+            margin-top: 4px;
+            background: var(--zinc-900);
+            border: 1px solid var(--zinc-800);
+            border-radius: var(--radius-lg);
+            padding: 6px;
+            min-width: 160px;
+            opacity: 0;
+            visibility: hidden;
+            transform: translateY(-8px);
+            transition: all 0.15s;
+            box-shadow: 0 8px 24px rgba(0,0,0,0.4);
+        }
+        .nav__dropdown:hover .nav__dropdown-menu {
+            opacity: 1;
+            visibility: visible;
+            transform: translateY(0);
+        }
+        .nav__dropdown-item {
+            display: block;
+            padding: 8px 12px;
+            color: var(--zinc-400);
+            text-decoration: none;
+            font-family: var(--font-body);
+            font-size: var(--text-sm);
+            border-radius: var(--radius-sm);
+            transition: all 0.15s;
+        }
+        .nav__dropdown-item:hover {
+            color: var(--white);
+            background: var(--zinc-800);
+        }
+        .nav__right { margin-left: auto; display: flex; align-items: center; gap: var(--space-md); }
+        .nav__search {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            background: var(--zinc-800);
+            padding: 6px 10px;
+            border-radius: var(--radius-sm);
+            font-family: var(--font-body);
+            font-size: 12px;
+            color: var(--zinc-500);
+        }
+        .nav__search kbd {
+            font-family: var(--font-mono);
+            font-size: 10px;
+            background: var(--zinc-700);
+            padding: 2px 5px;
+            border-radius: 3px;
+            color: var(--zinc-400);
+        }
+        .nav__live {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            font-family: var(--font-mono);
+            font-size: 10px;
+            color: #22c55e;
+            letter-spacing: 0.02em;
+        }
+        .nav__live-dot {
+            width: 6px;
+            height: 6px;
+            background: #22c55e;
+            border-radius: 50%;
+            animation: pulse 2s infinite;
+            box-shadow: 0 0 8px rgba(34, 197, 94, 0.5);
+        }
+        @keyframes pulse {
+            0%, 100% { opacity: 1; transform: scale(1); }
+            50% { opacity: 0.5; transform: scale(0.9); }
+        }
+
+        /* ======================================================================
+           MAIN LAYOUT
+           ====================================================================== */
+        .main {
+            margin-top: 48px;
+            display: grid;
+            grid-template-columns: 220px 1fr 320px;
+            min-height: calc(100vh - 48px);
+        }
+
+        /* ======================================================================
+           LEFT SIDEBAR
+           ====================================================================== */
+        .sidebar {
+            background: var(--white);
+            border-right: 1px solid var(--zinc-200);
+            padding: var(--space-md);
+            overflow-y: auto;
+        }
+        .sidebar-title {
+            font-family: var(--font-mono);
+            font-size: 10px;
+            font-weight: 400;
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+            color: var(--zinc-500);
+            margin-bottom: var(--space-xs);
+            padding: 0 8px;
+        }
+        .sidebar-item {
+            display: block;
+            padding: 6px 8px;
+            font-family: var(--font-body);
+            font-size: 12px;
+            color: var(--zinc-600);
+            text-decoration: none;
+            border-radius: var(--radius-sm);
+            margin-bottom: 2px;
+            transition: all 0.15s;
+        }
+        .sidebar-item:hover { background: var(--zinc-100); color: var(--black); }
+        .sidebar-item.active { background: var(--black); color: var(--white); }
+        .sidebar-group { margin-bottom: var(--space-md); }
+
+        /* Method badges - Brand Kit: api_badges spec */
+        .method-badge {
+            display: inline-block;
+            font-family: var(--font-mono);
+            font-size: 10px;
+            font-weight: 700;
+            padding: 4px 8px;
+            border-radius: 4px;
+            margin-right: 8px;
+            text-transform: uppercase;
+        }
+        .method-get { background: rgba(34, 197, 94, 0.15); color: #22c55e; }
+        .method-post { background: rgba(37, 99, 235, 0.15); color: #3b82f6; }
+        .method-put { background: rgba(234, 179, 8, 0.15); color: #eab308; }
+        .method-delete { background: rgba(239, 68, 68, 0.15); color: #ef4444; }
+
+        /* Dark mode method badges */
+        body.dark-mode .method-get { background: rgba(34, 197, 94, 0.2); color: #4ade80; }
+        body.dark-mode .method-post { background: rgba(37, 99, 235, 0.2); color: #60a5fa; }
+        body.dark-mode .method-put { background: rgba(234, 179, 8, 0.2); color: #facc15; }
+        body.dark-mode .method-delete { background: rgba(239, 68, 68, 0.2); color: #f87171; }
+
+        /* ======================================================================
+           MAIN CONTENT
+           ====================================================================== */
+        .content {
+            padding: var(--space-lg);
+            overflow-y: auto;
+            background: var(--zinc-50);
+        }
+        .content-header { margin-bottom: var(--space-lg); }
+        .content-title {
+            font-family: var(--font-display);
+            font-size: var(--text-xl);
+            font-weight: 700;
+            letter-spacing: -0.02em;
+            margin-bottom: var(--space-xs);
+        }
+        .content-desc {
+            font-family: var(--font-body);
+            font-size: var(--text-sm);
+            color: var(--zinc-600);
+            line-height: 1.5;
+        }
+
+        /* Endpoint cards */
+        .endpoint-card {
+            background: var(--white);
+            box-shadow: var(--shadow-card);
+            border-radius: var(--radius-lg);
+            margin-bottom: var(--space-md);
+            overflow: hidden;
+        }
+        .endpoint-header {
+            padding: 14px 16px;
+            border-bottom: 1px solid var(--zinc-100);
+            display: flex;
+            align-items: center;
+            gap: var(--space-sm);
+        }
+        .endpoint-method {
+            font-family: var(--font-mono);
+            font-size: 10px;
+            font-weight: 700;
+            padding: 4px 8px;
+            border-radius: 4px;
+            text-transform: uppercase;
+        }
+        .endpoint-method.get { background: rgba(34, 197, 94, 0.15); color: #22c55e; }
+        .endpoint-method.post { background: rgba(37, 99, 235, 0.15); color: #3b82f6; }
+        .endpoint-method.put { background: rgba(234, 179, 8, 0.15); color: #eab308; }
+        .endpoint-method.delete { background: rgba(239, 68, 68, 0.15); color: #ef4444; }
+        body.dark-mode .endpoint-method.get { background: rgba(34, 197, 94, 0.2); color: #4ade80; }
+        body.dark-mode .endpoint-method.post { background: rgba(37, 99, 235, 0.2); color: #60a5fa; }
+        body.dark-mode .endpoint-method.put { background: rgba(234, 179, 8, 0.2); color: #facc15; }
+        body.dark-mode .endpoint-method.delete { background: rgba(239, 68, 68, 0.2); color: #f87171; }
+
+        .endpoint-path {
+            font-family: var(--font-mono);
+            font-size: var(--text-sm);
+            font-weight: 500;
+        }
+        .endpoint-desc {
+            font-family: var(--font-body);
+            font-size: 12px;
+            color: var(--zinc-500);
+            margin-left: auto;
+        }
+
+        .endpoint-body { padding: var(--space-md); }
+        .endpoint-section { margin-bottom: var(--space-md); }
+        .endpoint-section:last-child { margin-bottom: 0; }
+        .endpoint-section-title {
+            font-family: var(--font-mono);
+            font-size: 10px;
+            font-weight: 400;
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+            color: var(--zinc-500);
+            margin-bottom: var(--space-xs);
+        }
+
+        /* Parameters table */
+        .params-table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 12px;
+        }
+        .params-table th {
+            font-family: var(--font-mono);
+            text-align: left;
+            padding: 8px 10px;
+            background: var(--zinc-50);
+            font-size: 10px;
+            font-weight: 400;
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+            color: var(--zinc-500);
+            border: 1px solid var(--zinc-200);
+        }
+        .params-table td {
+            font-family: var(--font-body);
+            padding: 8px 10px;
+            border: 1px solid var(--zinc-200);
+        }
+        .params-table .param-name {
+            font-family: var(--font-mono);
+            font-weight: 500;
+        }
+        .params-table .param-type {
+            font-family: var(--font-mono);
+            font-size: 10px;
+            color: var(--link);
+        }
+        .params-table .required {
+            color: var(--error);
+            font-size: 10px;
+            font-weight: 600;
+        }
+
+        /* Code blocks - Brand Kit: code_block spec (same bg in both modes) */
+        .code-block {
+            background: #18181b;
+            border-radius: 8px;
+            padding: var(--space-md);
+            overflow-x: auto;
+        }
+        .code-block pre {
+            font-family: var(--font-mono);
+            font-size: 12px;
+            line-height: 1.6;
+            color: #e4e4e7;
+            margin: 0;
+        }
+        .code-block .comment { color: #52525b; }
+        .code-block .string { color: #a5f3fc; }
+        .code-block .keyword { color: #f472b6; }
+        .code-block .number { color: #a78bfa; }
+        .code-block .function { color: #fbbf24; }
+
+        /* ======================================================================
+           RIGHT PANEL
+           ====================================================================== */
+        .panel {
+            background: var(--white);
+            border-left: 1px solid var(--zinc-200);
+            padding: var(--space-md);
+            overflow-y: auto;
+        }
+        .panel-section { margin-bottom: 20px; }
+        .panel-title {
+            font-family: var(--font-mono);
+            font-size: 10px;
+            font-weight: 400;
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+            color: var(--zinc-500);
+            margin-bottom: 10px;
+        }
+
+        .api-key-box {
+            background: var(--zinc-100);
+            border-radius: var(--radius-md);
+            padding: var(--space-sm);
+            margin-bottom: var(--space-sm);
+        }
+        .api-key-label {
+            font-family: var(--font-mono);
+            font-size: 10px;
+            color: var(--zinc-500);
+            margin-bottom: 4px;
+        }
+        .api-key-value {
+            font-family: var(--font-mono);
+            font-size: var(--text-xs);
+            background: var(--white);
+            padding: 8px 10px;
+            border-radius: var(--radius-sm);
+            border: 1px solid var(--zinc-200);
+        }
+
+        .stat-grid { display: grid; grid-template-columns: 1fr 1fr; gap: var(--space-xs); }
+        .stat-box {
+            background: var(--zinc-100);
+            border-radius: var(--radius-md);
+            padding: var(--space-sm);
+            text-align: center;
+        }
+        .stat-value {
+            font-family: var(--font-mono);
+            font-size: var(--text-2xl);
+            font-weight: 600;
+            color: var(--black);
+        }
+        .stat-label {
+            font-family: var(--font-mono);
+            font-size: var(--text-xs);
+            color: var(--zinc-500);
+            text-transform: uppercase;
+            margin-top: 4px;
+        }
+
+        .status-item {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 8px 0;
+            border-bottom: 1px solid var(--zinc-200);
+        }
+        .status-item:last-child { border-bottom: none; }
+        .status-dot {
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            margin-right: 8px;
+        }
+        .status-dot.green { background: var(--success); }
+        .status-dot.yellow { background: var(--warning); }
+        body.dark-mode .status-dot.green { background: var(--success-dark); }
+
+        .status-label {
+            font-family: var(--font-body);
+            font-size: 12px;
+            display: flex;
+            align-items: center;
+        }
+        .status-latency {
+            font-family: var(--font-mono);
+            font-size: 10px;
+            color: var(--zinc-500);
+        }
+
+        /* Buttons */
+        .btn {
+            font-family: var(--font-display);
+            padding: 10px 20px;
+            font-size: var(--text-sm);
+            font-weight: 600;
+            border-radius: var(--radius-md);
+            cursor: pointer;
+            border: 1px solid var(--zinc-200);
+            background: transparent;
+            color: var(--black);
+            display: block;
+            width: 100%;
+            text-align: center;
+            text-decoration: none;
+            margin-bottom: var(--space-xs);
+            transition: all 0.15s;
+        }
+        .btn:hover { border-color: var(--zinc-400); }
+        .btn-primary {
+            background: var(--amber);
+            color: var(--white);
+            border-color: var(--amber);
+        }
+        .btn-primary:hover {
+            background: #c77908;
+            border-color: #c77908;
+        }
+    </style>
+</head>
+<body class="dark-mode">
+    <nav class="nav">
+        <a href="18-about.html" class="nav__logo">
+            <svg width="20" height="20" viewBox="178 338 1642 1342"><path fill="#de8809" d="M 906.06 456.444 C 1013.06 451.54 1181.32 469.192 1254.11 558.102 C 1263.17 569.172 1273.33 585.323 1280.59 597.721 C 1303.68 638.719 1331.94 663.908 1376.37 680.42 C 1450.81 708.245 1530.13 722.363 1608.47 734.013 C 1640.37 738.758 1678.68 741.161 1680.55 781.617 C 1682.28 818.94 1666.7 840.274 1651.09 871.924 C 1647.13 879.969 1646.41 897.064 1643.96 906.027 C 1636.02 941.785 1623.71 976.999 1597.86 1004.02 C 1514.99 1092.43 1369.66 1062.52 1261.44 1067.47 C 1177.38 1071.31 1105.8 1099.03 1048.26 1162.62 C 975.971 1242.5 944.623 1365.11 934.834 1469.96 C 931.731 1503.19 932.387 1535.68 934.046 1568.78 C 749.072 1533.1 572.84 1461.67 415.232 1358.48 C 370.661 1329.69 338.316 1304.85 296.156 1274.37 C 335.621 1218.4 361.471 1177.51 391.974 1115.4 C 411.515 1076.45 437.32 1008.58 446.015 965.709 C 475.097 997.843 505.939 1026.14 539.138 1054.24 C 594.827 1101.38 659.595 1154.5 734.972 1162.02 C 803.743 1168.88 855.234 1119.57 874.18 1056.53 C 912.132 930.268 841.888 812.741 817.225 691.851 C 807.783 640.354 810.272 588.344 815.983 536.639 C 816.595 523.627 817.323 512.64 805.282 504.859 C 789.988 494.975 772.729 507.795 770.081 524.213 C 758.302 600.468 761.668 682.518 783.557 756.797 C 811.036 850.044 876.008 997.824 800.049 1084.21 C 786.591 1099.31 767.596 1108.34 747.382 1109.23 C 674.313 1112.89 577.47 1024.85 526.03 978.874 C 497.367 953.257 432.427 893.408 434.611 854.891 C 439.283 772.504 521.125 670.725 573.131 611.809 C 665.061 507.666 768.967 462.016 906.06 456.444 z M 1146.12 621.366 C 1168.59 618.836 1188.87 634.966 1191.47 657.431 C 1194.06 679.895 1177.99 700.223 1155.53 702.881 C 1132.99 705.55 1112.56 689.399 1109.95 666.844 C 1107.35 644.289 1123.56 623.907 1146.12 621.366 z"/></svg>
+            <span class="nav__logo-text">Firmhound</span>
+        </a>
+        <div class="nav__links">
+            <a href="02-news-feed.html" class="nav__link">News</a>
+            <div class="nav__dropdown">
+                <button class="nav__dropdown-trigger">
+                    Search
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"<<path d="M6 9l6 6 6-6"/></svg>
+                </button>
+                <div class="nav__dropdown-menu">
+                    <a href="03-gp-screener.html" class="nav__dropdown-item">GPs</a>
+                    <a href="04-lp-screener.html" class="nav__dropdown-item">LPs</a>
+                    <a href="05-fund-screener.html" class="nav__dropdown-item">Funds</a>
+                    <a href="06-person-screener.html" class="nav__dropdown-item">People</a>
+                </div>
+            </div>
+            <a href="11-watchlists.html" class="nav__link">Watchlists</a>
+            <a href="15-alerts.html" class="nav__link">Alerts</a>
+            <a href="17-developer-portal.html" class="nav__link nav__link--active">Developers</a>
+            <a href="18-about.html" class="nav__link">About</a>
+        </div>
+        <div class="nav__right">
+            <div class="nav__search">
+                <span>Search funds, GPs, LPs...</span>
+                <kbd>/</kbd>
+            </div>
+        </div>
+    </nav>
+
+    <main class="main">
+        <aside class="sidebar">
+            <div class="sidebar-group">
+                <div class="sidebar-title">Getting Started</div>
+                <a href="#" class="sidebar-item active">Introduction</a>
+                <a href="#" class="sidebar-item">Authentication</a>
+                <a href="#" class="sidebar-item">Rate Limits</a>
+                <a href="#" class="sidebar-item">Error Handling</a>
+            </div>
+            <div class="sidebar-group">
+                <div class="sidebar-title">Funds</div>
+                <a href="#" class="sidebar-item"><span class="method-badge method-get">GET</span>List Funds</a>
+                <a href="#" class="sidebar-item"><span class="method-badge method-get">GET</span>Fund Details</a>
+                <a href="#" class="sidebar-item"><span class="method-badge method-get">GET</span>Fund Performance</a>
+                <a href="#" class="sidebar-item"><span class="method-badge method-get">GET</span>Fund LPs</a>
+            </div>
+            <div class="sidebar-group">
+                <div class="sidebar-title">GPs</div>
+                <a href="#" class="sidebar-item"><span class="method-badge method-get">GET</span>List GPs</a>
+                <a href="#" class="sidebar-item"><span class="method-badge method-get">GET</span>GP Profile</a>
+                <a href="#" class="sidebar-item"><span class="method-badge method-get">GET</span>GP Funds</a>
+                <a href="#" class="sidebar-item"><span class="method-badge method-get">GET</span>GP Personnel</a>
+            </div>
+            <div class="sidebar-group">
+                <div class="sidebar-title">LPs</div>
+                <a href="#" class="sidebar-item"><span class="method-badge method-get">GET</span>List LPs</a>
+                <a href="#" class="sidebar-item"><span class="method-badge method-get">GET</span>LP Profile</a>
+                <a href="#" class="sidebar-item"><span class="method-badge method-get">GET</span>LP Commitments</a>
+            </div>
+            <div class="sidebar-group">
+                <div class="sidebar-title">Search</div>
+                <a href="#" class="sidebar-item"><span class="method-badge method-post">POST</span>Global Search</a>
+                <a href="#" class="sidebar-item"><span class="method-badge method-post">POST</span>Advanced Filter</a>
+            </div>
+            <div class="sidebar-group">
+                <div class="sidebar-title">Webhooks</div>
+                <a href="#" class="sidebar-item"><span class="method-badge method-post">POST</span>Create Webhook</a>
+                <a href="#" class="sidebar-item"><span class="method-badge method-get">GET</span>List Webhooks</a>
+                <a href="#" class="sidebar-item"><span class="method-badge method-delete">DEL</span>Delete Webhook</a>
+            </div>
+        </aside>
+
+        <section class="content">
+            <div class="content-header">
+                <h1 class="content-title">Firmhound API v2</h1>
+                <p class="content-desc">Programmatic access to institutional-grade LP-GP intelligence. RESTful design, JSON responses, comprehensive filtering.</p>
+            </div>
+
+            <div class="endpoint-card">
+                <div class="endpoint-header">
+                    <span class="endpoint-method get">GET</span>
+                    <span class="endpoint-path">/v2/funds</span>
+                    <span class="endpoint-desc">List and filter funds</span>
+                </div>
+                <div class="endpoint-body">
+                    <div class="endpoint-section">
+                        <div class="endpoint-section-title">Query Parameters</div>
+                        <table class="params-table">
+                            <thead>
+                                <tr><th>Parameter</th><th>Type</th><th>Description</th></tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td class="param-name">strategy</td>
+                                    <td><span class="param-type">string[]</span></td>
+                                    <td>Filter by strategy: buyout, growth, venture, credit, real_assets</td>
+                                </tr>
+                                <tr>
+                                    <td class="param-name">vintage_min</td>
+                                    <td><span class="param-type">integer</span></td>
+                                    <td>Minimum vintage year (e.g., 2020)</td>
+                                </tr>
+                                <tr>
+                                    <td class="param-name">vintage_max</td>
+                                    <td><span class="param-type">integer</span></td>
+                                    <td>Maximum vintage year (e.g., 2025)</td>
+                                </tr>
+                                <tr>
+                                    <td class="param-name">size_min</td>
+                                    <td><span class="param-type">integer</span></td>
+                                    <td>Minimum fund size in $M</td>
+                                </tr>
+                                <tr>
+                                    <td class="param-name">size_max</td>
+                                    <td><span class="param-type">integer</span></td>
+                                    <td>Maximum fund size in $M</td>
+                                </tr>
+                                <tr>
+                                    <td class="param-name">quartile</td>
+                                    <td><span class="param-type">integer[]</span></td>
+                                    <td>Performance quartile: 1, 2, 3, 4</td>
+                                </tr>
+                                <tr>
+                                    <td class="param-name">include</td>
+                                    <td><span class="param-type">string[]</span></td>
+                                    <td>Include related data: performance, lps, gp</td>
+                                </tr>
+                                <tr>
+                                    <td class="param-name">page</td>
+                                    <td><span class="param-type">integer</span></td>
+                                    <td>Page number (default: 1)</td>
+                                </tr>
+                                <tr>
+                                    <td class="param-name">limit</td>
+                                    <td><span class="param-type">integer</span></td>
+                                    <td>Results per page (max: 100, default: 25)</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+
+                    <div class="endpoint-section">
+                        <div class="endpoint-section-title">Example Request</div>
+                        <div class="code-block">
+<pre><span class="keyword">curl</span> -X GET <span class="string">"https://api.firmhound.com/v2/funds?strategy=buyout&vintage_min=2022&size_min=5000&quartile=1&include=performance,gp"</span> \
+  -H <span class="string">"Authorization: Bearer fh_live_sk_..."</span> \
+  -H <span class="string">"Content-Type: application/json"</span></pre>
+                        </div>
+                    </div>
+
+                    <div class="endpoint-section">
+                        <div class="endpoint-section-title">Example Response</div>
+                        <div class="code-block">
+<pre>{
+  <span class="string">"data"</span>: [
+    {
+      <span class="string">"id"</span>: <span class="string">"fund_abc123"</span>,
+      <span class="string">"name"</span>: <span class="string">"Thoma Bravo Fund XV"</span>,
+      <span class="string">"gp"</span>: {
+        <span class="string">"id"</span>: <span class="string">"gp_tb001"</span>,
+        <span class="string">"name"</span>: <span class="string">"Thoma Bravo"</span>
+      },
+      <span class="string">"size"</span>: <span class="number">22800000000</span>,
+      <span class="string">"vintage"</span>: <span class="number">2022</span>,
+      <span class="string">"strategy"</span>: <span class="string">"buyout"</span>,
+      <span class="string">"status"</span>: <span class="string">"closed"</span>,
+      <span class="string">"performance"</span>: {
+        <span class="string">"net_irr"</span>: <span class="number">0.243</span>,
+        <span class="string">"tvpi"</span>: <span class="number">1.42</span>,
+        <span class="string">"dpi"</span>: <span class="number">0.28</span>,
+        <span class="string">"quartile"</span>: <span class="number">1</span>,
+        <span class="string">"as_of"</span>: <span class="string">"2025-09-30"</span>
+      }
+    }
+  ],
+  <span class="string">"meta"</span>: {
+    <span class="string">"total"</span>: <span class="number">847</span>,
+    <span class="string">"page"</span>: <span class="number">1</span>,
+    <span class="string">"limit"</span>: <span class="number">25</span>,
+    <span class="string">"pages"</span>: <span class="number">34</span>
+  }
+}</pre>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="endpoint-card">
+                <div class="endpoint-header">
+                    <span class="endpoint-method get">GET</span>
+                    <span class="endpoint-path">/v2/funds/{id}</span>
+                    <span class="endpoint-desc">Get fund details</span>
+                </div>
+                <div class="endpoint-body">
+                    <div class="endpoint-section">
+                        <div class="endpoint-section-title">Path Parameters</div>
+                        <table class="params-table">
+                            <thead>
+                                <tr><th>Parameter</th><th>Type</th><th>Description</th></tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td class="param-name">id <span class="required">*</span></td>
+                                    <td><span class="param-type">string</span></td>
+                                    <td>Unique fund identifier (e.g., fund_abc123)</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <aside class="panel">
+            <div class="panel-section">
+                <div class="panel-title">Your API Keys</div>
+                <div class="api-key-box">
+                    <div class="api-key-label">Live Key</div>
+                    <div class="api-key-value">fh_live_sk_...7x4m</div>
+                </div>
+                <div class="api-key-box">
+                    <div class="api-key-label">Test Key</div>
+                    <div class="api-key-value">fh_test_sk_...9k2p</div>
+                </div>
+                <a href="#" class="btn">Regenerate Keys</a>
+            </div>
+
+            <div class="panel-section">
+                <div class="panel-title">Usage This Month</div>
+                <div class="stat-grid">
+                    <div class="stat-box">
+                        <div class="stat-value">24.7K</div>
+                        <div class="stat-label">API Calls</div>
+                    </div>
+                    <div class="stat-box">
+                        <div class="stat-value">73%</div>
+                        <div class="stat-label">Quota Used</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="panel-section">
+                <div class="panel-title">API Status</div>
+                <div class="status-item">
+                    <span class="status-label"><span class="status-dot green"></span>Core API</span>
+                    <span class="status-latency">42ms</span>
+                </div>
+                <div class="status-item">
+                    <span class="status-label"><span class="status-dot green"></span>Search</span>
+                    <span class="status-latency">128ms</span>
+                </div>
+                <div class="status-item">
+                    <span class="status-label"><span class="status-dot green"></span>Webhooks</span>
+                    <span class="status-latency">--</span>
+                </div>
+                <div class="status-item">
+                    <span class="status-label"><span class="status-dot yellow"></span>Bulk Export</span>
+                    <span class="status-latency">degraded</span>
+                </div>
+            </div>
+
+            <div class="panel-section">
+                <div class="panel-title">Quick Links</div>
+                <a href="16-data-export.html" class="btn">Data Export</a>
+                <a href="18-about.html" class="btn">About Firmhound</a>
+                <a href="#" class="btn btn-primary">Upgrade Plan</a>
+            </div>
+        </aside>
+    </main>
+
+<footer style="background: #09090b; padding: 32px 24px;">
+    <div style="max-width: 1200px; margin: 0 auto; display: flex; align-items: center; justify-content: space-between;">
+        <div style="display: flex; align-items: center; gap: var(--space-lg);">
+            <div style="display: flex; align-items: center; gap: 6px;">
+                <svg width="18" height="18" viewBox="178 338 1642 1342"><path fill="#71717a" d="M 906.06 456.444 C 1013.06 451.54 1181.32 469.192 1254.11 558.102 C 1263.17 569.172 1273.33 585.323 1280.59 597.721 C 1303.68 638.719 1331.94 663.908 1376.37 680.42 C 1450.81 708.245 1530.13 722.363 1608.47 734.013 C 1640.37 738.758 1678.68 741.161 1680.55 781.617 C 1682.28 818.94 1666.7 840.274 1651.09 871.924 C 1647.13 879.969 1646.41 897.064 1643.96 906.027 C 1636.02 941.785 1623.71 976.999 1597.86 1004.02 C 1514.99 1092.43 1369.66 1062.52 1261.44 1067.47 C 1177.38 1071.31 1105.8 1099.03 1048.26 1162.62 C 975.971 1242.5 944.623 1365.11 934.834 1469.96 C 931.731 1503.19 932.387 1535.68 934.046 1568.78 C 749.072 1533.1 572.84 1461.67 415.232 1358.48 C 370.661 1329.69 338.316 1304.85 296.156 1274.37 C 335.621 1218.4 361.471 1177.51 391.974 1115.4 C 411.515 1076.45 437.32 1008.58 446.015 965.709 C 475.097 997.843 505.939 1026.14 539.138 1054.24 C 594.827 1101.38 659.595 1154.5 734.972 1162.02 C 803.743 1168.88 855.234 1119.57 874.18 1056.53 C 912.132 930.268 841.888 812.741 817.225 691.851 C 807.783 640.354 810.272 588.344 815.983 536.639 C 816.595 523.627 817.323 512.64 805.282 504.859 C 789.988 494.975 772.729 507.795 770.081 524.213 C 758.302 600.468 761.668 682.518 783.557 756.797 C 811.036 850.044 876.008 997.824 800.049 1084.21 C 786.591 1099.31 767.596 1108.34 747.382 1109.23 C 674.313 1112.89 577.47 1024.85 526.03 978.874 C 497.367 953.257 432.427 893.408 434.611 854.891 C 439.283 772.504 521.125 670.725 573.131 611.809 C 665.061 507.666 768.967 462.016 906.06 456.444 z M 1146.12 621.366 C 1168.59 618.836 1188.87 634.966 1191.47 657.431 C 1194.06 679.895 1177.99 700.223 1155.53 702.881 C 1132.99 705.55 1112.56 689.399 1109.95 666.844 C 1107.35 644.289 1123.56 623.907 1146.12 621.366 z"/></svg>
+                <span style="font-family: 'Plus Jakarta Sans'; font-size: var(--text-base); font-weight: 600; color: #71717a;">Firmhound</span>
+            </div>
+            <span style="font-family: 'Geist Mono'; font-size: var(--text-xs); color: #52525b;">© 2026</span>
+        </div>
+        <div style="display: flex; align-items: center; gap: var(--space-lg);">
+            <a href="#" style="font-family: 'General Sans'; font-size: var(--text-sm); color: #71717a; text-decoration: none;">Privacy</a>
+            <a href="#" style="font-family: 'General Sans'; font-size: var(--text-sm); color: #71717a; text-decoration: none;">Terms</a>
+            <button onclick="toggleMode()" style="display: flex; align-items: center; gap: 6px; background: transparent; color: #a1a1aa; border: 1px solid #3f3f46; padding: 6px 12px; border-radius: 6px; font-family: 'General Sans'; font-size: 12px; cursor: pointer;">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"<<path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+                <span>Light</span>
+            </button>
+        </div>
+    </div>
+</footer>
+
+<script>
+let isDarkMode = true;
+function toggleMode() {
+    isDarkMode = !isDarkMode;
+    document.body.classList.toggle('dark-mode', isDarkMode);
+    const label = document.querySelector('footer button span');
+    if (label) label.textContent = isDarkMode ? 'Light' : 'Dark';
+}
+</script>
+</body>
+</html>

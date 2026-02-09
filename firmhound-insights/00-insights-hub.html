@@ -1,0 +1,887 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Firmhound Insights | Original Research & Market Intelligence</title>
+    <!-- Brand Kit Typography: Plus Jakarta Sans + Satoshi + General Sans + Geist Mono -->
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
+    <link href="https://api.fontshare.com/v2/css?f[]=satoshi@500,600,700&f[]=general-sans@400,500,600&display=swap" rel="stylesheet">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        :root {
+            /* Brand Kit Typography */
+            --font-display: 'Plus Jakarta Sans', sans-serif;
+            --font-heading: 'Satoshi', sans-serif;
+            --font-body: 'General Sans', sans-serif;
+            --font-mono: 'Geist Mono', monospace;
+
+            /* Brand Kit Colors - Primary */
+            --amber: #de8809;
+            --amber-subtle: rgba(222, 136, 9, 0.15);
+            --black: #09090b;
+            --white: #ffffff;
+
+            /* Brand Kit Colors - Zinc Scale */
+            --zinc-50: #fafafa;
+            --zinc-100: #f4f4f5;
+            --zinc-200: #e4e4e7;
+            --zinc-400: #a1a1aa;
+            --zinc-500: #71717a;
+            --zinc-600: #52525b;
+            --zinc-700: #3f3f46;
+            --zinc-800: #27272a;
+            --zinc-900: #18181b;
+            --zinc-950: #09090b;
+            --zinc-1000: #0f0f11;
+
+            /* Brand Kit Colors - Semantic */
+            --link: #2563eb;
+            --link-dark: #60a5fa;
+            --success: #16a34a;
+            --success-bg: rgba(34, 197, 94, 0.15);
+            --warning: #ca8a04;
+            --warning-bg: rgba(234, 179, 8, 0.15);
+            --error: #dc2626;
+            --error-bg: rgba(239, 68, 68, 0.15);
+
+            /* Brand Kit Shadows */
+            --shadow-card: 0 1px 3px rgba(0,0,0,0.1);
+            --shadow-elevated: 0 4px 12px rgba(0,0,0,0.08);
+
+            /* Brand Kit Radius */
+            --radius-sm: 4px;
+            --radius-md: 6px;
+            --radius-lg: 8px;
+        }
+
+        /* ======================================================================
+           DARK MODE - Beautiful Edition (Brand Kit Standard)
+           ====================================================================== */
+        body.dark-mode {
+            --bg: var(--zinc-1000);
+            --bg-elevated: var(--zinc-900);
+            --bg-card: var(--zinc-900);
+            --text: #fafafa;
+            --text-secondary: #a1a1aa;
+            --text-muted: #71717a;
+            --border: #27272a;
+            --border-subtle: #18181b;
+            --glow: rgba(222, 136, 9, 0.08);
+        }
+
+        /* Smooth transitions for mode switching */
+        body, .main, .page-header, .stat-card, .filter-btn, .featured-main, .featured-small,
+        .article-card, .timeline-month, h1, h2, h3, h4, p, span, input {
+            transition: background 0.3s ease, color 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        /* Page background */
+        body.dark-mode { background: #0f0f11; color: #fafafa; }
+
+        /* Stats Cards */
+        body.dark-mode .stat-card {
+            background: #18181b;
+            border-color: #27272a;
+            box-shadow: 0 0 0 1px rgba(255,255,255,0.02), 0 4px 24px rgba(0,0,0,0.3);
+        }
+        body.dark-mode .stat-value { color: #fafafa; }
+        body.dark-mode .stat-label { color: #71717a; }
+
+        /* Filter Buttons */
+        body.dark-mode .filter-btn {
+            background: #18181b;
+            border-color: #3f3f46;
+            color: #a1a1aa;
+        }
+        body.dark-mode .filter-btn:hover {
+            color: #fafafa;
+            border-color: #52525b;
+        }
+        body.dark-mode .filter-btn.active {
+            background: #fafafa;
+            color: #09090b;
+            border-color: #fafafa;
+        }
+        body.dark-mode .filter-bar { border-color: #27272a; }
+
+        /* Featured Cards */
+        body.dark-mode .featured-main {
+            background: #18181b;
+            border-color: #27272a;
+            box-shadow: 0 0 0 1px rgba(255,255,255,0.02), 0 4px 24px rgba(0,0,0,0.3);
+        }
+        body.dark-mode .featured-main:hover {
+            box-shadow: 0 0 0 1px rgba(222,136,9,0.1), 0 8px 32px rgba(0,0,0,0.4), 0 0 48px rgba(222,136,9,0.04);
+        }
+        body.dark-mode .featured-main h2 { color: #fafafa; }
+        body.dark-mode .featured-main h2 a:hover { color: var(--link-dark); }
+        body.dark-mode .featured-main p { color: #a1a1aa; }
+        body.dark-mode .featured-meta { color: #71717a; }
+
+        body.dark-mode .featured-small {
+            background: #18181b;
+            border-color: #27272a;
+            box-shadow: 0 0 0 1px rgba(255,255,255,0.02), 0 4px 24px rgba(0,0,0,0.3);
+        }
+        body.dark-mode .featured-small:hover {
+            box-shadow: 0 0 0 1px rgba(222,136,9,0.1), 0 8px 32px rgba(0,0,0,0.4), 0 0 48px rgba(222,136,9,0.04);
+        }
+        body.dark-mode .featured-small h3 { color: #fafafa; }
+        body.dark-mode .featured-small h3 a:hover { color: var(--link-dark); }
+        body.dark-mode .featured-small p { color: #71717a; }
+
+        /* Timeline */
+        body.dark-mode .timeline-month { border-color: #27272a; }
+        body.dark-mode .timeline-month::after { background: #fafafa; }
+        body.dark-mode .timeline-month h3 { color: #fafafa; }
+        body.dark-mode .timeline-month p { color: #71717a; }
+
+        /* Article Cards */
+        body.dark-mode .article-card {
+            background: #18181b;
+            border-color: #27272a;
+            box-shadow: 0 0 0 1px rgba(255,255,255,0.02), 0 4px 24px rgba(0,0,0,0.3);
+        }
+        body.dark-mode .article-card:hover {
+            border-color: #3f3f46;
+            box-shadow: 0 0 0 1px rgba(222,136,9,0.1), 0 8px 32px rgba(0,0,0,0.4), 0 0 48px rgba(222,136,9,0.04);
+        }
+        body.dark-mode .article-card h4 { color: #fafafa; }
+        body.dark-mode .article-card h4 a:hover { color: var(--link-dark); }
+        body.dark-mode .article-card p { color: #a1a1aa; }
+        body.dark-mode .article-card .meta { color: #71717a; }
+        body.dark-mode .article-stats .views { color: #71717a; }
+        body.dark-mode .article-stats .type { background: #3f3f46; color: #a1a1aa; }
+
+        /* Page Header */
+        body.dark-mode .page-title { color: #fafafa; }
+        body.dark-mode .page-subtitle { color: #a1a1aa; }
+
+        /* Subscribe section stays dark in both modes */
+
+        body {
+            font-family: var(--font-body);
+            font-size: 13px;
+            color: var(--black);
+            background: var(--zinc-50);
+            -webkit-font-smoothing: antialiased;
+            line-height: 1.5;
+        }
+
+        /* ======================================================================
+           NAVIGATION - Brand Kit: Always dark, 48px height, Plus Jakarta Sans logo
+           ====================================================================== */
+        .nav {
+            height: 48px;
+            background: var(--black);
+            display: flex;
+            align-items: center;
+            padding: 0 24px;
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            z-index: 100;
+            border-bottom: 1px solid var(--zinc-800);
+        }
+        .nav__logo {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            text-decoration: none;
+            margin-right: 32px;
+        }
+        .nav__logo-text {
+            font-family: var(--font-display);
+            font-weight: 700;
+            font-size: 15px;
+            color: var(--white);
+            letter-spacing: -0.01em;
+        }
+        .nav__links { display: flex; gap: 4px; }
+        .nav__link {
+            color: var(--zinc-400);
+            text-decoration: none;
+            font-family: var(--font-body);
+            font-size: 13px;
+            font-weight: 500;
+            padding: 6px 12px;
+            border-radius: var(--radius-sm);
+            transition: all 0.15s;
+        }
+        .nav__link:hover { color: var(--white); background: var(--zinc-800); }
+        .nav__link--active { color: var(--white); }
+
+        /* Dropdown */
+        .nav__dropdown {
+            position: relative;
+        }
+        .nav__dropdown-trigger {
+            display: flex;
+            align-items: center;
+            gap: 4px;
+            color: var(--zinc-400);
+            font-family: var(--font-body);
+            font-size: 13px;
+            font-weight: 500;
+            padding: 6px 12px;
+            border-radius: var(--radius-sm);
+            transition: all 0.15s;
+            cursor: pointer;
+            background: none;
+            border: none;
+        }
+        .nav__dropdown-trigger:hover { color: var(--white); background: var(--zinc-800); }
+        .nav__dropdown-trigger svg {
+            width: 12px;
+            height: 12px;
+            transition: transform 0.15s;
+        }
+        .nav__dropdown:hover .nav__dropdown-trigger svg { transform: rotate(180deg); }
+        .nav__dropdown-menu {
+            position: absolute;
+            top: 100%;
+            left: 0;
+            margin-top: 4px;
+            background: var(--zinc-900);
+            border: 1px solid var(--zinc-800);
+            border-radius: var(--radius-lg);
+            padding: 6px;
+            min-width: 160px;
+            opacity: 0;
+            visibility: hidden;
+            transform: translateY(-8px);
+            transition: all 0.15s;
+            box-shadow: 0 8px 24px rgba(0,0,0,0.4);
+        }
+        .nav__dropdown:hover .nav__dropdown-menu {
+            opacity: 1;
+            visibility: visible;
+            transform: translateY(0);
+        }
+        .nav__dropdown-item {
+            display: block;
+            padding: 8px 12px;
+            color: var(--zinc-400);
+            text-decoration: none;
+            font-family: var(--font-body);
+            font-size: 13px;
+            border-radius: var(--radius-sm);
+            transition: all 0.15s;
+        }
+        .nav__dropdown-item:hover {
+            color: var(--white);
+            background: var(--zinc-800);
+        }
+
+        .nav__right { margin-left: auto; display: flex; align-items: center; gap: 16px; }
+        .nav__search {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            background: var(--zinc-800);
+            padding: 6px 10px;
+            border-radius: var(--radius-sm);
+            font-family: var(--font-body);
+            font-size: 12px;
+            color: var(--zinc-500);
+        }
+        .nav__search kbd {
+            font-family: var(--font-mono);
+            font-size: 10px;
+            background: var(--zinc-700);
+            padding: 2px 5px;
+            border-radius: 3px;
+            color: var(--zinc-400);
+        }
+        .nav__live {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            font-family: var(--font-mono);
+            font-size: 10px;
+            color: #22c55e;
+            letter-spacing: 0.02em;
+        }
+        .nav__live-dot {
+            width: 6px;
+            height: 6px;
+            background: #22c55e;
+            border-radius: 50%;
+            animation: pulse 2s infinite;
+            box-shadow: 0 0 8px rgba(34, 197, 94, 0.5);
+        }
+        @keyframes pulse {
+            0%, 100% { opacity: 1; transform: scale(1); }
+            50% { opacity: 0.5; transform: scale(0.9); }
+        }
+
+        /* ======================================================================
+           MAIN LAYOUT
+           ====================================================================== */
+        .main {
+            margin-top: 48px;
+            padding: 24px;
+            max-width: 1400px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        /* ======================================================================
+           INSIGHTS HUB HEADER - Branded, Prominent
+           ====================================================================== */
+        .insights-header {
+            text-align: center;
+            margin-bottom: 32px;
+            padding-bottom: 24px;
+            border-bottom: 1px solid var(--zinc-200);
+        }
+        body.dark-mode .insights-header { border-bottom-color: var(--zinc-800); }
+
+        .insights-title {
+            margin-bottom: 8px;
+        }
+        .insights-title h1 {
+            font-family: var(--font-display);
+            font-size: 44px;
+            font-weight: 700;
+            letter-spacing: -0.01em;
+            color: var(--black);
+        }
+        body.dark-mode .insights-title h1 { color: var(--white); }
+
+        .insights-tagline {
+            font-family: var(--font-body);
+            font-size: 13px;
+            color: var(--zinc-500);
+            margin-bottom: 16px;
+            letter-spacing: 0.01em;
+        }
+        body.dark-mode .insights-tagline { color: var(--zinc-500); }
+
+        .insights-stats {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 6px;
+            font-family: var(--font-mono);
+            font-size: 11px;
+            color: var(--zinc-400);
+        }
+        body.dark-mode .insights-stats { color: var(--zinc-500); }
+        .insights-stats .stat-item {
+            display: flex;
+            align-items: center;
+            gap: 4px;
+        }
+        .insights-stats .stat-value {
+            font-weight: 600;
+            color: var(--zinc-600);
+        }
+        body.dark-mode .insights-stats .stat-value { color: var(--zinc-400); }
+        .insights-stats .divider {
+            color: var(--zinc-300);
+            margin: 0 8px;
+        }
+        body.dark-mode .insights-stats .divider { color: var(--zinc-700); }
+
+        /* Filter bar */
+        .filter-bar {
+            display: flex;
+            gap: 8px;
+            margin-bottom: 20px;
+            padding-bottom: 16px;
+            border-bottom: 1px solid var(--zinc-200);
+        }
+        .filter-btn {
+            font-family: var(--font-display);
+            padding: 6px 14px;
+            font-size: 10px;
+            font-weight: 500;
+            border-radius: var(--radius-sm);
+            cursor: pointer;
+            border: 1px solid var(--zinc-200);
+            background: var(--white);
+            color: var(--zinc-600);
+            transition: all 0.15s;
+        }
+        .filter-btn:hover { border-color: var(--zinc-400); color: var(--black); }
+        .filter-btn.active { background: var(--black); color: var(--white); border-color: var(--black); }
+
+        /* Featured article */
+        .featured { display: grid; grid-template-columns: 1.5fr 1fr; gap: 20px; margin-bottom: 24px; }
+        .featured-main {
+            background: var(--white);
+            border: 1px solid var(--zinc-200);
+            border-radius: var(--radius-md);
+            padding: 24px;
+            box-shadow: var(--shadow-card);
+            transition: all 0.2s ease;
+        }
+        .featured-main:hover {
+            box-shadow: var(--shadow-elevated);
+        }
+        .featured-badge {
+            display: inline-block;
+            font-family: var(--font-display);
+            font-size: 9px;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.08em;
+            background: var(--amber);
+            color: var(--white);
+            padding: 3px 8px;
+            border-radius: 3px;
+            margin-bottom: 12px;
+        }
+        .featured-main h2 {
+            font-family: var(--font-heading);
+            font-size: 22px;
+            font-weight: 600;
+            letter-spacing: -0.02em;
+            line-height: 1.3;
+            margin-bottom: 12px;
+        }
+        .featured-main h2 a { color: inherit; text-decoration: none; }
+        .featured-main h2 a:hover { color: var(--link); }
+        .featured-main p {
+            font-family: var(--font-body);
+            font-size: 14px;
+            color: var(--zinc-600);
+            line-height: 1.6;
+            margin-bottom: 16px;
+        }
+        .featured-meta {
+            display: flex;
+            gap: 16px;
+            font-family: var(--font-mono);
+            font-size: 11px;
+            color: var(--zinc-400);
+        }
+
+        .featured-sidebar { display: flex; flex-direction: column; gap: 12px; }
+        .featured-small {
+            background: var(--white);
+            border: 1px solid var(--zinc-200);
+            border-radius: var(--radius-md);
+            padding: 16px;
+            flex: 1;
+            box-shadow: var(--shadow-card);
+            transition: all 0.2s ease;
+        }
+        .featured-small:hover {
+            box-shadow: var(--shadow-elevated);
+        }
+        .featured-small h3 {
+            font-family: var(--font-heading);
+            font-size: 13px;
+            font-weight: 600;
+            margin-bottom: 8px;
+            line-height: 1.4;
+        }
+        .featured-small h3 a { color: inherit; text-decoration: none; }
+        .featured-small h3 a:hover { color: var(--link); }
+        .featured-small p {
+            font-family: var(--font-mono);
+            font-size: 12px;
+            color: var(--zinc-400);
+        }
+
+        /* Timeline layout */
+        .timeline-section { display: grid; grid-template-columns: 200px 1fr; gap: 0; }
+        .timeline-month {
+            padding: 20px 24px 20px 0;
+            border-right: 2px solid var(--zinc-200);
+            position: relative;
+        }
+        .timeline-month::after {
+            content: '';
+            position: absolute;
+            right: -5px;
+            top: 24px;
+            width: 8px;
+            height: 8px;
+            background: var(--black);
+            border-radius: 50%;
+        }
+        .timeline-month h3 {
+            font-family: var(--font-heading);
+            font-size: 14px;
+            font-weight: 600;
+            margin-bottom: 4px;
+        }
+        .timeline-month p {
+            font-family: var(--font-body);
+            font-size: 11px;
+            color: var(--zinc-400);
+        }
+        .timeline-month .count {
+            font-family: var(--font-mono);
+            font-size: 20px;
+            font-weight: 600;
+            color: var(--amber);
+            margin-top: 8px;
+        }
+
+        .timeline-articles { padding: 16px 0 32px 24px; display: flex; flex-direction: column; gap: 12px; }
+
+        .article-card {
+            background: var(--white);
+            border: 1px solid var(--zinc-200);
+            border-radius: var(--radius-md);
+            padding: 16px;
+            display: grid;
+            grid-template-columns: 1fr auto;
+            gap: 16px;
+            box-shadow: var(--shadow-card);
+            transition: all 0.2s ease;
+        }
+        .article-card:hover {
+            border-color: var(--zinc-400);
+            box-shadow: var(--shadow-elevated);
+        }
+        .article-category {
+            font-family: var(--font-display);
+            font-size: 10px;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.06em;
+            color: var(--amber);
+            margin-bottom: 8px;
+        }
+        .article-card h4 {
+            font-family: var(--font-heading);
+            font-size: 13px;
+            font-weight: 600;
+            margin-bottom: 8px;
+            line-height: 1.4;
+        }
+        .article-card h4 a { color: inherit; text-decoration: none; }
+        .article-card h4 a:hover { color: var(--link); }
+        .article-card p {
+            font-family: var(--font-body);
+            font-size: 12px;
+            color: var(--zinc-600);
+            line-height: 1.5;
+        }
+        .article-card .meta {
+            font-family: var(--font-mono);
+            font-size: 11px;
+            color: var(--zinc-400);
+            margin-top: 8px;
+        }
+
+        .article-stats { text-align: right; min-width: 100px; }
+        .article-stats .views {
+            font-family: var(--font-mono);
+            font-size: 12px;
+            color: var(--zinc-400);
+        }
+        .article-stats .type {
+            font-family: var(--font-display);
+            font-size: 10px;
+            background: var(--zinc-100);
+            color: var(--zinc-600);
+            padding: 3px 8px;
+            border-radius: 3px;
+            margin-top: 8px;
+            display: inline-block;
+        }
+
+        /* Subscribe section - stays dark in both modes */
+        .subscribe {
+            background: var(--black);
+            border-radius: var(--radius-md);
+            padding: 24px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-top: 24px;
+        }
+        .subscribe-text h3 {
+            font-family: var(--font-heading);
+            font-size: 14px;
+            font-weight: 600;
+            color: var(--white);
+            margin-bottom: 4px;
+        }
+        .subscribe-text p {
+            font-family: var(--font-body);
+            font-size: 12px;
+            color: var(--zinc-400);
+        }
+        .subscribe-form { display: flex; gap: 8px; }
+        .subscribe-input {
+            font-family: var(--font-body);
+            padding: 8px 12px;
+            font-size: 12px;
+            border: 1px solid var(--zinc-700);
+            background: var(--zinc-800);
+            color: var(--white);
+            border-radius: var(--radius-sm);
+            width: 240px;
+        }
+        .subscribe-input::placeholder { color: var(--zinc-500); }
+        .subscribe-btn {
+            font-family: var(--font-display);
+            padding: 8px 16px;
+            font-size: 12px;
+            font-weight: 600;
+            background: var(--amber);
+            color: var(--white);
+            border: none;
+            border-radius: var(--radius-md);
+            cursor: pointer;
+            transition: all 0.15s;
+        }
+        .subscribe-btn:hover { opacity: 0.9; transform: translateY(-1px); }
+
+        /* Responsive */
+        @media (max-width: 900px) {
+            .featured { grid-template-columns: 1fr; }
+            .timeline-section { grid-template-columns: 1fr; }
+            .timeline-month { border-right: none; border-bottom: 2px solid var(--zinc-200); padding: 16px 0; margin-bottom: 16px; }
+            .timeline-month::after { display: none; }
+            .timeline-articles { padding-left: 0; }
+            .stats-bar { grid-template-columns: repeat(2, 1fr); }
+        }
+        @media (max-width: 600px) {
+            .subscribe { flex-direction: column; gap: 16px; text-align: center; }
+            .subscribe-form { flex-direction: column; }
+            .subscribe-input { width: 100%; }
+        }
+    </style>
+</head>
+<body>
+    <nav class="nav">
+        <a href="../18-about.html" class="nav__logo">
+            <svg width="20" height="20" viewBox="178 338 1642 1342"><path fill="#de8809" d="M 906.06 456.444 C 1013.06 451.54 1181.32 469.192 1254.11 558.102 C 1263.17 569.172 1273.33 585.323 1280.59 597.721 C 1303.68 638.719 1331.94 663.908 1376.37 680.42 C 1450.81 708.245 1530.13 722.363 1608.47 734.013 C 1640.37 738.758 1678.68 741.161 1680.55 781.617 C 1682.28 818.94 1666.7 840.274 1651.09 871.924 C 1647.13 879.969 1646.41 897.064 1643.96 906.027 C 1636.02 941.785 1623.71 976.999 1597.86 1004.02 C 1514.99 1092.43 1369.66 1062.52 1261.44 1067.47 C 1177.38 1071.31 1105.8 1099.03 1048.26 1162.62 C 975.971 1242.5 944.623 1365.11 934.834 1469.96 C 931.731 1503.19 932.387 1535.68 934.046 1568.78 C 749.072 1533.1 572.84 1461.67 415.232 1358.48 C 370.661 1329.69 338.316 1304.85 296.156 1274.37 C 335.621 1218.4 361.471 1177.51 391.974 1115.4 C 411.515 1076.45 437.32 1008.58 446.015 965.709 C 475.097 997.843 505.939 1026.14 539.138 1054.24 C 594.827 1101.38 659.595 1154.5 734.972 1162.02 C 803.743 1168.88 855.234 1119.57 874.18 1056.53 C 912.132 930.268 841.888 812.741 817.225 691.851 C 807.783 640.354 810.272 588.344 815.983 536.639 C 816.595 523.627 817.323 512.64 805.282 504.859 C 789.988 494.975 772.729 507.795 770.081 524.213 C 758.302 600.468 761.668 682.518 783.557 756.797 C 811.036 850.044 876.008 997.824 800.049 1084.21 C 786.591 1099.31 767.596 1108.34 747.382 1109.23 C 674.313 1112.89 577.47 1024.85 526.03 978.874 C 497.367 953.257 432.427 893.408 434.611 854.891 C 439.283 772.504 521.125 670.725 573.131 611.809 C 665.061 507.666 768.967 462.016 906.06 456.444 z M 1146.12 621.366 C 1168.59 618.836 1188.87 634.966 1191.47 657.431 C 1194.06 679.895 1177.99 700.223 1155.53 702.881 C 1132.99 705.55 1112.56 689.399 1109.95 666.844 C 1107.35 644.289 1123.56 623.907 1146.12 621.366 z"/></svg>
+            <span class="nav__logo-text">Firmhound</span>
+        </a>
+        <div class="nav__links">
+            <a href="../02-news-feed.html" class="nav__link">News</a>
+            <div class="nav__dropdown">
+                <button class="nav__dropdown-trigger">
+                    Search
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"<<path d="M6 9l6 6 6-6"/></svg>
+                </button>
+                <div class="nav__dropdown-menu">
+                    <a href="../03-gp-screener.html" class="nav__dropdown-item">GPs</a>
+                    <a href="../04-lp-screener.html" class="nav__dropdown-item">LPs</a>
+                    <a href="../05-fund-screener.html" class="nav__dropdown-item">Funds</a>
+                    <a href="../06-person-screener.html" class="nav__dropdown-item">People</a>
+                </div>
+            </div>
+            <a href="../11-watchlists.html" class="nav__link">Watchlists</a>
+            <a href="../15-alerts.html" class="nav__link">Alerts</a>
+            <a href="../17-developer-portal.html" class="nav__link">Developers</a>
+            <a href="../18-about.html" class="nav__link">About</a>
+        </div>
+        <div class="nav__right">
+            <div class="nav__search">
+                <span>Search funds, GPs, LPs...</span>
+                <kbd>/</kbd>
+            </div>
+        </div>
+    </nav>
+
+    <main class="main">
+        <div class="insights-header">
+            <div class="insights-title">
+                <h1>Firmhound Insights</h1>
+            </div>
+            <p class="insights-tagline">Original analysis on LP-GP dynamics, fundraising trends, and market intelligence</p>
+            <div class="insights-stats">
+                <span class="stat-item"><span class="stat-value">247</span> articles</span>
+                <span class="divider">•</span>
+                <span class="stat-item"><span class="stat-value">42</span> reports</span>
+                <span class="divider">•</span>
+                <span class="stat-item"><span class="stat-value">8.4K</span> subscribers</span>
+            </div>
+        </div>
+
+        <div class="filter-bar">
+            <button class="filter-btn active">All</button>
+            <button class="filter-btn">Market Analysis</button>
+            <button class="filter-btn">LP Intelligence</button>
+            <button class="filter-btn">GP Profiles</button>
+            <button class="filter-btn">Fundraising</button>
+            <button class="filter-btn">Data Deep Dives</button>
+        </div>
+
+        <div class="featured">
+            <div class="featured-main">
+                <span class="featured-badge">Featured</span>
+                <h2><a href="../13-article-detail.html">The New Economics of Mega-Funds: How $20B+ Vehicles Are Reshaping LP Allocation Strategies</a></h2>
+                <p>Funds exceeding $20 billion now capture 34% of total capital raised globally. We analyze how this concentration is fundamentally altering institutional LP portfolio construction and GP relationships.</p>
+                <div class="featured-meta">
+                    <span>Firmhound Research</span>
+                    <span>January 14, 2026</span>
+                    <span>12 min read</span>
+                    <span>2.4K views</span>
+                </div>
+            </div>
+            <div class="featured-sidebar">
+                <div class="featured-small">
+                    <h3><a href="../13-article-detail.html">Q4 2025 Fundraising: $287B Across 412 Funds</a></h3>
+                    <p>Jan 8 | 8 min | Market Report</p>
+                </div>
+                <div class="featured-small">
+                    <h3><a href="../13-article-detail.html">LP Sentiment Survey: 2026 Allocation Intentions</a></h3>
+                    <p>Jan 3 | 15 min | Primary Research</p>
+                </div>
+                <div class="featured-small">
+                    <h3><a href="../13-article-detail.html">Secondary Market Pricing: December Update</a></h3>
+                    <p>Dec 28 | 6 min | Data Analysis</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- January 2026 -->
+        <div class="timeline-section">
+            <div class="timeline-month">
+                <h3>January 2026</h3>
+                <p>Current month</p>
+                <div class="count">12</div>
+            </div>
+            <div class="timeline-articles">
+                <div class="article-card">
+                    <div>
+                        <span class="article-category">Fundraising</span>
+                        <h4><a href="../13-article-detail.html">First Closes Tracker: 23 Funds Launch in Q1</a></h4>
+                        <p>Tracking first close announcements across buyout, growth, and venture strategies. Notable early momentum from mid-market specialists.</p>
+                        <div class="meta">Jan 12 | 5 min read</div>
+                    </div>
+                    <div class="article-stats">
+                        <div class="views">1.2K</div>
+                        <span class="type">Tracker</span>
+                    </div>
+                </div>
+                <div class="article-card">
+                    <div>
+                        <span class="article-category">LP Intelligence</span>
+                        <h4><a href="../13-article-detail.html">Canadian Pension Funds: 2026 PE Strategy Shifts</a></h4>
+                        <p>How CPPIB, OTPP, and PSP are repositioning their private equity portfolios. Focus on co-investment expansion and GP relationship concentration.</p>
+                        <div class="meta">Jan 10 | 10 min read</div>
+                    </div>
+                    <div class="article-stats">
+                        <div class="views">987</div>
+                        <span class="type">Analysis</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- December 2025 -->
+        <div class="timeline-section">
+            <div class="timeline-month">
+                <h3>December 2025</h3>
+                <p>Year-end review</p>
+                <div class="count">18</div>
+            </div>
+            <div class="timeline-articles">
+                <div class="article-card">
+                    <div>
+                        <span class="article-category">Market Report</span>
+                        <h4><a href="../13-article-detail.html">2025 Year in Review: Private Equity by the Numbers</a></h4>
+                        <p>Comprehensive analysis of fundraising, dealmaking, exits, and returns across the private equity landscape. Includes LP and GP league tables.</p>
+                        <div class="meta">Dec 20 | 25 min read</div>
+                    </div>
+                    <div class="article-stats">
+                        <div class="views">4.8K</div>
+                        <span class="type">Report</span>
+                    </div>
+                </div>
+                <div class="article-card">
+                    <div>
+                        <span class="article-category">GP Analysis</span>
+                        <h4><a href="../13-article-detail.html">The Fee Compression Debate: Where Are We Really?</a></h4>
+                        <p>Despite headlines, our data shows management fees have compressed just 12bps over 5 years. The real action is in carried interest structures.</p>
+                        <div class="meta">Dec 18 | 8 min read</div>
+                    </div>
+                    <div class="article-stats">
+                        <div class="views">2.1K</div>
+                        <span class="type">Analysis</span>
+                    </div>
+                </div>
+                <div class="article-card">
+                    <div>
+                        <span class="article-category">Data Deep Dive</span>
+                        <h4><a href="../13-article-detail.html">Continuation Vehicles: Pricing, Structure, LP Outcomes</a></h4>
+                        <p>Analysis of 147 continuation fund transactions from 2023-2025. Examining pricing discounts, LP election rates, and subsequent performance.</p>
+                        <div class="meta">Dec 14 | 12 min read</div>
+                    </div>
+                    <div class="article-stats">
+                        <div class="views">1.6K</div>
+                        <span class="type">Research</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- November 2025 -->
+        <div class="timeline-section">
+            <div class="timeline-month">
+                <h3>November 2025</h3>
+                <p></p>
+                <div class="count">15</div>
+            </div>
+            <div class="timeline-articles">
+                <div class="article-card">
+                    <div>
+                        <span class="article-category">LP Intelligence</span>
+                        <h4><a href="../13-article-detail.html">Sovereign Wealth Fund PE Allocations: 2025 Update</a></h4>
+                        <p>Tracking allocation changes across 32 major SWFs. Middle Eastern funds increasing direct investments while Asian SWFs expand GP relationships.</p>
+                        <div class="meta">Nov 22 | 14 min read</div>
+                    </div>
+                    <div class="article-stats">
+                        <div class="views">3.2K</div>
+                        <span class="type">Analysis</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="subscribe">
+            <div class="subscribe-text">
+                <h3>Weekly Intelligence Briefing</h3>
+                <p>Curated LP-GP intelligence delivered every Monday. Join 8,400+ institutional subscribers.</p>
+            </div>
+            <div class="subscribe-form">
+                <input type="email" class="subscribe-input" placeholder="Enter your work email">
+                <button class="subscribe-btn">Subscribe</button>
+            </div>
+        </div>
+    </main>
+
+<footer style="background: #09090b; padding: 32px 24px; margin-top: 48px;">
+    <div style="max-width: 1200px; margin: 0 auto; display: flex; align-items: center; justify-content: space-between;">
+        <div style="display: flex; align-items: center; gap: 24px;">
+            <div style="display: flex; align-items: center; gap: 6px;">
+                <svg width="18" height="18" viewBox="178 338 1642 1342"><path fill="#71717a" d="M 906.06 456.444 C 1013.06 451.54 1181.32 469.192 1254.11 558.102 C 1263.17 569.172 1273.33 585.323 1280.59 597.721 C 1303.68 638.719 1331.94 663.908 1376.37 680.42 C 1450.81 708.245 1530.13 722.363 1608.47 734.013 C 1640.37 738.758 1678.68 741.161 1680.55 781.617 C 1682.28 818.94 1666.7 840.274 1651.09 871.924 C 1647.13 879.969 1646.41 897.064 1643.96 906.027 C 1636.02 941.785 1623.71 976.999 1597.86 1004.02 C 1514.99 1092.43 1369.66 1062.52 1261.44 1067.47 C 1177.38 1071.31 1105.8 1099.03 1048.26 1162.62 C 975.971 1242.5 944.623 1365.11 934.834 1469.96 C 931.731 1503.19 932.387 1535.68 934.046 1568.78 C 749.072 1533.1 572.84 1461.67 415.232 1358.48 C 370.661 1329.69 338.316 1304.85 296.156 1274.37 C 335.621 1218.4 361.471 1177.51 391.974 1115.4 C 411.515 1076.45 437.32 1008.58 446.015 965.709 C 475.097 997.843 505.939 1026.14 539.138 1054.24 C 594.827 1101.38 659.595 1154.5 734.972 1162.02 C 803.743 1168.88 855.234 1119.57 874.18 1056.53 C 912.132 930.268 841.888 812.741 817.225 691.851 C 807.783 640.354 810.272 588.344 815.983 536.639 C 816.595 523.627 817.323 512.64 805.282 504.859 C 789.988 494.975 772.729 507.795 770.081 524.213 C 758.302 600.468 761.668 682.518 783.557 756.797 C 811.036 850.044 876.008 997.824 800.049 1084.21 C 786.591 1099.31 767.596 1108.34 747.382 1109.23 C 674.313 1112.89 577.47 1024.85 526.03 978.874 C 497.367 953.257 432.427 893.408 434.611 854.891 C 439.283 772.504 521.125 670.725 573.131 611.809 C 665.061 507.666 768.967 462.016 906.06 456.444 z M 1146.12 621.366 C 1168.59 618.836 1188.87 634.966 1191.47 657.431 C 1194.06 679.895 1177.99 700.223 1155.53 702.881 C 1132.99 705.55 1112.56 689.399 1109.95 666.844 C 1107.35 644.289 1123.56 623.907 1146.12 621.366 z"/></svg>
+                <span style="font-family: 'Plus Jakarta Sans'; font-size: 14px; font-weight: 600; color: #71717a;">Firmhound</span>
+            </div>
+            <span style="font-family: 'Geist Mono'; font-size: 11px; color: #52525b;">&copy; 2026</span>
+        </div>
+        <div style="display: flex; align-items: center; gap: 24px;">
+            <a href="#" style="font-family: 'General Sans'; font-size: 13px; color: #71717a; text-decoration: none;">Privacy</a>
+            <a href="#" style="font-family: 'General Sans'; font-size: 13px; color: #71717a; text-decoration: none;">Terms</a>
+            <button onclick="toggleMode()" style="display: flex; align-items: center; gap: 6px; background: transparent; color: #a1a1aa; border: 1px solid #3f3f46; padding: 6px 12px; border-radius: 6px; font-family: 'General Sans'; font-size: 12px; cursor: pointer;">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"<<path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+                <span>Dark</span>
+            </button>
+        </div>
+    </div>
+</footer>
+<script>
+let isDarkMode = false;
+function toggleMode() {
+    isDarkMode = !isDarkMode;
+    document.body.classList.toggle('dark-mode', isDarkMode);
+    const label = document.querySelector('footer button span');
+    if (label) label.textContent = isDarkMode ? 'Light' : 'Dark';
+}
+</script>
+</body>
+</html>

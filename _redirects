@@ -1,0 +1,54 @@
+# Firmhound Canon Wireframes - URL Routing
+# Deployed to Cloudflare Pages (firmhound-portal project)
+
+# Homepage
+/                           /00-landing.html            200
+
+# Core Pages
+/onboarding                 /01-onboarding.html         200
+/news                       /02-news-feed.html          200
+/screener/gp                /03-gp-screener.html        200
+/screener/lp                /04-lp-screener.html        200
+/screener/fund              /05-fund-screener.html       200
+/screener/people            /06-person-screener.html     200
+
+# GP Profiles
+/gp/overview                /07-gp-profile-overview.html      200
+/gp/performance             /07-gp-profile-performance.html   200
+/gp/portfolio               /07-gp-profile-portfolio.html     200
+/gp/team                    /07-gp-profile-team.html          200
+/gp/lp-relationships        /07-gp-profile-lp-relationships.html  200
+/gp/news                    /07-gp-profile-news.html          200
+/gp/documents               /07-gp-profile-documents.html     200
+
+# LP Profiles
+/lp                         /08-lp-profile.html               200
+/lp/overview                /08-lp-profile-overview.html      200
+/lp/commitments             /08-lp-profile-commitments.html   200
+/lp/allocation              /08-lp-profile-allocation.html    200
+/lp/gp-relationships        /08-lp-profile-gp-relationships.html  200
+/lp/news                    /08-lp-profile-news.html          200
+/lp/team                    /08-lp-profile-team.html          200
+/lp/documents               /08-lp-profile-documents.html     200
+
+# Other Profiles
+/fund                       /09-fund-profile.html             200
+/person                     /10-person-profile.html           200
+
+# Features
+/watchlists                 /11-watchlists.html               200
+/article                    /13-article-detail.html           200
+/alerts                     /15-alerts.html                   200
+/export                     /16-data-export.html              200
+/developers                 /17-developer-portal.html         200
+/settings                   /19-settings.html                 200
+
+# Market Mapping / Insights
+/insights                   /firmhound-insights/00-insights-hub.html          200
+/insights/gp-map-a          /firmhound-insights/19-gp-market-mapping-a.html   200
+/insights/gp-map-b          /firmhound-insights/19-gp-market-mapping-b.html   200
+/insights/lp-map-a          /firmhound-insights/20-lp-market-mapping-a.html   200
+/insights/lp-map-b          /firmhound-insights/20-lp-market-mapping-b.html   200
+
+# Brand Kit
+/brand                      /brand-kit.html                   200

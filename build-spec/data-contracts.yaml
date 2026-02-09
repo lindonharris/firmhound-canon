@@ -1,0 +1,865 @@
+# Data Contracts - ELITE Wireframe Extraction
+# Generated: 2026-01-16
+# Source: canon/*.html wireframes
+# Purpose: Define data structure requirements for each entity type
+
+gp:
+  description: "General Partner (GP) entity data contract"
+  sources:
+    - "07-gp-profile-overview.html"
+    - "07-gp-profile-performance.html"
+    - "07-gp-profile-portfolio.html"
+    - "07-gp-profile-team.html"
+    - "07-gp-profile-lp-relationships.html"
+    - "07-gp-profile-documents.html"
+    - "07-gp-profile-news.html"
+    - "03-gp-screener.html"
+
+  fields:
+    # Header / Identity
+    - name: name
+      display_format: text
+      appears_in: [gp-profile-header, gp-screener-table]
+      required: true
+      example: "Thoma Bravo"
+
+    - name: headquarters
+      display_format: text
+      appears_in: [gp-profile-header, gp-screener-table]
+      required: true
+      example: "San Francisco, CA"
+
+    - name: founded
+      display_format: year
+      appears_in: [gp-profile-header, gp-screener-table]
+      required: true
+      example: "1980"
+
+    - name: employees
+      display_format: number
+      appears_in: [gp-profile-header]
+      required: false
+      example: "450+"
+
+    - name: flagship_funds
+      display_format: number
+      appears_in: [gp-profile-header]
+      required: false
+      example: "16"
+
+    # Badges / Tags
+    - name: performance_badge
+      display_format: badge
+      appears_in: [gp-profile-header]
+      required: false
+      example: "TOP DECILE"
+      values: ["TOP DECILE", "TOP QUARTILE", "SECOND QUARTILE"]
+
+    - name: strategy_badge
+      display_format: badge
+      appears_in: [gp-profile-header]
+      required: false
+      example: "Software Buyout"
+
+    # Key Metrics (Stats Row)
+    - name: aum
+      display_format: currency_billions
+      appears_in: [gp-profile-stats, gp-screener-table]
+      required: true
+      example: "$130B"
+
+    - name: pooled_net_irr
+      display_format: percentage
+      appears_in: [gp-profile-stats]
+      required: true
+      example: "21.4%"
+
+    - name: pooled_tvpi
+      display_format: multiplier
+      appears_in: [gp-profile-stats]
+      required: true
+      example: "2.1x"
+
+    - name: active_funds
+      display_format: number
+      appears_in: [gp-profile-stats]
+      required: true
+      example: "6"
+
+    - name: portfolio_companies
+      display_format: number
+      appears_in: [gp-profile-stats]
+      required: true
+      example: "440+"
+
+    # Investment Thesis
+    - name: primary_sector
+      display_format: text
+      appears_in: [gp-profile-overview]
+      required: false
+      example: "Enterprise Software"
+
+    - name: check_size
+      display_format: currency_range
+      appears_in: [gp-profile-overview]
+      required: false
+      example: "$500M - $10B"
+
+    - name: hold_period
+      display_format: duration_years
+      appears_in: [gp-profile-overview]
+      required: false
+      example: "4.2 years"
+
+    - name: entry_multiple
+      display_format: text
+      appears_in: [gp-profile-overview]
+      required: false
+      example: "8.4x EV/Rev"
+
+    # Performance Metrics
+    - name: dpi
+      display_format: multiplier
+      appears_in: [gp-profile-performance]
+      required: false
+      example: "1.4x"
+
+    - name: rvpi
+      display_format: multiplier
+      appears_in: [gp-profile-performance]
+      required: false
+      example: "0.7x"
+
+    - name: deals_per_year
+      display_format: number
+      appears_in: [gp-profile-performance]
+      required: false
+      example: "12"
+
+    - name: re_up_rate
+      display_format: percentage
+      appears_in: [gp-profile-performance]
+      required: false
+      example: "78%"
+
+    # LP Composition
+    - name: lp_composition
+      display_format: object
+      appears_in: [gp-profile-overview]
+      required: false
+      structure:
+        - name: pension_funds
+          display_format: percentage
+          example: "35%"
+        - name: sovereign_wealth
+          display_format: percentage
+          example: "25%"
+        - name: endowments
+          display_format: percentage
+          example: "18%"
+        - name: insurance
+          display_format: percentage
+          example: "12%"
+        - name: family_offices
+          display_format: percentage
+          example: "10%"
+
+    # Quartile History
+    - name: quartile_history
+      display_format: array
+      appears_in: [gp-profile-performance]
+      required: false
+      structure:
+        - name: fund_name
+          display_format: text
+        - name: vintage
+          display_format: year
+        - name: quartile
+          display_format: text
+          values: ["Q1", "Q2", "Q3", "Q4"]
+
+    # Screener-specific
+    - name: strategy_focus
+      display_format: text
+      appears_in: [gp-screener-table]
+      required: true
+      example: "Buyout"
+
+    - name: num_funds
+      display_format: number
+      appears_in: [gp-screener-table]
+      required: true
+      example: "16"
+
+    - name: avg_fund_size
+      display_format: currency_billions
+      appears_in: [gp-screener-table]
+      required: false
+      example: "$8.2B"
+
+    - name: avg_irr
+      display_format: percentage
+      appears_in: [gp-screener-table]
+      required: false
+      example: "21.4%"
+
+    - name: tvpi
+      display_format: multiplier
+      appears_in: [gp-screener-table]
+      required: false
+      example: "2.1x"
+
+    - name: team_size
+      display_format: number
+      appears_in: [gp-screener-table]
+      required: false
+      example: "85"
+
+lp:
+  description: "Limited Partner (LP) entity data contract"
+  sources:
+    - "08-lp-profile.html"
+    - "04-lp-screener.html"
+
+  fields:
+    # Header / Identity
+    - name: name
+      display_format: text
+      appears_in: [lp-profile-header, lp-screener-table]
+      required: true
+      example: "CalPERS"
+
+    - name: type
+      display_format: badge
+      appears_in: [lp-profile-header, lp-screener-table]
+      required: true
+      example: "PUBLIC PENSION"
+      values: ["PUBLIC PENSION", "ENDOWMENT", "SOVEREIGN WEALTH", "INSURANCE", "FAMILY OFFICE", "FUND OF FUNDS"]
+
+    - name: headquarters
+      display_format: text
+      appears_in: [lp-profile-header, lp-screener-table]
+      required: true
+      example: "Sacramento, CA"
+
+    - name: founded
+      display_format: year
+      appears_in: [lp-profile-header]
+      required: false
+      example: "1932"
+
+    - name: members
+      display_format: number_millions
+      appears_in: [lp-profile-header]
+      required: false
+      example: "2.1M"
+
+    # Key Metrics (Stats Row)
+    - name: aum
+      display_format: currency_billions
+      appears_in: [lp-profile-stats, lp-screener-table]
+      required: true
+      example: "$502B"
+
+    - name: gp_relationships
+      display_format: number
+      appears_in: [lp-profile-stats, lp-screener-table]
+      required: true
+      example: "289"
+
+    - name: annual_pace
+      display_format: currency_billions
+      appears_in: [lp-profile-stats]
+      required: true
+      example: "$18.4B"
+
+    - name: unfunded_commitments
+      display_format: currency_billions
+      appears_in: [lp-profile-stats]
+      required: false
+      example: "$68.5B"
+
+    - name: avg_decision_time
+      display_format: duration_months
+      appears_in: [lp-profile-stats]
+      required: false
+      example: "4-6mo"
+
+    # Strategy Allocations
+    - name: strategy_allocations
+      display_format: object
+      appears_in: [lp-profile-overview]
+      required: true
+      structure:
+        - name: strategy_name
+          display_format: text
+          example: "Private Equity"
+        - name: target_allocation
+          display_format: percentage
+          example: "13%"
+        - name: actual_allocation
+          display_format: percentage
+          example: "11.8%"
+        - name: capacity
+          display_format: currency_billions
+          example: "$6.0B"
+
+    # Investment Criteria
+    - name: typical_commitment
+      display_format: currency_range
+      appears_in: [lp-profile-overview]
+      required: false
+      example: "$250M - $800M"
+
+    - name: co_investment_target
+      display_format: percentage_range
+      appears_in: [lp-profile-overview]
+      required: false
+      example: "15-20%"
+
+    - name: new_gp_appetite
+      display_format: number_range
+      appears_in: [lp-profile-overview]
+      required: false
+      example: "12-18/yr"
+
+    - name: geographic_focus
+      display_format: text
+      appears_in: [lp-profile-overview]
+      required: false
+      example: "North America, Western Europe"
+
+    - name: esg_requirements
+      display_format: text
+      appears_in: [lp-profile-overview]
+      required: false
+      example: "UN PRI Signatory Required"
+
+    - name: primary_consultant
+      display_format: text
+      appears_in: [lp-profile-overview]
+      required: false
+      example: "Meketa Investment Group"
+
+    # GP Preferences
+    - name: existing_vs_new_ratio
+      display_format: text
+      appears_in: [lp-profile-overview]
+      required: false
+      example: "82% / 18%"
+
+    - name: re_up_rate
+      display_format: percentage
+      appears_in: [lp-profile-overview]
+      required: false
+      example: "78%"
+
+    - name: co_investment_rate
+      display_format: percentage
+      appears_in: [lp-profile-overview]
+      required: false
+      example: "22%"
+
+    - name: avg_gp_tenure
+      display_format: duration_years
+      appears_in: [lp-profile-overview]
+      required: false
+      example: "12 years"
+
+    # Governance
+    - name: board_meetings_per_year
+      display_format: number
+      appears_in: [lp-profile-overview]
+      required: false
+      example: "11"
+
+    - name: next_board_date
+      display_format: date
+      appears_in: [lp-profile-overview]
+      required: false
+      example: "Mar 15, 2026"
+
+    - name: fiscal_year_end
+      display_format: text
+      appears_in: [lp-profile-overview]
+      required: false
+      example: "June 30"
+
+    - name: emerging_manager_pct
+      display_format: percentage
+      appears_in: [lp-profile-overview]
+      required: false
+      example: "5%"
+
+    # Decision Process
+    - name: decision_process
+      display_format: array
+      appears_in: [lp-profile-overview]
+      required: false
+      structure:
+        - name: step_name
+          display_format: text
+          example: "Initial Review"
+        - name: duration
+          display_format: text
+          example: "2-4 weeks"
+        - name: description
+          display_format: text
+
+    # Screener-specific
+    - name: target_irr
+      display_format: percentage
+      appears_in: [lp-screener-table]
+      required: false
+      example: "12%"
+
+fund:
+  description: "Fund entity data contract"
+  sources:
+    - "09-fund-profile.html"
+    - "05-fund-screener.html"
+
+  fields:
+    # Header / Identity
+    - name: name
+      display_format: text
+      appears_in: [fund-profile-header, fund-screener-table]
+      required: true
+      example: "Thoma Bravo Fund XV"
+
+    - name: gp_name
+      display_format: text
+      appears_in: [fund-profile-header, fund-screener-table]
+      required: true
+      example: "Thoma Bravo"
+
+    - name: vintage
+      display_format: year
+      appears_in: [fund-profile-header, fund-screener-table]
+      required: true
+      example: "2022"
+
+    - name: strategy
+      display_format: text
+      appears_in: [fund-profile-header, fund-screener-table]
+      required: true
+      example: "Buyout"
+      values: ["Buyout", "Growth Equity", "Venture Capital", "Secondaries", "Credit", "Infrastructure", "Real Estate"]
+
+    - name: geography
+      display_format: text
+      appears_in: [fund-profile-header, fund-screener-table]
+      required: false
+      example: "North America"
+
+    # Badges
+    - name: quartile_badge
+      display_format: badge
+      appears_in: [fund-profile-header]
+      required: false
+      example: "Top Quartile"
+      values: ["Top Quartile", "Second Quartile", "Third Quartile", "Bottom Quartile"]
+
+    - name: status_badge
+      display_format: badge
+      appears_in: [fund-profile-header, fund-screener-table]
+      required: true
+      example: "Closed"
+      values: ["Raising", "Closed", "Investing", "Harvesting", "Liquidated"]
+
+    # Key Metrics (Stats Row)
+    - name: fund_size
+      display_format: currency_billions
+      appears_in: [fund-profile-stats, fund-screener-table]
+      required: true
+      example: "$22.8B"
+
+    - name: target_size
+      display_format: currency_billions
+      appears_in: [fund-profile-stats]
+      required: false
+      example: "$20B"
+
+    - name: net_irr
+      display_format: percentage
+      appears_in: [fund-profile-stats, fund-screener-table]
+      required: true
+      example: "24.3%"
+
+    - name: net_tvpi
+      display_format: multiplier
+      appears_in: [fund-profile-stats, fund-screener-table]
+      required: true
+      example: "1.42x"
+
+    - name: dpi
+      display_format: multiplier
+      appears_in: [fund-profile-stats, fund-screener-table]
+      required: true
+      example: "0.28x"
+
+    - name: pme
+      display_format: multiplier
+      appears_in: [fund-screener-table]
+      required: false
+      example: "1.18x"
+
+    - name: called_pct
+      display_format: percentage
+      appears_in: [fund-profile-stats]
+      required: false
+      example: "78%"
+
+    - name: called_amount
+      display_format: currency_billions
+      appears_in: [fund-profile-stats]
+      required: false
+      example: "$17.8B"
+
+    - name: investments_count
+      display_format: number
+      appears_in: [fund-profile-stats]
+      required: false
+      example: "24"
+
+    - name: exits_count
+      display_format: number
+      appears_in: [fund-profile-stats]
+      required: false
+      example: "3"
+
+    - name: active_investments
+      display_format: number
+      appears_in: [fund-profile-stats]
+      required: false
+      example: "21"
+
+    # Fund Terms
+    - name: management_fee
+      display_format: percentage
+      appears_in: [fund-profile-terms]
+      required: false
+      example: "1.75%"
+
+    - name: carried_interest
+      display_format: percentage
+      appears_in: [fund-profile-terms]
+      required: false
+      example: "20%"
+
+    - name: hurdle_rate
+      display_format: percentage
+      appears_in: [fund-profile-terms]
+      required: false
+      example: "8%"
+
+    - name: gp_commitment
+      display_format: percentage
+      appears_in: [fund-profile-terms]
+      required: false
+      example: "3.2%"
+
+    - name: investment_period
+      display_format: duration_years
+      appears_in: [fund-profile-terms]
+      required: false
+      example: "5 years"
+
+    - name: fund_term
+      display_format: text
+      appears_in: [fund-profile-terms]
+      required: false
+      example: "10+2"
+
+    # Quartile
+    - name: quartile
+      display_format: text
+      appears_in: [fund-screener-table]
+      required: false
+      example: "Q1"
+      values: ["Q1", "Q2", "Q3", "Q4"]
+
+    # Portfolio Companies
+    - name: portfolio_companies
+      display_format: array
+      appears_in: [fund-profile-portfolio]
+      required: false
+      structure:
+        - name: company_name
+          display_format: text
+          example: "Coupa Software"
+        - name: sector
+          display_format: text
+          example: "Enterprise Software"
+        - name: entry_date
+          display_format: date
+          example: "Q3 2022"
+        - name: entry_ev
+          display_format: currency_billions
+          example: "$8.0B"
+        - name: current_value
+          display_format: currency_billions
+          example: "$9.8B"
+        - name: moic
+          display_format: multiplier
+          example: "1.23x"
+        - name: status
+          display_format: badge
+          example: "Active"
+          values: ["Active", "Realized", "Written Off"]
+
+    # Quarterly Performance
+    - name: quarterly_performance
+      display_format: array
+      appears_in: [fund-profile-performance]
+      required: false
+      structure:
+        - name: quarter
+          display_format: text
+          example: "Q4 2025"
+        - name: nav
+          display_format: currency_billions
+          example: "$28.4B"
+        - name: irr
+          display_format: percentage
+          example: "24.3%"
+        - name: tvpi
+          display_format: multiplier
+          example: "1.42x"
+        - name: dpi
+          display_format: multiplier
+          example: "0.28x"
+
+    # LP List
+    - name: lp_commitments
+      display_format: array
+      appears_in: [fund-profile-lps]
+      required: false
+      structure:
+        - name: lp_name
+          display_format: text
+          example: "CalPERS"
+        - name: commitment
+          display_format: currency_millions
+          example: "$800M"
+        - name: lp_type
+          display_format: badge
+          example: "Public Pension"
+
+    # Sibling Funds
+    - name: sibling_funds
+      display_format: array
+      appears_in: [fund-profile-overview]
+      required: false
+      structure:
+        - name: fund_name
+          display_format: text
+        - name: vintage
+          display_format: year
+        - name: size
+          display_format: currency_billions
+        - name: net_irr
+          display_format: percentage
+        - name: tvpi
+          display_format: multiplier
+
+person:
+  description: "Person entity data contract"
+  sources:
+    - "10-person-profile.html"
+    - "06-person-screener.html"
+
+  fields:
+    # Header / Identity
+    - name: name
+      display_format: text
+      appears_in: [person-profile-header, person-screener-table]
+      required: true
+      example: "Orlando Bravo"
+
+    - name: title
+      display_format: text
+      appears_in: [person-profile-header, person-screener-table]
+      required: true
+      example: "Founder & Managing Partner"
+
+    - name: firm
+      display_format: text
+      appears_in: [person-profile-header, person-screener-table]
+      required: true
+      example: "Thoma Bravo"
+
+    - name: location
+      display_format: text
+      appears_in: [person-profile-header, person-screener-table]
+      required: false
+      example: "Miami, FL"
+
+    # Badges / Roles
+    - name: founder_badge
+      display_format: badge
+      appears_in: [person-profile-header]
+      required: false
+      example: "FOUNDER"
+
+    - name: role_badge
+      display_format: badge
+      appears_in: [person-profile-header]
+      required: false
+      example: "MANAGING PARTNER"
+
+    # Biography
+    - name: biography
+      display_format: text_long
+      appears_in: [person-profile-bio]
+      required: false
+      example: "Orlando Bravo is the Founder and Managing Partner of Thoma Bravo..."
+
+    # Key Metrics
+    - name: years_in_pe
+      display_format: number
+      appears_in: [person-profile-metrics]
+      required: false
+      example: "26"
+
+    - name: deals_led
+      display_format: number
+      appears_in: [person-profile-metrics]
+      required: false
+      example: "440+"
+
+    - name: funds_raised
+      display_format: currency_billions
+      appears_in: [person-profile-metrics]
+      required: false
+      example: "$130B+"
+
+    - name: track_record_irr
+      display_format: percentage
+      appears_in: [person-profile-metrics]
+      required: false
+      example: "21.4%"
+
+    - name: tenure_at_firm
+      display_format: duration_years
+      appears_in: [person-profile-metrics, person-screener-table]
+      required: false
+      example: "26 years"
+
+    # Career History
+    - name: career_history
+      display_format: array
+      appears_in: [person-profile-career]
+      required: false
+      structure:
+        - name: firm
+          display_format: text
+          example: "Thoma Bravo"
+        - name: role
+          display_format: text
+          example: "Founder & Managing Partner"
+        - name: start_date
+          display_format: text
+          example: "1998"
+        - name: end_date
+          display_format: text
+          example: "Present"
+        - name: location
+          display_format: text
+          example: "San Francisco, CA"
+        - name: description
+          display_format: text_long
+
+    # Education
+    - name: education
+      display_format: array
+      appears_in: [person-profile-education, person-screener-table]
+      required: false
+      structure:
+        - name: degree
+          display_format: text
+          example: "MBA"
+        - name: institution
+          display_format: text
+          example: "Stanford Graduate School of Business"
+        - name: year
+          display_format: year
+          example: "1998"
+        - name: honors
+          display_format: text
+          example: "Arjay Miller Scholar"
+
+    # Board Positions
+    - name: board_positions
+      display_format: array
+      appears_in: [person-profile-boards]
+      required: false
+      structure:
+        - name: company
+          display_format: text
+          example: "SolarWinds"
+        - name: role
+          display_format: text
+          example: "Board Member"
+        - name: description
+          display_format: text
+
+    # Related People
+    - name: related_people
+      display_format: array
+      appears_in: [person-profile-related]
+      required: false
+      structure:
+        - name: name
+          display_format: text
+        - name: title
+          display_format: text
+        - name: relationship
+          display_format: text
+          example: "Co-Founder"
+
+    # Fund Involvement
+    - name: fund_involvement
+      display_format: array
+      appears_in: [person-profile-funds]
+      required: false
+      structure:
+        - name: fund_name
+          display_format: text
+          example: "Thoma Bravo Fund XV"
+        - name: role
+          display_format: text
+          example: "Lead Partner"
+        - name: vintage
+          display_format: year
+          example: "2022"
+        - name: size
+          display_format: currency_billions
+          example: "$22.8B"
+        - name: net_irr
+          display_format: percentage
+          example: "24.3%"
+        - name: tvpi
+          display_format: multiplier
+          example: "1.42x"
+
+# Display Format Reference
+display_formats:
+  text: "Plain text string"
+  text_long: "Multi-line text (bio, description)"
+  number: "Integer or number with suffix (450+, 24)"
+  number_millions: "Number with M suffix (2.1M)"
+  number_range: "Range of numbers (12-18/yr)"
+  year: "4-digit year (2022)"
+  date: "Formatted date (Mar 15, 2026)"
+  percentage: "Percentage with % sign (21.4%)"
+  percentage_range: "Range of percentages (15-20%)"
+  currency_billions: "Currency with B suffix ($130B)"
+  currency_millions: "Currency with M suffix ($800M)"
+  currency_range: "Range of currency ($250M - $800M)"
+  multiplier: "Number with x suffix (2.1x, 1.42x)"
+  duration_years: "Duration in years (4.2 years)"
+  duration_months: "Duration in months (4-6mo)"
+  badge: "Visual badge/tag element"
+  object: "Nested object structure"
+  array: "Array of structured items"

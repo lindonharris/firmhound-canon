@@ -1,0 +1,1457 @@
+# Firmhound Brand Kit Specifications
+# Generated: 2026-01-15
+# All values confirmed and ready for implementation
+
+meta:
+  version: "1.0.0"
+  last_updated: "2026-01-15"
+  status: "confirmed"
+
+# =============================================================================
+# COLORS
+# =============================================================================
+colors:
+  primary:
+    amber:
+      hex: "#de8809"
+      rgb: "222, 136, 9"
+      usage: "Primary accent, CTAs, highlights, data emphasis"
+
+  neutral:
+    black:
+      hex: "#09090b"
+      rgb: "9, 9, 11"
+      usage: "Primary text (light mode), backgrounds (dark mode)"
+    white:
+      hex: "#ffffff"
+      rgb: "255, 255, 255"
+      usage: "Backgrounds (light mode), primary text (dark mode)"
+
+  zinc:
+    50:
+      hex: "#fafafa"
+      usage: "Light mode page background"
+    100:
+      hex: "#f4f4f5"
+      usage: "Light mode secondary backgrounds, filled inputs"
+    200:
+      hex: "#e4e4e7"
+      usage: "Light mode borders, dividers"
+    400:
+      hex: "#a1a1aa"
+      usage: "Dark mode secondary text"
+    500:
+      hex: "#71717a"
+      usage: "Light mode secondary text, muted elements"
+    600:
+      hex: "#52525b"
+      usage: "Light mode tertiary text"
+    700:
+      hex: "#3f3f46"
+      usage: "Dark mode borders, dividers"
+    800:
+      hex: "#27272a"
+      usage: "Dark mode card backgrounds"
+    900:
+      hex: "#18181b"
+      usage: "Dark mode elevated surfaces, cards"
+    950:
+      hex: "#09090b"
+      usage: "Nav/footer backgrounds (always dark)"
+    1000:
+      hex: "#0f0f11"
+      usage: "Dark mode page background (deepest)"
+
+  semantic:
+    link:
+      light:
+        hex: "#2563eb"
+        usage: "Links in light mode"
+      dark:
+        hex: "#60a5fa"
+        usage: "Links in dark mode"
+    success:
+      light:
+        hex: "#16a34a"
+        background: "rgba(34, 197, 94, 0.15)"
+      dark:
+        hex: "#4ade80"
+        background: "rgba(34, 197, 94, 0.2)"
+    warning:
+      light:
+        hex: "#ca8a04"
+        background: "rgba(234, 179, 8, 0.15)"
+      dark:
+        hex: "#facc15"
+        background: "rgba(234, 179, 8, 0.2)"
+    error:
+      light:
+        hex: "#dc2626"
+        background: "rgba(239, 68, 68, 0.15)"
+      dark:
+        hex: "#f87171"
+        background: "rgba(239, 68, 68, 0.2)"
+
+# =============================================================================
+# COLOR MODES (Consolidated Reference)
+# =============================================================================
+color_modes:
+  description: "Complete light/dark mode token mappings for all UI elements"
+
+  light:
+    page:
+      background: "#fafafa"          # zinc-50
+      secondary_background: "#f4f4f5" # zinc-100
+
+    surfaces:
+      card_background: "#ffffff"
+      card_shadow: "0 1px 3px rgba(0,0,0,0.1)"
+      elevated_shadow: "0 4px 12px rgba(0,0,0,0.08)"
+
+    text:
+      primary: "#09090b"             # black
+      secondary: "#71717a"           # zinc-500
+      tertiary: "#52525b"            # zinc-600
+      muted: "#a1a1aa"               # zinc-400
+
+    borders:
+      default: "#e4e4e7"             # zinc-200
+      subtle: "#f4f4f5"              # zinc-100
+
+    interactive:
+      link: "#2563eb"                # blue
+      link_hover: "#1d4ed8"          # blue-700
+
+    badges:
+      neutral_bg: "#f4f4f5"          # zinc-100
+      neutral_text: "#52525b"        # zinc-600
+
+    inputs:
+      border: "#e4e4e7"              # zinc-200
+      background: "transparent"
+      placeholder: "#a1a1aa"         # zinc-400
+
+    buttons:
+      primary_bg: "#de8809"          # amber
+      primary_text: "#ffffff"
+      secondary_bg: "transparent"
+      secondary_text: "#09090b"
+      secondary_border: "#e4e4e7"    # zinc-200
+
+  dark:
+    description: "Beautiful Edition - deeper blacks, flat colors, refined aesthetics"
+
+    page:
+      background: "#0f0f11"          # zinc-1000
+      secondary_background: "#18181b" # zinc-900
+
+    surfaces:
+      card_background: "#18181b"     # zinc-900 (flat, no gradient)
+      card_shadow: "0 0 0 1px rgba(255,255,255,0.02), 0 4px 24px rgba(0,0,0,0.3)"
+      card_hover_shadow: "0 0 0 1px rgba(222,136,9,0.1), 0 8px 32px rgba(0,0,0,0.4), 0 0 48px rgba(222,136,9,0.04)"
+      elevated_shadow: "0 8px 32px rgba(0,0,0,0.4)"
+      table_shadow: "0 0 0 1px #27272a, 0 8px 32px rgba(0,0,0,0.4)"
+
+    accents:
+      highlight_header: "linear-gradient(180deg, #de8809 0%, #c77808 100%)"  # amber gradient kept for emphasis headers only
+
+    text:
+      primary: "#fafafa"             # slightly softer than pure white
+      secondary: "#a1a1aa"           # zinc-400
+      tertiary: "#71717a"            # zinc-500
+      muted: "#52525b"               # zinc-600
+
+    borders:
+      default: "#27272a"             # zinc-800
+      subtle: "#18181b"              # zinc-900
+      hover: "#3f3f46"               # zinc-700
+
+    interactive:
+      link: "#60a5fa"                # blue-light
+      link_hover: "#93c5fd"          # blue-300
+
+    badges:
+      neutral_bg: "#3f3f46"          # zinc-700
+      neutral_text: "#a1a1aa"        # zinc-400
+      amber_bg: "rgba(222, 136, 9, 0.12)"
+
+    inputs:
+      border: "#3f3f46"              # zinc-700
+      background: "transparent"
+      placeholder: "#52525b"         # zinc-600
+
+    buttons:
+      primary_bg: "#de8809"          # amber (same in both modes)
+      primary_text: "#ffffff"
+      secondary_bg: "transparent"
+      secondary_text: "#fafafa"
+      secondary_border: "#3f3f46"    # zinc-700
+      secondary_hover_bg: "#27272a"
+      secondary_hover_border: "#52525b"
+
+    tables:
+      background: "#18181b"          # zinc-900
+      header_bg: "#18181b"           # zinc-900
+      header_text: "#a1a1aa"         # zinc-400
+      cell_text: "#e4e4e7"           # zinc-200
+      cell_secondary: "#71717a"      # zinc-500
+      border: "#27272a"              # zinc-800
+      row_hover: "#1f1f23"
+      highlight_bg: "rgba(222, 136, 9, 0.06)"
+      highlight_text: "#fafafa"
+      check_color: "#60a5fa"
+      cross_color: "#3f3f46"
+
+    transitions:
+      duration: "0.3s"
+      easing: "ease"
+      properties: "background, color, border-color, box-shadow"
+
+  constants:
+    description: "Elements that remain the same in both modes"
+    navigation:
+      background: "#09090b"          # always dark
+      text: "#ffffff"
+      link: "#a1a1aa"
+      link_hover: "#ffffff"
+    footer:
+      background: "#09090b"          # always dark
+    amber_accent: "#de8809"          # always amber
+    amber_badge:
+      background: "rgba(222, 136, 9, 0.15)"
+      text: "#de8809"
+    logo_icon: "#de8809"             # always amber
+    hero_sections: "unchanged"       # hero sections stay in their original styling
+
+# =============================================================================
+# NAVIGATION STRUCTURE (Canonical)
+# =============================================================================
+navigation:
+  description: "Primary navigation bar - always dark, fixed at top"
+  height: "48px"
+  background: "#09090b"
+  border_bottom: "1px solid #27272a"
+
+  logo:
+    href: "18-about.html"
+    icon: "firmhound-hound"          # amber (#de8809)
+    text: "Firmhound"
+    font: "Plus Jakarta Sans"
+    weight: 700
+    size: "15px"
+    color: "#ffffff"
+
+  links:
+    order:
+      - news
+      - search
+      - watchlists
+      - alerts
+      - developers
+      - blog
+      - about
+
+    items:
+      news:
+        label: "News"
+        href: "02-news-feed.html"
+        type: "link"
+
+      search:
+        label: "Search"
+        type: "dropdown"
+        children:
+          - label: "GPs"
+            href: "03-gp-screener.html"
+          - label: "LPs"
+            href: "04-lp-screener.html"
+          - label: "Funds"
+            href: "05-fund-screener.html"
+          - label: "People"
+            href: "06-person-screener.html"
+
+      watchlists:
+        label: "Watchlists"
+        href: "11-watchlists.html"
+        type: "link"
+
+      alerts:
+        label: "Alerts"
+        href: "15-alerts.html"
+        type: "link"
+
+      developers:
+        label: "Developers"
+        href: "17-developer-portal.html"
+        type: "link"
+
+      blog:
+        label: "Blog"
+        href: "14-blog.html"
+        type: "link"
+
+      about:
+        label: "About"
+        href: "18-about.html"
+        type: "link"
+
+  dropdown:
+    background: "#18181b"            # zinc-900
+    border: "1px solid #27272a"      # zinc-800
+    border_radius: "8px"
+    shadow: "0 8px 24px rgba(0,0,0,0.4)"
+    item_hover_bg: "#27272a"         # zinc-800
+    animation: "0.15s ease"
+
+  right_section:
+    live_indicator:
+      color: "#22c55e"
+      label: "LIVE"
+      font: "Geist Mono"
+      size: "10px"
+      pages_with_live_indicator:
+        - "02-news-feed.html"    # Only page with actual live news content
+      note: "Only show LIVE indicator on pages that display real-time news content"
+    search_bar:
+      placeholder: "Search funds, GPs, LPs..."
+      background: "#27272a"
+      shortcut: "/"
+
+# =============================================================================
+# TYPOGRAPHY
+# =============================================================================
+typography:
+  fonts:
+    display:
+      family: "Plus Jakarta Sans"
+      weights: [700, 800]
+      usage: "Brand name, hero text, card titles"
+      source: "https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800"
+
+    headings:
+      family: "Satoshi"
+      weights: [500, 600, 700]
+      usage: "Section headers, card headlines"
+      source: "https://api.fontshare.com/v2/css?f[]=satoshi@500,600,700"
+
+    body:
+      family: "General Sans"
+      weights: [400, 500, 600]
+      usage: "Body text, descriptions, UI labels"
+      source: "https://api.fontshare.com/v2/css?f[]=general-sans@400,500,600"
+
+    mono:
+      family: "Geist Mono"
+      weights: [400, 500]
+      usage: "Data values, metrics, code, timestamps"
+      source: "https://fonts.googleapis.com/css2?family=Geist+Mono:wght@400;500"
+
+  scale:
+    hero:
+      size: "44px"
+      weight: 800
+      font: "Plus Jakarta Sans"
+      usage: "Landing page hero headlines"
+    display_large:
+      size: "28px"
+      weight: 700
+      font: "Plus Jakarta Sans"
+    section_title:
+      size: "24px"
+      weight: 700
+      font: "Plus Jakarta Sans"
+      usage: "Landing section titles"
+    display:
+      size: "20px"
+      weight: 700
+      font: "Plus Jakarta Sans"
+    heading:
+      size: "16px"
+      weight: 600
+      font: "Satoshi"
+    nav_logo:
+      size: "15px"
+      weight: 700
+      font: "Plus Jakarta Sans"
+      usage: "Navigation logo text, subheadings"
+    body:
+      size: "14px"
+      weight: 400
+      font: "General Sans"
+      line_height: 1.6
+    body_small:
+      size: "13px"
+      weight: 400
+      font: "General Sans"
+    caption:
+      size: "12px"
+      weight: 400
+      font: "General Sans"
+    table_label:
+      size: "11px"
+      weight: 500
+      font: "Geist Mono"
+      usage: "Table headers, badge text, common small labels"
+    data:
+      size: "14px"
+      weight: 400
+      font: "Geist Mono"
+    data_large:
+      size: "18px"
+      weight: 500
+      font: "Geist Mono"
+    label:
+      size: "10px"
+      weight: 400
+      font: "Geist Mono"
+      transform: "uppercase"
+      letter_spacing: "0.1em"
+    micro:
+      size: "9px"
+      weight: 400
+      font: "Geist Mono"
+      usage: "Ticker timestamps, micro labels"
+
+# =============================================================================
+# SPACING & RADIUS
+# =============================================================================
+spacing:
+  unit: "4px"
+  scale:
+    2xs: "2px"     # Micro gaps (icon-to-text tight)
+    xs: "4px"      # Tight gaps
+    sm: "8px"      # Small gaps
+    md: "12px"     # Medium gaps
+    lg: "16px"     # Standard gaps
+    xl: "20px"     # Large gaps
+    2xl: "24px"    # Section padding
+    3xl: "32px"    # Major section gaps
+    4xl: "48px"    # Hero/page padding
+    5xl: "72px"    # Hero sections vertical
+  # Common non-scale values used in wireframes:
+  exceptions:
+    - "5px"        # Micro padding (ticker items)
+    - "10px"       # Compact padding
+    - "14px"       # Row padding
+    - "28px"       # Card padding (landing)
+    - "40px"       # Sidebar padding
+
+radius:
+  xs: "2px"      # Sentiment bars, progress tracks, micro-indicators, chart bars
+  sm: "4px"      # Badges, pills, small elements
+  md: "6px"      # Buttons, inputs, small cards
+  lg: "8px"      # Cards, modals, containers
+  xl: "12px"     # Large cards, hero sections
+  pill: "100px"  # Fully rounded pills, avatar badges
+  full: "9999px" # Perfect circles
+
+# =============================================================================
+# SHADOWS
+# =============================================================================
+shadows:
+  card:
+    light: "0 1px 3px rgba(0,0,0,0.1)"
+    dark: "0 2px 8px rgba(0,0,0,0.3)"
+  card_hover:
+    light: "0 4px 12px rgba(0,0,0,0.08)"
+    dark: "0 0 0 1px rgba(222,136,9,0.1), 0 8px 32px rgba(0,0,0,0.4), 0 0 48px rgba(222,136,9,0.04)"
+  tooltip:
+    light: "0 4px 12px rgba(0,0,0,0.15)"
+    dark: "0 4px 12px rgba(0,0,0,0.3)"
+  elevated:
+    light: "0 4px 12px rgba(0,0,0,0.08)"
+    dark: "0 4px 16px rgba(0,0,0,0.4)"
+  dropdown:
+    light: "0 8px 24px rgba(0,0,0,0.15)"
+    dark: "0 8px 24px rgba(0,0,0,0.4)"
+  drawer:
+    light: "-8px 0 32px rgba(0,0,0,0.15)"
+    dark: "-8px 0 32px rgba(0,0,0,0.5)"
+  focus:
+    light: "0 0 0 3px rgba(222, 136, 9, 0.15)"
+    dark: "0 0 0 3px rgba(222, 136, 9, 0.2)"
+  focus_strong: "0 0 0 2px #de8809"
+  button_glow:
+    light: "0 4px 12px rgba(222, 136, 9, 0.3)"
+    dark: "0 6px 16px rgba(222, 136, 9, 0.4)"
+  ticker: "8px 0 16px rgba(9, 9, 11, 0.9)"
+
+# =============================================================================
+# COMPONENTS
+# =============================================================================
+components:
+
+  # ---------------------------------------------------------------------------
+  # Logo
+  # ---------------------------------------------------------------------------
+  logo:
+    horizontal:
+      icon_size: "22px"
+      text_size: "16px"
+      gap: "6px"
+    stacked:
+      icon_size: "36px"
+      text_size: "15px"
+      gap: "2px"
+      letter_spacing: "-0.01em"
+    nav:
+      icon_size: "20px"
+      text_size: "15px"
+    icon_color: "#de8809"
+    text_color:
+      light: "#09090b"
+      dark: "#ffffff"
+
+  # ---------------------------------------------------------------------------
+  # Navigation
+  # ---------------------------------------------------------------------------
+  navigation:
+    style: "dark_always"
+    height: "48px"
+    background: "#09090b"
+    border:
+      dark_mode: "1px solid #27272a"
+    logo_text_color: "#ffffff"
+    link_color: "#a1a1aa"
+    link_hover_color: "#ffffff"
+    search:
+      background: "#27272a"
+      text_color: "#71717a"
+      shortcut_background: "#3f3f46"
+
+    exceptions:
+      - page: "01-onboarding.html"
+        reason: "Onboarding flow has no navigation header - sidebar contains logo and step navigation instead"
+
+  # ---------------------------------------------------------------------------
+  # Buttons
+  # ---------------------------------------------------------------------------
+  buttons:
+    primary:
+      style: "amber_fill"
+      background: "#de8809"
+      text_color: "#ffffff"
+      border: "none"
+      radius: "6px"
+      padding: "10px 20px"
+      font_family: "Plus Jakarta Sans"
+      font_size: "13px"
+      font_weight: 600
+
+    secondary:
+      style: "outline"
+      light:
+        background: "transparent"
+        text_color: "#09090b"
+        border: "1px solid #e4e4e7"
+      dark:
+        background: "transparent"
+        text_color: "#ffffff"
+        border: "1px solid #3f3f46"
+      radius: "6px"
+      padding: "10px 20px"
+      font_family: "Plus Jakarta Sans"
+      font_size: "13px"
+      font_weight: 600
+
+  # ---------------------------------------------------------------------------
+  # Cards
+  # ---------------------------------------------------------------------------
+  cards:
+    style: "shadow_8px"
+    light:
+      background: "#ffffff"
+      border: "none"
+      shadow: "0 1px 3px rgba(0,0,0,0.1)"
+    dark:
+      background: "#27272a"
+      border: "none"
+      shadow: "0 2px 8px rgba(0,0,0,0.3)"
+    radius: "8px"
+    padding: "20px"
+
+  # ---------------------------------------------------------------------------
+  # Badges & Tags
+  # ---------------------------------------------------------------------------
+  badges:
+    style: "amber_subtle"
+    primary:
+      light:
+        background: "rgba(222, 136, 9, 0.15)"
+        text_color: "#de8809"
+      dark:
+        background: "rgba(222, 136, 9, 0.2)"
+        text_color: "#de8809"
+    neutral:
+      light:
+        background: "#f4f4f5"
+        text_color: "#52525b"
+      dark:
+        background: "#3f3f46"
+        text_color: "#a1a1aa"
+    padding: "3px 8px"
+    radius: "4px"
+    font_size: "10px"
+    font_weight: 600
+    font_family: "Plus Jakarta Sans"
+
+  # ---------------------------------------------------------------------------
+  # Badge Colorways (Event Type Semantic Colors)
+  # ---------------------------------------------------------------------------
+  badge_colorways:
+    description: "Semantic colors for event type badges in news ticker and throughout the app"
+    usage_note: "Use 25% opacity backgrounds in light mode, 35% in dark mode"
+    padding: "4px 10px"
+    radius: "4px"
+    font_size: "11px"
+    font_weight: 600
+    font_family: "Plus Jakarta Sans"
+
+    amber:
+      description: "Fundraising events"
+      light:
+        background: "rgba(222, 136, 9, 0.25)"
+        text_color: "#fbbf24"
+      dark:
+        background: "rgba(222, 136, 9, 0.35)"
+        text_color: "#fbbf24"
+
+    blue:
+      description: "M&A events"
+      light:
+        background: "rgba(37, 99, 235, 0.25)"
+        text_color: "#60a5fa"
+      dark:
+        background: "rgba(37, 99, 235, 0.35)"
+        text_color: "#60a5fa"
+
+    violet:
+      description: "Personnel events"
+      light:
+        background: "rgba(139, 92, 246, 0.25)"
+        text_color: "#a78bfa"
+      dark:
+        background: "rgba(139, 92, 246, 0.35)"
+        text_color: "#a78bfa"
+
+    teal:
+      description: "Portfolio events"
+      light:
+        background: "rgba(20, 184, 166, 0.25)"
+        text_color: "#2dd4bf"
+      dark:
+        background: "rgba(20, 184, 166, 0.35)"
+        text_color: "#2dd4bf"
+
+    cyan:
+      description: "Fund launch events"
+      light:
+        background: "rgba(6, 182, 212, 0.25)"
+        text_color: "#22d3ee"
+      dark:
+        background: "rgba(6, 182, 212, 0.35)"
+        text_color: "#22d3ee"
+
+    green:
+      description: "LP commitment events"
+      light:
+        background: "rgba(34, 197, 94, 0.25)"
+        text_color: "#4ade80"
+      dark:
+        background: "rgba(34, 197, 94, 0.35)"
+        text_color: "#4ade80"
+
+    emerald:
+      description: "Exit events"
+      light:
+        background: "rgba(16, 185, 129, 0.25)"
+        text_color: "#34d399"
+      dark:
+        background: "rgba(16, 185, 129, 0.35)"
+        text_color: "#34d399"
+
+    slate:
+      description: "Restructuring events"
+      light:
+        background: "rgba(100, 116, 139, 0.25)"
+        text_color: "#94a3b8"
+      dark:
+        background: "rgba(100, 116, 139, 0.35)"
+        text_color: "#a1a1aa"
+
+  # ---------------------------------------------------------------------------
+  # Form Inputs
+  # ---------------------------------------------------------------------------
+  inputs:
+    style: "border_only"
+    light:
+      background: "#ffffff"
+      border: "1px solid #e4e4e7"
+      text_color: "#09090b"
+      placeholder_color: "#a1a1aa"
+    dark:
+      background: "transparent"
+      border: "1px solid #3f3f46"
+      text_color: "#ffffff"
+      placeholder_color: "#71717a"
+    focus:
+      border_color: "#de8809"
+    radius: "6px"
+    padding: "10px 12px"
+    font_family: "General Sans"
+    font_size: "13px"
+
+  # ---------------------------------------------------------------------------
+  # Tabs
+  # ---------------------------------------------------------------------------
+  tabs:
+    style: "pill"
+    container:
+      light:
+        background: "#f4f4f5"
+      dark:
+        background: "#18181b"
+      padding: "4px"
+      radius: "8px"
+    tab:
+      padding: "8px 16px"
+      radius: "6px"
+      font_family: "General Sans"
+      font_size: "13px"
+    active:
+      light:
+        background: "#ffffff"
+        text_color: "#09090b"
+        shadow: "0 1px 2px rgba(0,0,0,0.05)"
+      dark:
+        background: "#27272a"
+        text_color: "#ffffff"
+    inactive:
+      light:
+        text_color: "#71717a"
+      dark:
+        text_color: "#a1a1aa"
+
+  # ---------------------------------------------------------------------------
+  # Tooltips
+  # ---------------------------------------------------------------------------
+  tooltips:
+    style: "white_shadow"
+    light:
+      background: "#ffffff"
+      text_color: "#09090b"
+      border: "1px solid #e4e4e7"
+      shadow: "0 4px 12px rgba(0,0,0,0.15)"
+    dark:
+      background: "#ffffff"
+      text_color: "#09090b"
+      border: "none"
+      shadow: "0 4px 12px rgba(0,0,0,0.3)"
+    radius: "6px"
+    padding: "8px 12px"
+    font_family: "General Sans"
+    font_size: "12px"
+    arrow_size: "6px"
+
+  # ---------------------------------------------------------------------------
+  # Status Indicators
+  # ---------------------------------------------------------------------------
+  status:
+    style: "vibrant"
+    success:
+      light:
+        background: "rgba(34, 197, 94, 0.15)"
+        text_color: "#16a34a"
+      dark:
+        background: "rgba(34, 197, 94, 0.2)"
+        text_color: "#4ade80"
+    warning:
+      light:
+        background: "rgba(234, 179, 8, 0.15)"
+        text_color: "#ca8a04"
+      dark:
+        background: "rgba(234, 179, 8, 0.2)"
+        text_color: "#facc15"
+    error:
+      light:
+        background: "rgba(239, 68, 68, 0.15)"
+        text_color: "#dc2626"
+      dark:
+        background: "rgba(239, 68, 68, 0.2)"
+        text_color: "#f87171"
+
+  # ---------------------------------------------------------------------------
+  # Icons
+  # ---------------------------------------------------------------------------
+  icons:
+    library: "Heroicons"
+    library_url: "https://heroicons.com"
+    style: "outline_1.5px"
+    stroke_width: "1.5"
+    stroke_linecap: "round"
+    stroke_linejoin: "round"
+    default_color:
+      light: "#71717a"
+      dark: "#a1a1aa"
+    size:
+      sm: "16px"
+      md: "20px"
+      lg: "24px"
+
+  # ---------------------------------------------------------------------------
+  # Icon Library
+  # ---------------------------------------------------------------------------
+  icon_library:
+    description: "Heroicons outline style, 1.5px stroke width"
+    usage_note: "All icons use stroke='currentColor' for easy theming"
+
+    # Navigation & UI
+    navigation:
+      - name: "search"
+        usage: "Search inputs, global search"
+        path: "M21 21l-5.197-5.197m0 0A7.5 7.5 0 105.196 5.196a7.5 7.5 0 0010.607 10.607z"
+
+      - name: "bell"
+        usage: "Notifications, alerts"
+        path: "M14.857 17.082a23.848 23.848 0 005.454-1.31A8.967 8.967 0 0118 9.75v-.7V9A6 6 0 006 9v.75a8.967 8.967 0 01-2.312 6.022c1.733.64 3.56 1.085 5.455 1.31m5.714 0a24.255 24.255 0 01-5.714 0m5.714 0a3 3 0 11-5.714 0"
+
+      - name: "adjustments"
+        usage: "Settings, filters"
+        path: "M10.5 6h9.75M10.5 6a1.5 1.5 0 11-3 0m3 0a1.5 1.5 0 10-3 0M3.75 6H7.5m3 12h9.75m-9.75 0a1.5 1.5 0 01-3 0m3 0a1.5 1.5 0 00-3 0m-3.75 0H7.5m9-6h3.75m-3.75 0a1.5 1.5 0 01-3 0m3 0a1.5 1.5 0 00-3 0m-9.75 0h9.75"
+
+      - name: "check"
+        usage: "Success states, confirmations"
+        path: "M4.5 12.75l6 6 9-13.5"
+
+    # Data & Analytics
+    data:
+      - name: "trending-up"
+        usage: "Performance metrics, growth"
+        path: "M2.25 18L9 11.25l4.306 4.307a11.95 11.95 0 015.814-5.519l2.74-1.22m0 0l-5.94-2.28m5.94 2.28l-2.28 5.941"
+
+      - name: "chart-bar"
+        usage: "Analytics, reports"
+        path: "M3 13.125C3 12.504 3.504 12 4.125 12h2.25c.621 0 1.125.504 1.125 1.125v6.75C7.5 20.496 6.996 21 6.375 21h-2.25A1.125 1.125 0 013 19.875v-6.75zM9.75 8.625c0-.621.504-1.125 1.125-1.125h2.25c.621 0 1.125.504 1.125 1.125v11.25c0 .621-.504 1.125-1.125 1.125h-2.25a1.125 1.125 0 01-1.125-1.125V8.625zM16.5 4.125c0-.621.504-1.125 1.125-1.125h2.25C20.496 3 21 3.504 21 4.125v15.75c0 .621-.504 1.125-1.125 1.125h-2.25a1.125 1.125 0 01-1.125-1.125V4.125z"
+
+      - name: "currency-dollar"
+        usage: "Fund data, financials"
+        path: "M12 6v12m-3-2.818l.879.659c1.171.879 3.07.879 4.242 0 1.172-.879 1.172-2.303 0-3.182C13.536 12.219 12.768 12 12 12c-.725 0-1.45-.22-2.003-.659-1.106-.879-1.106-2.303 0-3.182s2.9-.879 4.006 0l.415.33M21 12a9 9 0 11-18 0 9 9 0 0118 0z"
+
+    # Entities
+    entities:
+      - name: "building-office"
+        usage: "GP profiles, companies"
+        path: "M2.25 21h19.5m-18-18v18m10.5-18v18m6-13.5V21M6.75 6.75h.75m-.75 3h.75m-.75 3h.75m3-6h.75m-.75 3h.75m-.75 3h.75M6.75 21v-3.375c0-.621.504-1.125 1.125-1.125h2.25c.621 0 1.125.504 1.125 1.125V21M3 3h12m-.75 4.5V21m3-18h3.75m-3.75 0V21"
+
+      - name: "building-library"
+        usage: "LP profiles, institutions"
+        path: "M8.25 21v-4.875c0-.621.504-1.125 1.125-1.125h2.25c.621 0 1.125.504 1.125 1.125V21m0 0h4.5V3.545M12.75 21h7.5V10.75M2.25 21h1.5m18 0h-18M2.25 9l4.5-1.636M18.75 3l-1.5.545m0 6.205l3 1m1.5.5l-1.5-.5M6.75 7.364V3h-3v18m3-13.636l10.5-3.819"
+
+      - name: "banknotes"
+        usage: "Funds, commitments"
+        path: "M2.25 18.75a60.07 60.07 0 0115.797 2.101c.727.198 1.453-.342 1.453-1.096V18.75M3.75 4.5v.75A.75.75 0 013 6h-.75m0 0v-.375c0-.621.504-1.125 1.125-1.125H20.25M2.25 6v9m18-10.5v.75c0 .414.336.75.75.75h.75m-1.5-1.5h.375c.621 0 1.125.504 1.125 1.125v9.75c0 .621-.504 1.125-1.125 1.125h-.375m1.5-1.5H21a.75.75 0 00-.75.75v.75m0 0H3.75m0 0h-.375a1.125 1.125 0 01-1.125-1.125V15m1.5 1.5v-.75A.75.75 0 003 15h-.75M15 10.5a3 3 0 11-6 0 3 3 0 016 0zm3 0h.008v.008H18V10.5zm-12 0h.008v.008H6V10.5z"
+
+      - name: "user"
+        usage: "Person profiles"
+        path: "M15.75 6a3.75 3.75 0 11-7.5 0 3.75 3.75 0 017.5 0zM4.501 20.118a7.5 7.5 0 0114.998 0A17.933 17.933 0 0112 21.75c-2.676 0-5.216-.584-7.499-1.632z"
+
+    # Content & Features
+    content:
+      - name: "newspaper"
+        usage: "News feed, articles"
+        path: "M12 7.5h1.5m-1.5 3h1.5m-7.5 3h7.5m-7.5 3h7.5m3-9h3.375c.621 0 1.125.504 1.125 1.125V18a2.25 2.25 0 01-2.25 2.25M16.5 7.5V18a2.25 2.25 0 002.25 2.25M16.5 7.5V4.875c0-.621-.504-1.125-1.125-1.125H4.125C3.504 3.75 3 4.254 3 4.875V18a2.25 2.25 0 002.25 2.25h13.5M6 7.5h3v3H6v-3z"
+
+      - name: "star"
+        usage: "Watchlist, favorites"
+        path: "M11.48 3.499a.562.562 0 011.04 0l2.125 5.111a.563.563 0 00.475.345l5.518.442c.499.04.701.663.321.988l-4.204 3.602a.563.563 0 00-.182.557l1.285 5.385a.562.562 0 01-.84.61l-4.725-2.885a.563.563 0 00-.586 0L6.982 20.54a.562.562 0 01-.84-.61l1.285-5.386a.562.562 0 00-.182-.557l-4.204-3.602a.563.563 0 01.321-.988l5.518-.442a.563.563 0 00.475-.345L11.48 3.5z"
+
+      - name: "map"
+        usage: "Geographic data, regions"
+        path: "M9 6.75V15m6-6v8.25m.503 3.498l4.875-2.437c.381-.19.622-.58.622-1.006V4.82c0-.836-.88-1.38-1.628-1.006l-3.869 1.934c-.317.159-.69.159-1.006 0L9.503 3.252a1.125 1.125 0 00-1.006 0L3.622 5.689C3.24 5.88 3 6.27 3 6.695V19.18c0 .836.88 1.38 1.628 1.006l3.869-1.934c.317-.159.69-.159 1.006 0l4.994 2.497c.317.158.69.158 1.006 0z"
+
+      - name: "document-text"
+        usage: "Reports, documents"
+        path: "M19.5 14.25v-2.625a3.375 3.375 0 00-3.375-3.375h-1.5A1.125 1.125 0 0113.5 7.125v-1.5a3.375 3.375 0 00-3.375-3.375H8.25m0 12.75h7.5m-7.5 3H12M10.5 2.25H5.625c-.621 0-1.125.504-1.125 1.125v17.25c0 .621.504 1.125 1.125 1.125h12.75c.621 0 1.125-.504 1.125-1.125V11.25a9 9 0 00-9-9z"
+
+    # Actions
+    actions:
+      - name: "plus"
+        usage: "Add to watchlist, create new"
+        path: "M12 4.5v15m7.5-7.5h-15"
+
+      - name: "arrow-down-tray"
+        usage: "Export, download"
+        path: "M3 16.5v2.25A2.25 2.25 0 005.25 21h13.5A2.25 2.25 0 0021 18.75V16.5M16.5 12L12 16.5m0 0L7.5 12m4.5 4.5V3"
+
+      - name: "arrow-path"
+        usage: "Refresh, sync"
+        path: "M16.023 9.348h4.992v-.001M2.985 19.644v-4.992m0 0h4.992m-4.993 0l3.181 3.183a8.25 8.25 0 0013.803-3.7M4.031 9.865a8.25 8.25 0 0113.803-3.7l3.181 3.182m0-4.991v4.99"
+
+      - name: "chevron-right"
+        usage: "Navigation, breadcrumbs"
+        path: "M8.25 4.5l7.5 7.5-7.5 7.5"
+
+      - name: "x-mark"
+        usage: "Close, dismiss"
+        path: "M6 18L18 6M6 6l12 12"
+
+    # Developer
+    developer:
+      - name: "code-bracket"
+        usage: "API, developer portal"
+        path: "M17.25 6.75L22.5 12l-5.25 5.25m-10.5 0L1.5 12l5.25-5.25m7.5-3l-4.5 16.5"
+
+      - name: "command-line"
+        usage: "Technical features"
+        path: "M6.75 7.5l3 2.25-3 2.25m4.5 0h3m-9 8.25h13.5A2.25 2.25 0 0021 18V6a2.25 2.25 0 00-2.25-2.25H5.25A2.25 2.25 0 003 6v12a2.25 2.25 0 002.25 2.25z"
+
+      - name: "cube"
+        usage: "Data layers, API resources"
+        path: "M21 7.5l-9-5.25L3 7.5m18 0l-9 5.25m9-5.25v9l-9 5.25M3 7.5l9 5.25M3 7.5v9l9 5.25m0-9v9"
+
+  # ---------------------------------------------------------------------------
+  # Loading Indicators
+  # ---------------------------------------------------------------------------
+  loading:
+    style: "progress_bar"
+    bar:
+      height: "4px"
+      radius: "2px"
+      track:
+        light: "#e4e4e7"
+        dark: "#3f3f46"
+      fill: "#de8809"
+
+  # ---------------------------------------------------------------------------
+  # Links
+  # ---------------------------------------------------------------------------
+  links:
+    style: "blue"
+    light:
+      color: "#2563eb"
+      hover: "#1d4ed8"
+    dark:
+      color: "#60a5fa"
+      hover: "#93c5fd"
+    font_weight: 500
+    text_decoration: "none"
+    hover_decoration: "underline"
+
+  # ---------------------------------------------------------------------------
+  # Favicons & Avatars
+  # ---------------------------------------------------------------------------
+  favicon:
+    style: "amber_fill"
+    background: "#de8809"
+    icon_color: "#ffffff"
+    radius: "6px"
+    sizes:
+      favicon: "32px"
+      avatar_sm: "32px"
+      avatar_md: "48px"
+      avatar_lg: "56px"
+
+  # ---------------------------------------------------------------------------
+  # Footer
+  # ---------------------------------------------------------------------------
+  footer:
+    style: "dark_always"
+    background: "#09090b"
+    padding: "32px 24px"
+    max_width: "1200px"
+    layout: "space-between"
+
+    exceptions:
+      - page: "01-onboarding.html"
+        reason: "Onboarding flow has no footer - dark mode toggle is in Preferences step instead"
+
+    logo:
+      icon_size: "18px"
+      icon_color: "#71717a"          # muted, not amber
+      text_size: "14px"
+      text_color: "#71717a"
+      font_weight: 600
+      gap: "6px"
+
+    copyright:
+      font_family: "Geist Mono"
+      font_size: "11px"
+      color: "#52525b"
+
+    links:
+      font_family: "General Sans"
+      font_size: "13px"
+      color: "#71717a"
+      items: ["Privacy", "Terms"]
+
+    mode_toggle:
+      position: "right"
+      background: "transparent"
+      border: "1px solid #3f3f46"
+      border_radius: "6px"
+      padding: "6px 12px"
+      font_family: "General Sans"
+      font_size: "12px"
+      color: "#a1a1aa"
+      icon_size: "14px"
+      labels:
+        light_mode: "Dark"           # shows when in light mode (click to go dark)
+        dark_mode: "Light"           # shows when in dark mode (click to go light)
+
+  # ---------------------------------------------------------------------------
+  # Data Tables
+  # ---------------------------------------------------------------------------
+  tables:
+    header:
+      light:
+        background: "#fafafa"
+        border_bottom: "1px solid #f4f4f5"
+      dark:
+        background: "#18181b"
+        border_bottom: "1px solid #3f3f46"
+      font_family: "Geist Mono"
+      font_size: "10px"
+      text_transform: "uppercase"
+      text_color: "#71717a"
+      hover:
+        light:
+          background: "#f4f4f5"
+        dark:
+          background: "#1f1f23"
+      sorted:
+        color:
+          light: "#09090b"
+          dark: "#fafafa"
+        indicator: " ↓"
+    row:
+      padding: "14px 16px"
+      hover:
+        light:
+          background: "#fafafa"
+        dark:
+          background: "#1f1f23"
+    cell:
+      font_family: "Geist Mono"
+      font_size: "13px"
+    link:
+      color:
+        light: "#2563eb"
+        dark: "#60a5fa"
+      font_weight: 500
+      hover: "underline"
+    alignment:
+      numeric_columns: "right"  # Right-align numeric data columns
+
+  # ---------------------------------------------------------------------------
+  # Toggle Switch
+  # ---------------------------------------------------------------------------
+  toggle_switch:
+    width: "44px"
+    height: "24px"
+    radius: "12px"  # Full pill radius
+    knob_size: "18px"
+    knob_offset: "3px"
+    transition: "0.2s ease"
+    inactive:
+      light:
+        background: "#e4e4e7"  # zinc-200
+      dark:
+        background: "#3f3f46"  # zinc-700
+    active:
+      background: "#16a34a"    # success green (both modes)
+
+  # ---------------------------------------------------------------------------
+  # Pagination
+  # ---------------------------------------------------------------------------
+  pagination:
+    container:
+      display: "grid"
+      grid: "1fr auto 1fr"
+      padding: "10px 16px"
+      border_top:
+        light: "1px solid #e4e4e7"
+        dark: "1px solid #27272a"
+    info:
+      font_family: "Geist Mono"
+      font_size: "11px"
+      color:
+        light: "#71717a"
+        dark: "#71717a"
+    buttons:
+      gap: "4px"
+      style: "icon_only"  # Uses secondary button styling
+
+  # ---------------------------------------------------------------------------
+  # Filter Bar
+  # ---------------------------------------------------------------------------
+  filter_bar:
+    container:
+      display: "flex"
+      align_items: "center"
+      gap: "12px"
+      padding: "12px 16px"
+      light:
+        background: "#ffffff"
+        border: "1px solid #e4e4e7"
+      dark:
+        background: "#18181b"
+        border: "1px solid #27272a"
+      radius: "8px"
+    select:
+      padding: "8px 12px"
+      font_family: "General Sans"
+      font_size: "13px"
+      radius: "6px"
+      focus_border: "#de8809"
+    active_tag:
+      padding: "3px 8px"
+      background: "rgba(222, 136, 9, 0.1)"
+      color: "#de8809"
+      radius: "4px"
+      font_size: "11px"
+      remove_icon: "x-mark"
+
+  # ---------------------------------------------------------------------------
+  # Drawer / Slide Panel
+  # ---------------------------------------------------------------------------
+  drawer:
+    position: "fixed"
+    side: "right"
+    width: "480px"
+    height: "100vh"
+    light:
+      background: "#ffffff"
+      shadow: "-8px 0 32px rgba(0,0,0,0.15)"
+    dark:
+      background: "#18181b"
+      shadow: "-8px 0 32px rgba(0,0,0,0.5)"
+    animation:
+      transform: "translateX(100%)"
+      open_transform: "translateX(0)"
+      duration: "0.3s ease"
+    header:
+      padding: "20px 24px"
+      border_bottom:
+        light: "1px solid #e4e4e7"
+        dark: "1px solid #27272a"
+    content:
+      padding: "24px"
+    close_button:
+      position: "absolute"
+      top: "20px"
+      right: "20px"
+
+  # ---------------------------------------------------------------------------
+  # Sidebar Navigation
+  # ---------------------------------------------------------------------------
+  sidebar:
+    width: "280px"
+    min_width: "280px"
+    background: "#09090b"  # Always dark
+    padding: "40px 32px"
+    nav_item:
+      padding: "14px 0"
+      font_family: "General Sans"
+      font_size: "13px"
+      color: "#a1a1aa"
+      border_bottom: "1px solid #27272a"
+      active:
+        color: "#ffffff"
+      hover:
+        color: "#ffffff"
+    section_header:
+      font_family: "Geist Mono"
+      font_size: "10px"
+      color: "#52525b"
+      text_transform: "uppercase"
+      letter_spacing: "0.1em"
+      margin_bottom: "16px"
+
+  # ---------------------------------------------------------------------------
+  # Breadcrumbs
+  # ---------------------------------------------------------------------------
+  breadcrumbs:
+    font_family: "General Sans"
+    font_size: "13px"
+    color:
+      light: "#71717a"
+      dark: "#71717a"
+    separator: "/"
+    separator_color:
+      light: "#a1a1aa"
+      dark: "#52525b"
+    current:
+      color:
+        light: "#09090b"
+        dark: "#fafafa"
+      font_weight: 500
+
+  # ---------------------------------------------------------------------------
+  # Charts & Visualizations
+  # ---------------------------------------------------------------------------
+  charts:
+    bar:
+      width: "32px"
+      radius: "2px 2px 0 0"
+      primary_color: "#de8809"
+      benchmark_color: "#d4d4d8"  # zinc-300
+      gap: "8px"
+    legend:
+      gap: "16px"
+      dot_size: "8px"
+      dot_radius: "2px"
+      font_family: "Geist Mono"
+      font_size: "11px"
+      color:
+        light: "#71717a"
+        dark: "#a1a1aa"
+    sparkline:
+      stroke_width: "2px"
+      color: "#de8809"
+    container:
+      height: "200px"
+      display: "flex"
+      align_items: "flex-end"
+
+  # ---------------------------------------------------------------------------
+  # Progress Bar (with semantic states)
+  # ---------------------------------------------------------------------------
+  progress_bar:
+    height: "6px"
+    radius: "3px"
+    track:
+      light: "#e4e4e7"
+      dark: "#3f3f46"
+    states:
+      default:
+        fill: "#de8809"
+      under_allocation:
+        fill: "#16a34a"  # success green - under target
+      at_allocation:
+        fill: "#de8809"  # amber - at target
+      over_allocation:
+        fill: "#dc2626"  # error red - over target
+
+  # ---------------------------------------------------------------------------
+  # API Method Badges
+  # ---------------------------------------------------------------------------
+  api_badges:
+    description: "HTTP method badges for developer documentation"
+    padding: "4px 8px"
+    radius: "4px"
+    font_size: "10px"
+    font_weight: 700
+    font_family: "Geist Mono"
+    text_transform: "uppercase"
+    methods:
+      get:
+        light:
+          background: "rgba(34, 197, 94, 0.15)"
+          text_color: "#22c55e"
+        dark:
+          background: "rgba(34, 197, 94, 0.2)"
+          text_color: "#4ade80"
+      post:
+        light:
+          background: "rgba(37, 99, 235, 0.15)"
+          text_color: "#3b82f6"
+        dark:
+          background: "rgba(37, 99, 235, 0.2)"
+          text_color: "#60a5fa"
+      put:
+        light:
+          background: "rgba(234, 179, 8, 0.15)"
+          text_color: "#eab308"
+        dark:
+          background: "rgba(234, 179, 8, 0.2)"
+          text_color: "#facc15"
+      delete:
+        light:
+          background: "rgba(239, 68, 68, 0.15)"
+          text_color: "#ef4444"
+        dark:
+          background: "rgba(239, 68, 68, 0.2)"
+          text_color: "#f87171"
+
+  # ---------------------------------------------------------------------------
+  # Selection Card (checkbox/preference cards)
+  # ---------------------------------------------------------------------------
+  selection_card:
+    padding: "16px"
+    radius: "8px"
+    cursor: "pointer"
+    inactive:
+      light:
+        background: "#fafafa"
+        border: "1px solid #e4e4e7"
+      dark:
+        background: "#18181b"
+        border: "1px solid #27272a"
+    selected:
+      light:
+        background: "rgba(222, 136, 9, 0.08)"
+        border: "1px solid #de8809"
+      dark:
+        background: "rgba(222, 136, 9, 0.12)"
+        border: "1px solid #de8809"
+    checkbox:
+      size: "18px"
+      radius: "4px"
+      checked_bg: "#de8809"
+      checked_icon: "check"
+      icon_color: "#ffffff"
+
+  # ---------------------------------------------------------------------------
+  # Stat / KPI Box
+  # ---------------------------------------------------------------------------
+  stat_box:
+    padding: "16px"
+    radius: "8px"
+    light:
+      background: "#fafafa"
+    dark:
+      background: "#18181b"
+    value:
+      font_family: "Geist Mono"
+      font_size: "24px"
+      font_weight: 600
+      color:
+        light: "#09090b"
+        dark: "#fafafa"
+    label:
+      font_family: "Geist Mono"
+      font_size: "11px"
+      text_transform: "uppercase"
+      color:
+        light: "#71717a"
+        dark: "#71717a"
+      margin_top: "4px"
+
+  # ---------------------------------------------------------------------------
+  # Code Block
+  # ---------------------------------------------------------------------------
+  code_block:
+    background: "#18181b"  # zinc-900 (same in both modes)
+    radius: "8px"
+    padding: "16px"
+    font_family: "Geist Mono"
+    font_size: "12px"
+    line_height: 1.6
+    text_color: "#e4e4e7"
+    syntax:
+      keyword: "#f472b6"   # pink
+      string: "#a5f3fc"    # cyan
+      comment: "#52525b"   # zinc-600
+      function: "#fbbf24"  # amber
+      number: "#a78bfa"    # violet
+    scrollbar:
+      track: "#27272a"
+      thumb: "#3f3f46"
+
+  # ---------------------------------------------------------------------------
+  # LIVE Indicator
+  # ---------------------------------------------------------------------------
+  live_indicator:
+    dot:
+      size: "6px"
+      color: "#22c55e"
+      glow: "0 0 8px rgba(34, 197, 94, 0.5)"
+    text:
+      font_family: "Geist Mono"
+      font_size: "10px"
+      font_weight: 500
+      color: "#22c55e"
+      letter_spacing: "0.05em"
+    animation:
+      name: "pulse"
+      duration: "2s"
+      iteration: "infinite"
+    pages_allowed:
+      - "02-news-feed.html"  # Only page with real-time content
+
+  # ---------------------------------------------------------------------------
+  # Entity Toggle (GP/LP/Fund/People tabs)
+  # ---------------------------------------------------------------------------
+  entity_toggle:
+    description: "Reuses tabs component styling but for entity type switching"
+    reference: "components.tabs"
+    container:
+      light:
+        background: "#f4f4f5"
+      dark:
+        background: "#18181b"
+      padding: "4px"
+      radius: "8px"
+      gap: "4px"
+    button:
+      padding: "8px 16px"
+      radius: "6px"
+      font_family: "General Sans"
+      font_size: "13px"
+      font_weight: 500
+    active:
+      light:
+        background: "#ffffff"
+        color: "#09090b"
+        shadow: "0 1px 2px rgba(0,0,0,0.05)"
+      dark:
+        background: "#27272a"
+        color: "#ffffff"
+    inactive:
+      light:
+        color: "#71717a"
+      dark:
+        color: "#a1a1aa"
+
+# =============================================================================
+# CSS CUSTOM PROPERTIES (for easy implementation)
+# =============================================================================
+css_variables:
+  colors: |
+    --color-amber: #de8809;
+    --color-black: #09090b;
+    --color-white: #ffffff;
+    --color-zinc-50: #fafafa;
+    --color-zinc-100: #f4f4f5;
+    --color-zinc-200: #e4e4e7;
+    --color-zinc-400: #a1a1aa;
+    --color-zinc-500: #71717a;
+    --color-zinc-600: #52525b;
+    --color-zinc-700: #3f3f46;
+    --color-zinc-800: #27272a;
+    --color-zinc-900: #18181b;
+    --color-blue: #2563eb;
+    --color-blue-light: #60a5fa;
+    --color-success: #16a34a;
+    --color-success-light: #4ade80;
+    --color-warning: #ca8a04;
+    --color-warning-light: #facc15;
+    --color-error: #dc2626;
+    --color-error-light: #f87171;
+
+  typography: |
+    --font-display: 'Plus Jakarta Sans', sans-serif;
+    --font-heading: 'Satoshi', sans-serif;
+    --font-body: 'General Sans', sans-serif;
+    --font-mono: 'Geist Mono', monospace;
+
+  spacing: |
+    --space-xs: 4px;
+    --space-sm: 8px;
+    --space-md: 12px;
+    --space-lg: 16px;
+    --space-xl: 20px;
+    --space-2xl: 24px;
+    --space-3xl: 32px;
+    --space-4xl: 48px;
+
+  radius: |
+    --radius-sm: 4px;
+    --radius-md: 6px;
+    --radius-lg: 8px;
+    --radius-xl: 12px;
+
+  shadows: |
+    --shadow-card-light: 0 1px 3px rgba(0,0,0,0.1);
+    --shadow-card-dark: 0 2px 8px rgba(0,0,0,0.3);
+    --shadow-tooltip: 0 4px 12px rgba(0,0,0,0.15);

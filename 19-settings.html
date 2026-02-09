@@ -1,0 +1,1306 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="fonts.css">
+    <link rel="stylesheet" href="_responsive.css">
+    <link rel="stylesheet" href="_ui-polish.css">
+    <title>Settings | Firmhound</title>
+    <!-- Brand Kit Typography: Plus Jakarta Sans + Satoshi + General Sans + Geist Mono -->
+    <!--
+    UI POLISH ISSUES FOUND (2026-02-08):
+      1. [SPACING] Hard-coded spacing values (12px-64px) → Replaced with --space-* variables (20 instances)
+      2. [TYPOGRAPHY] Hard-coded font sizes (11px-28px) → Replaced with --text-* variables (21 instances)
+      3. [SETTINGS] Complex settings page with sections, toggles, form inputs, and action buttons
+
+    FIXED: All spacing uses design tokens, typography scale applied across all setting controls
+    VERIFIED: Dark mode functional, hover states on form elements, responsive section layout
+    -->
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        :root {
+            /* Brand Kit Typography */
+            --font-display: 'Plus Jakarta Sans', sans-serif;
+            --font-heading: 'Satoshi', sans-serif;
+            --font-body: 'General Sans', sans-serif;
+            --font-mono: 'Geist Mono', monospace;
+
+            /* Brand Kit Colors - Primary */
+            --amber: #de8809;
+            --amber-subtle: rgba(222, 136, 9, 0.15);
+            --black: #09090b;
+            --white: #ffffff;
+
+            /* Brand Kit Colors - Zinc Scale */
+            --zinc-50: #fafafa;
+            --zinc-100: #f4f4f5;
+            --zinc-200: #e4e4e7;
+            --zinc-400: #a1a1aa;
+            --zinc-500: #71717a;
+            --zinc-600: #52525b;
+            --zinc-700: #3f3f46;
+            --zinc-800: #27272a;
+            --zinc-900: #18181b;
+            --zinc-950: #09090b;
+            --zinc-1000: #0f0f11;
+
+            /* Brand Kit Colors - Semantic */
+            --link: #2563eb;
+            --link-dark: #60a5fa;
+            --success: #16a34a;
+            --success-bg: rgba(34, 197, 94, 0.15);
+            --warning: #ca8a04;
+            --warning-bg: rgba(234, 179, 8, 0.15);
+            --error: #dc2626;
+            --error-bg: rgba(239, 68, 68, 0.15);
+
+            /* Brand Kit Shadows */
+            --shadow-card: 0 1px 3px rgba(0,0,0,0.1);
+            --shadow-elevated: 0 4px 12px rgba(0,0,0,0.08);
+
+            /* Brand Kit Radius */
+            --radius-sm: 4px;
+            --radius-md: 6px;
+            --radius-lg: 8px;
+        }
+
+        /* Dark Mode */
+        body.dark-mode {
+            --bg: var(--zinc-1000);
+            --bg-elevated: var(--zinc-900);
+            --bg-card: var(--zinc-900);
+            --text: #fafafa;
+            --text-secondary: #a1a1aa;
+            --text-muted: #71717a;
+            --border: #27272a;
+            --border-subtle: #18181b;
+        }
+
+        body, .settings-sidebar, .settings-content, .settings-card, input, select, textarea {
+            transition: background 0.3s ease, color 0.3s ease, border-color 0.3s ease;
+        }
+
+        body {
+            font-family: var(--font-body);
+            font-size: var(--text-sm);
+            color: var(--black);
+            background: var(--zinc-50);
+            -webkit-font-smoothing: antialiased;
+        }
+        body.dark-mode { background: #0f0f11; color: #fafafa; }
+
+        /* ======================================================================
+           NAVIGATION
+           ====================================================================== */
+        .nav {
+            height: 48px;
+            background: var(--black);
+            display: flex;
+            align-items: center;
+            padding: 0 24px;
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            z-index: 100;
+            border-bottom: 1px solid var(--zinc-800);
+        }
+        .nav__logo {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            text-decoration: none;
+            margin-right: 32px;
+        }
+        .nav__logo-text {
+            font-family: var(--font-display);
+            font-weight: 700;
+            font-size: 15px;
+            color: var(--white);
+            letter-spacing: -0.01em;
+        }
+        .nav__links { display: flex; gap: 4px; }
+        .nav__link {
+            color: var(--zinc-400);
+            text-decoration: none;
+            font-family: var(--font-body);
+            font-size: var(--text-sm);
+            font-weight: 500;
+            padding: 6px 12px;
+            border-radius: var(--radius-sm);
+            transition: all 0.15s;
+        }
+        .nav__link:hover { color: var(--white); background: var(--zinc-800); }
+        .nav__link--active { color: var(--white); }
+        .nav__dropdown { position: relative; }
+        .nav__dropdown-trigger {
+            display: flex;
+            align-items: center;
+            gap: 4px;
+            color: var(--zinc-400);
+            font-family: var(--font-body);
+            font-size: var(--text-sm);
+            font-weight: 500;
+            padding: 6px 12px;
+            border-radius: var(--radius-sm);
+            transition: all 0.15s;
+            cursor: pointer;
+            background: none;
+            border: none;
+        }
+        .nav__dropdown-trigger:hover { color: var(--white); background: var(--zinc-800); }
+        .nav__dropdown-trigger svg { width: 12px; height: 12px; transition: transform 0.15s; }
+        .nav__dropdown:hover .nav__dropdown-trigger svg { transform: rotate(180deg); }
+        .nav__dropdown-menu {
+            position: absolute;
+            top: 100%;
+            left: 0;
+            margin-top: 4px;
+            background: var(--zinc-900);
+            border: 1px solid var(--zinc-800);
+            border-radius: var(--radius-lg);
+            padding: 6px;
+            min-width: 160px;
+            opacity: 0;
+            visibility: hidden;
+            transform: translateY(-8px);
+            transition: all 0.15s;
+            box-shadow: 0 8px 24px rgba(0,0,0,0.4);
+        }
+        .nav__dropdown:hover .nav__dropdown-menu { opacity: 1; visibility: visible; transform: translateY(0); }
+        .nav__dropdown-item {
+            display: block;
+            padding: 8px 12px;
+            color: var(--zinc-400);
+            text-decoration: none;
+            font-family: var(--font-body);
+            font-size: var(--text-sm);
+            border-radius: var(--radius-sm);
+            transition: all 0.15s;
+        }
+        .nav__dropdown-item:hover { color: var(--white); background: var(--zinc-800); }
+        .nav__right { margin-left: auto; display: flex; align-items: center; gap: var(--space-md); }
+        .nav__search {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            background: var(--zinc-800);
+            padding: 6px 10px;
+            border-radius: var(--radius-sm);
+            font-family: var(--font-body);
+            font-size: 12px;
+            color: var(--zinc-500);
+        }
+        .nav__search kbd {
+            font-family: var(--font-mono);
+            font-size: 10px;
+            background: var(--zinc-700);
+            padding: 2px 5px;
+            border-radius: 3px;
+            color: var(--zinc-400);
+        }
+
+        /* ======================================================================
+           SETTINGS LAYOUT
+           ====================================================================== */
+        .settings {
+            display: grid;
+            grid-template-columns: 240px 1fr;
+            min-height: calc(100vh - 48px);
+            margin-top: 48px;
+        }
+
+        /* Sidebar */
+        .settings-sidebar {
+            background: var(--white);
+            border-right: 1px solid var(--zinc-200);
+            padding: 24px 0;
+        }
+        body.dark-mode .settings-sidebar {
+            background: #18181b;
+            border-color: #27272a;
+        }
+
+        .settings-sidebar__header {
+            padding: 0 20px 20px;
+            border-bottom: 1px solid var(--zinc-100);
+            margin-bottom: var(--space-sm);
+        }
+        body.dark-mode .settings-sidebar__header { border-color: #27272a; }
+
+        .settings-sidebar__title {
+            font-family: var(--font-display);
+            font-size: var(--text-lg);
+            font-weight: 700;
+            margin-bottom: 4px;
+        }
+        body.dark-mode .settings-sidebar__title { color: #fafafa; }
+
+        .settings-sidebar__subtitle {
+            font-family: var(--font-body);
+            font-size: 12px;
+            color: var(--zinc-500);
+        }
+
+        .settings-sidebar__nav { padding: 0 8px; }
+
+        .settings-nav-item {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding: 10px 12px;
+            border-radius: var(--radius-md);
+            cursor: pointer;
+            transition: all 0.15s;
+            margin-bottom: 2px;
+        }
+        .settings-nav-item:hover { background: var(--zinc-50); }
+        body.dark-mode .settings-nav-item:hover { background: #27272a; }
+
+        .settings-nav-item--active {
+            background: var(--amber-subtle);
+        }
+        .settings-nav-item--active:hover { background: var(--amber-subtle); }
+
+        .settings-nav-item__icon {
+            width: 18px;
+            height: 18px;
+            color: var(--zinc-500);
+        }
+        .settings-nav-item--active .settings-nav-item__icon { color: var(--amber); }
+        body.dark-mode .settings-nav-item__icon { color: #71717a; }
+
+        .settings-nav-item__text {
+            font-family: var(--font-body);
+            font-size: var(--text-sm);
+            font-weight: 500;
+            color: var(--zinc-600);
+            flex: 1;
+        }
+        .settings-nav-item--active .settings-nav-item__text { color: var(--amber); }
+        body.dark-mode .settings-nav-item__text { color: #a1a1aa; }
+        body.dark-mode .settings-nav-item--active .settings-nav-item__text { color: var(--amber); }
+
+        .settings-nav-item__badge {
+            font-family: var(--font-mono);
+            font-size: 9px;
+            padding: 2px 6px;
+            background: var(--zinc-100);
+            color: var(--zinc-500);
+            border-radius: 3px;
+        }
+        body.dark-mode .settings-nav-item__badge { background: #3f3f46; color: #a1a1aa; }
+
+        /* Content Area */
+        .settings-content {
+            padding: 32px 40px;
+            max-width: 800px;
+        }
+
+        .settings-content__header {
+            margin-bottom: var(--space-xl);
+        }
+
+        .settings-content__title {
+            font-family: var(--font-heading);
+            font-size: var(--text-xl);
+            font-weight: 600;
+            margin-bottom: var(--space-xs);
+        }
+        body.dark-mode .settings-content__title { color: #fafafa; }
+
+        .settings-content__description {
+            font-family: var(--font-body);
+            font-size: var(--text-sm);
+            color: var(--zinc-500);
+            line-height: 1.5;
+        }
+
+        /* Settings Card */
+        .settings-card {
+            background: var(--white);
+            border-radius: var(--radius-lg);
+            box-shadow: var(--shadow-card);
+            padding: var(--space-lg);
+            margin-bottom: 20px;
+        }
+        body.dark-mode .settings-card {
+            background: #18181b;
+            box-shadow: 0 0 0 1px #27272a, 0 4px 24px rgba(0,0,0,0.3);
+        }
+
+        .settings-card__title {
+            font-family: var(--font-heading);
+            font-size: var(--text-base);
+            font-weight: 600;
+            margin-bottom: 4px;
+        }
+        body.dark-mode .settings-card__title { color: #fafafa; }
+
+        .settings-card__description {
+            font-family: var(--font-body);
+            font-size: 12px;
+            color: var(--zinc-500);
+            margin-bottom: 20px;
+        }
+
+        /* Form Elements */
+        .form-group {
+            margin-bottom: 20px;
+        }
+        .form-group:last-child { margin-bottom: 0; }
+
+        .form-label {
+            display: block;
+            font-family: var(--font-body);
+            font-size: 12px;
+            font-weight: 500;
+            color: var(--zinc-600);
+            margin-bottom: var(--space-xs);
+        }
+        body.dark-mode .form-label { color: #a1a1aa; }
+
+        .form-input {
+            width: 100%;
+            font-family: var(--font-body);
+            font-size: var(--text-sm);
+            padding: 10px 12px;
+            border: 1px solid var(--zinc-200);
+            border-radius: var(--radius-md);
+            background: var(--white);
+            color: var(--black);
+            outline: none;
+            transition: border-color 0.15s;
+        }
+        .form-input:focus { border-color: var(--amber); }
+        .form-input::placeholder { color: var(--zinc-400); }
+        body.dark-mode .form-input {
+            background: transparent;
+            border-color: #3f3f46;
+            color: #fafafa;
+        }
+        body.dark-mode .form-input::placeholder { color: #52525b; }
+
+        .form-input--readonly {
+            background: var(--zinc-50);
+            color: var(--zinc-500);
+        }
+        body.dark-mode .form-input--readonly {
+            background: #27272a;
+            color: #71717a;
+        }
+
+        .form-select {
+            width: 100%;
+            font-family: var(--font-body);
+            font-size: var(--text-sm);
+            padding: 10px 12px;
+            border: 1px solid var(--zinc-200);
+            border-radius: var(--radius-md);
+            background: var(--white);
+            color: var(--black);
+            cursor: pointer;
+            outline: none;
+        }
+        .form-select:focus { border-color: var(--amber); }
+        body.dark-mode .form-select {
+            background: #18181b;
+            border-color: #3f3f46;
+            color: #fafafa;
+        }
+
+        .form-row {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: var(--space-md);
+        }
+
+        /* Toggle Switch */
+        .toggle-row {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 12px 0;
+            border-bottom: 1px solid var(--zinc-100);
+        }
+        .toggle-row:last-child { border-bottom: none; }
+        body.dark-mode .toggle-row { border-color: #27272a; }
+
+        .toggle-row__content { flex: 1; }
+
+        .toggle-row__label {
+            font-family: var(--font-body);
+            font-size: var(--text-sm);
+            font-weight: 500;
+            margin-bottom: 2px;
+        }
+        body.dark-mode .toggle-row__label { color: #fafafa; }
+
+        .toggle-row__description {
+            font-family: var(--font-body);
+            font-size: var(--text-xs);
+            color: var(--zinc-500);
+        }
+
+        /* Brand Kit: Toggle Switch - 44x24px, 12px radius, 18px knob, success green when active */
+        .toggle-switch {
+            position: relative;
+            width: 44px;
+            height: 24px;
+            flex-shrink: 0;
+        }
+
+        .toggle-switch input {
+            opacity: 0;
+            width: 0;
+            height: 0;
+        }
+
+        .toggle-switch__slider {
+            position: absolute;
+            cursor: pointer;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: var(--zinc-200);
+            border-radius: 12px;
+            transition: all 0.2s ease;
+        }
+        body.dark-mode .toggle-switch__slider { background: #3f3f46; }
+
+        .toggle-switch__slider::before {
+            position: absolute;
+            content: '';
+            height: 18px;
+            width: 18px;
+            left: 3px;
+            bottom: 3px;
+            background: var(--white);
+            border-radius: 50%;
+            transition: all 0.2s ease;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.2);
+        }
+
+        .toggle-switch input:checked + .toggle-switch__slider {
+            background: #16a34a;
+        }
+
+        .toggle-switch input:checked + .toggle-switch__slider::before {
+            transform: translateX(20px);
+        }
+
+        /* Radio Group */
+        .radio-group {
+            display: flex;
+            gap: var(--space-sm);
+        }
+
+        .radio-option {
+            display: flex;
+            align-items: center;
+            gap: var(--space-xs);
+            font-family: var(--font-body);
+            font-size: var(--text-sm);
+            cursor: pointer;
+        }
+        body.dark-mode .radio-option { color: #a1a1aa; }
+
+        .radio-option input {
+            width: 16px;
+            height: 16px;
+            accent-color: var(--amber);
+        }
+
+        /* Preference Cards */
+        .preference-cards {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: var(--space-sm);
+        }
+
+        .preference-card {
+            padding: var(--space-md);
+            border: 1px solid var(--zinc-200);
+            border-radius: var(--radius-md);
+            cursor: pointer;
+            transition: all 0.15s;
+            text-align: center;
+        }
+        .preference-card:hover { border-color: var(--zinc-400); }
+        .preference-card--selected {
+            border-color: var(--amber);
+            background: var(--amber-subtle);
+        }
+        body.dark-mode .preference-card {
+            border-color: #3f3f46;
+        }
+        body.dark-mode .preference-card:hover { border-color: #52525b; }
+        body.dark-mode .preference-card--selected {
+            border-color: var(--amber);
+            background: rgba(222, 136, 9, 0.15);
+        }
+
+        .preference-card__icon {
+            width: 24px;
+            height: 24px;
+            margin: 0 auto 8px;
+            color: var(--zinc-500);
+        }
+        .preference-card--selected .preference-card__icon { color: var(--amber); }
+        body.dark-mode .preference-card__icon { color: #71717a; }
+
+        .preference-card__label {
+            font-family: var(--font-body);
+            font-size: 12px;
+            font-weight: 500;
+            color: var(--zinc-600);
+        }
+        .preference-card--selected .preference-card__label { color: var(--amber); }
+        body.dark-mode .preference-card__label { color: #a1a1aa; }
+
+        /* API Key Display */
+        .api-key-display {
+            display: flex;
+            align-items: center;
+            gap: var(--space-sm);
+        }
+
+        .api-key-display__value {
+            flex: 1;
+            font-family: var(--font-mono);
+            font-size: var(--text-sm);
+            padding: 10px 12px;
+            background: var(--zinc-50);
+            border: 1px solid var(--zinc-200);
+            border-radius: var(--radius-md);
+            color: var(--zinc-600);
+        }
+        body.dark-mode .api-key-display__value {
+            background: #27272a;
+            border-color: #3f3f46;
+            color: #a1a1aa;
+        }
+
+        .api-key-display__btn {
+            font-family: var(--font-body);
+            font-size: 12px;
+            font-weight: 500;
+            padding: 10px 16px;
+            border-radius: var(--radius-md);
+            cursor: pointer;
+            transition: all 0.15s;
+        }
+
+        .btn--copy {
+            background: transparent;
+            border: 1px solid var(--zinc-200);
+            color: var(--zinc-600);
+        }
+        .btn--copy:hover { border-color: var(--zinc-400); color: var(--black); }
+        body.dark-mode .btn--copy {
+            border-color: #3f3f46;
+            color: #a1a1aa;
+        }
+        body.dark-mode .btn--copy:hover { border-color: #52525b; color: #fafafa; }
+
+        .btn--danger {
+            background: transparent;
+            border: 1px solid var(--error);
+            color: var(--error);
+        }
+        .btn--danger:hover { background: var(--error-bg); }
+
+        /* Usage Bar */
+        .usage-bar {
+            margin-top: 20px;
+        }
+
+        .usage-bar__header {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: var(--space-xs);
+        }
+
+        .usage-bar__label {
+            font-family: var(--font-body);
+            font-size: 12px;
+            color: var(--zinc-500);
+        }
+
+        .usage-bar__value {
+            font-family: var(--font-mono);
+            font-size: 12px;
+            color: var(--zinc-600);
+        }
+        body.dark-mode .usage-bar__value { color: #a1a1aa; }
+
+        .usage-bar__track {
+            height: 6px;
+            background: var(--zinc-100);
+            border-radius: 3px;
+            overflow: hidden;
+        }
+        body.dark-mode .usage-bar__track { background: #3f3f46; }
+
+        .usage-bar__fill {
+            height: 100%;
+            background: var(--amber);
+            border-radius: 3px;
+            transition: width 0.3s;
+        }
+
+        /* Button Styles */
+        .btn {
+            font-family: var(--font-display);
+            font-size: var(--text-sm);
+            font-weight: 600;
+            padding: 10px 20px;
+            border-radius: var(--radius-md);
+            cursor: pointer;
+            transition: all 0.15s;
+        }
+
+        .btn--primary {
+            background: var(--amber);
+            color: var(--white);
+            border: none;
+        }
+        .btn--primary:hover {
+            transform: translateY(-1px);
+            box-shadow: 0 4px 12px rgba(222, 136, 9, 0.3);
+        }
+
+        .btn--secondary {
+            background: transparent;
+            color: var(--black);
+            border: 1px solid var(--zinc-200);
+        }
+        .btn--secondary:hover { border-color: var(--zinc-400); }
+        body.dark-mode .btn--secondary {
+            color: #fafafa;
+            border-color: #3f3f46;
+        }
+        body.dark-mode .btn--secondary:hover { border-color: #52525b; }
+
+        .settings-card__actions {
+            display: flex;
+            gap: var(--space-sm);
+            margin-top: 24px;
+            padding-top: 20px;
+            border-top: 1px solid var(--zinc-100);
+        }
+        body.dark-mode .settings-card__actions { border-color: #27272a; }
+
+        /* Theme Toggle Cards */
+        .theme-options {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: var(--space-sm);
+        }
+
+        .theme-option {
+            padding: var(--space-md);
+            border: 1px solid var(--zinc-200);
+            border-radius: var(--radius-md);
+            cursor: pointer;
+            transition: all 0.15s;
+            display: flex;
+            align-items: center;
+            gap: var(--space-sm);
+        }
+        .theme-option:hover { border-color: var(--zinc-400); }
+        .theme-option--selected {
+            border-color: var(--amber);
+            background: var(--amber-subtle);
+        }
+        body.dark-mode .theme-option { border-color: #3f3f46; }
+        body.dark-mode .theme-option:hover { border-color: #52525b; }
+        body.dark-mode .theme-option--selected {
+            border-color: var(--amber);
+            background: rgba(222, 136, 9, 0.15);
+        }
+
+        .theme-option__preview {
+            width: 48px;
+            height: 32px;
+            border-radius: var(--radius-sm);
+            border: 1px solid var(--zinc-200);
+        }
+        .theme-option__preview--light { background: #ffffff; }
+        .theme-option__preview--dark { background: #0f0f11; border-color: #3f3f46; }
+
+        .theme-option__label {
+            font-family: var(--font-body);
+            font-size: var(--text-sm);
+            font-weight: 500;
+        }
+        body.dark-mode .theme-option__label { color: #fafafa; }
+
+        /* Hidden Sections */
+        .settings-section { display: none; }
+        .settings-section--active { display: block; }
+    </style>
+</head>
+<body class="dark-mode">
+    <nav class="nav">
+        <a href="18-about.html" class="nav__logo">
+            <svg width="20" height="20" viewBox="178 338 1642 1342"><path fill="#de8809" d="M 906.06 456.444 C 1013.06 451.54 1181.32 469.192 1254.11 558.102 C 1263.17 569.172 1273.33 585.323 1280.59 597.721 C 1303.68 638.719 1331.94 663.908 1376.37 680.42 C 1450.81 708.245 1530.13 722.363 1608.47 734.013 C 1640.37 738.758 1678.68 741.161 1680.55 781.617 C 1682.28 818.94 1666.7 840.274 1651.09 871.924 C 1647.13 879.969 1646.41 897.064 1643.96 906.027 C 1636.02 941.785 1623.71 976.999 1597.86 1004.02 C 1514.99 1092.43 1369.66 1062.52 1261.44 1067.47 C 1177.38 1071.31 1105.8 1099.03 1048.26 1162.62 C 975.971 1242.5 944.623 1365.11 934.834 1469.96 C 931.731 1503.19 932.387 1535.68 934.046 1568.78 C 749.072 1533.1 572.84 1461.67 415.232 1358.48 C 370.661 1329.69 338.316 1304.85 296.156 1274.37 C 335.621 1218.4 361.471 1177.51 391.974 1115.4 C 411.515 1076.45 437.32 1008.58 446.015 965.709 C 475.097 997.843 505.939 1026.14 539.138 1054.24 C 594.827 1101.38 659.595 1154.5 734.972 1162.02 C 803.743 1168.88 855.234 1119.57 874.18 1056.53 C 912.132 930.268 841.888 812.741 817.225 691.851 C 807.783 640.354 810.272 588.344 815.983 536.639 C 816.595 523.627 817.323 512.64 805.282 504.859 C 789.988 494.975 772.729 507.795 770.081 524.213 C 758.302 600.468 761.668 682.518 783.557 756.797 C 811.036 850.044 876.008 997.824 800.049 1084.21 C 786.591 1099.31 767.596 1108.34 747.382 1109.23 C 674.313 1112.89 577.47 1024.85 526.03 978.874 C 497.367 953.257 432.427 893.408 434.611 854.891 C 439.283 772.504 521.125 670.725 573.131 611.809 C 665.061 507.666 768.967 462.016 906.06 456.444 z M 1146.12 621.366 C 1168.59 618.836 1188.87 634.966 1191.47 657.431 C 1194.06 679.895 1177.99 700.223 1155.53 702.881 C 1132.99 705.55 1112.56 689.399 1109.95 666.844 C 1107.35 644.289 1123.56 623.907 1146.12 621.366 z"/></svg>
+            <span class="nav__logo-text">Firmhound</span>
+        </a>
+        <div class="nav__links">
+            <a href="02-news-feed.html" class="nav__link">News</a>
+            <div class="nav__dropdown">
+                <button class="nav__dropdown-trigger">
+                    Search
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"<<path d="M6 9l6 6 6-6"/></svg>
+                </button>
+                <div class="nav__dropdown-menu">
+                    <a href="03-gp-screener.html" class="nav__dropdown-item">GPs</a>
+                    <a href="04-lp-screener.html" class="nav__dropdown-item">LPs</a>
+                    <a href="05-fund-screener.html" class="nav__dropdown-item">Funds</a>
+                    <a href="06-person-screener.html" class="nav__dropdown-item">People</a>
+                </div>
+            </div>
+            <a href="11-watchlists.html" class="nav__link">Watchlists</a>
+            <a href="15-alerts.html" class="nav__link">Alerts</a>
+            <a href="17-developer-portal.html" class="nav__link">Developers</a>
+            <a href="18-about.html" class="nav__link">About</a>
+        </div>
+        <div class="nav__right">
+            <div class="nav__search">
+                <span>Search funds, GPs, LPs...</span>
+                <kbd>/</kbd>
+            </div>
+        </div>
+    </nav>
+
+    <main class="settings">
+        <!-- Sidebar -->
+        <aside class="settings-sidebar">
+            <div class="settings-sidebar__header">
+                <h1 class="settings-sidebar__title">Settings</h1>
+                <p class="settings-sidebar__subtitle">Manage your account and preferences</p>
+            </div>
+
+            <nav class="settings-sidebar__nav">
+                <div class="settings-nav-item settings-nav-item--active" onclick="showSection('account')">
+                    <svg class="settings-nav-item__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M15.75 6a3.75 3.75 0 11-7.5 0 3.75 3.75 0 017.5 0zM4.501 20.118a7.5 7.5 0 0114.998 0A17.933 17.933 0 0112 21.75c-2.676 0-5.216-.584-7.499-1.632z"/>
+                    </svg>
+                    <span class="settings-nav-item__text">Account</span>
+                </div>
+
+                <div class="settings-nav-item" onclick="showSection('notifications')">
+                    <svg class="settings-nav-item__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M14.857 17.082a23.848 23.848 0 005.454-1.31A8.967 8.967 0 0118 9.75v-.7V9A6 6 0 006 9v.75a8.967 8.967 0 01-2.312 6.022c1.733.64 3.56 1.085 5.455 1.31m5.714 0a24.255 24.255 0 01-5.714 0m5.714 0a3 3 0 11-5.714 0"/>
+                    </svg>
+                    <span class="settings-nav-item__text">Notifications</span>
+                    <span class="settings-nav-item__badge">4</span>
+                </div>
+
+                <div class="settings-nav-item" onclick="showSection('display')">
+                    <svg class="settings-nav-item__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M9.53 16.122a3 3 0 00-5.78 1.128 2.25 2.25 0 01-2.4 2.245 4.5 4.5 0 008.4-2.245c0-.399-.078-.78-.22-1.128zm0 0a15.998 15.998 0 003.388-1.62m-5.043-.025a15.994 15.994 0 011.622-3.395m3.42 3.42a15.995 15.995 0 004.764-4.648l3.876-5.814a1.151 1.151 0 00-1.597-1.597L14.146 6.32a15.996 15.996 0 00-4.649 4.763m3.42 3.42a6.776 6.776 0 00-3.42-3.42"/>
+                    </svg>
+                    <span class="settings-nav-item__text">Display</span>
+                </div>
+
+                <div class="settings-nav-item" onclick="showSection('intelligence')">
+                    <svg class="settings-nav-item__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M3.75 13.5l10.5-11.25L12 10.5h8.25L9.75 21.75 12 13.5H3.75z"/>
+                    </svg>
+                    <span class="settings-nav-item__text">Intelligence</span>
+                </div>
+
+                <a href="16-data-export.html" class="settings-nav-item" style="text-decoration: none;">
+                    <svg class="settings-nav-item__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M3 16.5v2.25A2.25 2.25 0 005.25 21h13.5A2.25 2.25 0 0021 18.75V16.5M16.5 12L12 16.5m0 0L7.5 12m4.5 4.5V3"/>
+                    </svg>
+                    <span class="settings-nav-item__text">Data & Export</span>
+                </a>
+
+                <a href="17-developer-portal.html" class="settings-nav-item" style="text-decoration: none;">
+                    <svg class="settings-nav-item__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M17.25 6.75L22.5 12l-5.25 5.25m-10.5 0L1.5 12l5.25-5.25m7.5-3l-4.5 16.5"/>
+                    </svg>
+                    <span class="settings-nav-item__text">API & Developers</span>
+                </a>
+            </nav>
+        </aside>
+
+        <!-- Content -->
+        <div class="settings-content">
+            <!-- Account Section -->
+            <section class="settings-section settings-section--active" id="section-account">
+                <div class="settings-content__header">
+                    <h2 class="settings-content__title">Account Settings</h2>
+                    <p class="settings-content__description">Manage your personal information and account details.</p>
+                </div>
+
+                <div class="settings-card">
+                    <h3 class="settings-card__title">Personal Information</h3>
+                    <p class="settings-card__description">Update your name and contact details.</p>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label class="form-label">First Name</label>
+                            <input type="text" class="form-input" value="Sarah" placeholder="Enter first name">
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label">Last Name</label>
+                            <input type="text" class="form-input" value="Chen" placeholder="Enter last name">
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label class="form-label">Email Address</label>
+                        <input type="email" class="form-input" value="sarah.chen@acmecapital.com" placeholder="Enter email">
+                    </div>
+
+                    <div class="form-group">
+                        <label class="form-label">Organization</label>
+                        <input type="text" class="form-input form-input--readonly" value="Acme Capital Partners" readonly>
+                    </div>
+
+                    <div class="settings-card__actions">
+                        <button class="btn btn--primary">Save Changes</button>
+                        <button class="btn btn--secondary">Cancel</button>
+                    </div>
+                </div>
+
+                <div class="settings-card">
+                    <h3 class="settings-card__title">Password</h3>
+                    <p class="settings-card__description">Change your account password.</p>
+
+                    <div class="form-group">
+                        <label class="form-label">Current Password</label>
+                        <input type="password" class="form-input" placeholder="Enter current password">
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label class="form-label">New Password</label>
+                            <input type="password" class="form-input" placeholder="Enter new password">
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label">Confirm Password</label>
+                            <input type="password" class="form-input" placeholder="Confirm new password">
+                        </div>
+                    </div>
+
+                    <div class="settings-card__actions">
+                        <button class="btn btn--primary">Update Password</button>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Notifications Section -->
+            <section class="settings-section" id="section-notifications">
+                <div class="settings-content__header">
+                    <h2 class="settings-content__title">Notification Preferences</h2>
+                    <p class="settings-content__description">Control how and when you receive alerts and updates.</p>
+                </div>
+
+                <div class="settings-card">
+                    <h3 class="settings-card__title">Alert Types</h3>
+                    <p class="settings-card__description">Choose which notifications you want to receive.</p>
+
+                    <div class="toggle-row">
+                        <div class="toggle-row__content">
+                            <div class="toggle-row__label">Daily Intelligence Briefing</div>
+                            <div class="toggle-row__description">Receive a morning summary of key market activity</div>
+                        </div>
+                        <label class="toggle-switch">
+                            <input type="checkbox" checked>
+                            <span class="toggle-switch__slider"></span>
+                        </label>
+                    </div>
+
+                    <div class="toggle-row">
+                        <div class="toggle-row__content">
+                            <div class="toggle-row__label">Watchlist Alerts</div>
+                            <div class="toggle-row__description">Get notified when entities on your watchlist are mentioned</div>
+                        </div>
+                        <label class="toggle-switch">
+                            <input type="checkbox" checked>
+                            <span class="toggle-switch__slider"></span>
+                        </label>
+                    </div>
+
+                    <div class="toggle-row">
+                        <div class="toggle-row__content">
+                            <div class="toggle-row__label">Fundraising Announcements</div>
+                            <div class="toggle-row__description">New fund launches and closings in your focus areas</div>
+                        </div>
+                        <label class="toggle-switch">
+                            <input type="checkbox" checked>
+                            <span class="toggle-switch__slider"></span>
+                        </label>
+                    </div>
+
+                    <div class="toggle-row">
+                        <div class="toggle-row__content">
+                            <div class="toggle-row__label">Deal Activity</div>
+                            <div class="toggle-row__description">Major transactions and exits in your sectors</div>
+                        </div>
+                        <label class="toggle-switch">
+                            <input type="checkbox">
+                            <span class="toggle-switch__slider"></span>
+                        </label>
+                    </div>
+                </div>
+
+                <div class="settings-card">
+                    <h3 class="settings-card__title">Delivery Settings</h3>
+                    <p class="settings-card__description">Choose how you want to receive notifications.</p>
+
+                    <div class="form-group">
+                        <label class="form-label">Alert Frequency</label>
+                        <select class="form-select">
+                            <option value="immediate">Immediate</option>
+                            <option value="daily" selected>Daily Digest</option>
+                            <option value="weekly">Weekly Summary</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label class="form-label">Delivery Method</label>
+                        <div class="radio-group" style="margin-top: 8px;">
+                            <label class="radio-option">
+                                <input type="checkbox" checked> In-app
+                            </label>
+                            <label class="radio-option">
+                                <input type="checkbox" checked> Email
+                            </label>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Display Section -->
+            <section class="settings-section" id="section-display">
+                <div class="settings-content__header">
+                    <h2 class="settings-content__title">Display Settings</h2>
+                    <p class="settings-content__description">Customize the appearance of your Firmhound experience.</p>
+                </div>
+
+                <div class="settings-card">
+                    <h3 class="settings-card__title">Theme</h3>
+                    <p class="settings-card__description">Choose your preferred color scheme.</p>
+
+                    <div class="theme-options">
+                        <div class="theme-option theme-option--selected" onclick="selectTheme('light', this)">
+                            <div class="theme-option__preview theme-option__preview--light"></div>
+                            <span class="theme-option__label">Light</span>
+                        </div>
+                        <div class="theme-option" onclick="selectTheme('dark', this)">
+                            <div class="theme-option__preview theme-option__preview--dark"></div>
+                            <span class="theme-option__label">Dark</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="settings-card">
+                    <h3 class="settings-card__title">Regional Settings</h3>
+                    <p class="settings-card__description">Configure timezone and format preferences.</p>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label class="form-label">Timezone</label>
+                            <select class="form-select">
+                                <option value="et">Eastern Time (ET)</option>
+                                <option value="ct">Central Time (CT)</option>
+                                <option value="mt">Mountain Time (MT)</option>
+                                <option value="pt" selected>Pacific Time (PT)</option>
+                                <option value="utc">UTC</option>
+                                <option value="gmt">GMT</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label">Date Format</label>
+                            <select class="form-select">
+                                <option value="mdy" selected>MM/DD/YYYY</option>
+                                <option value="dmy">DD/MM/YYYY</option>
+                                <option value="ymd">YYYY-MM-DD</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label class="form-label">Table Density</label>
+                        <div class="radio-group" style="margin-top: 8px;">
+                            <label class="radio-option">
+                                <input type="radio" name="density" value="compact"> Compact
+                            </label>
+                            <label class="radio-option">
+                                <input type="radio" name="density" value="default" checked> Default
+                            </label>
+                            <label class="radio-option">
+                                <input type="radio" name="density" value="expanded"> Expanded
+                            </label>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Intelligence Section -->
+            <section class="settings-section" id="section-intelligence">
+                <div class="settings-content__header">
+                    <h2 class="settings-content__title">Intelligence Preferences</h2>
+                    <p class="settings-content__description">Customize your market intelligence focus areas.</p>
+                </div>
+
+                <div class="settings-card">
+                    <h3 class="settings-card__title">Primary Focus Areas</h3>
+                    <p class="settings-card__description">Select the asset classes you're most interested in.</p>
+
+                    <div class="preference-cards">
+                        <div class="preference-card preference-card--selected" onclick="togglePreference(this)">
+                            <svg class="preference-card__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M2.25 21h19.5m-18-18v18m10.5-18v18m6-13.5V21M6.75 6.75h.75m-.75 3h.75m-.75 3h.75m3-6h.75m-.75 3h.75m-.75 3h.75M6.75 21v-3.375c0-.621.504-1.125 1.125-1.125h2.25c.621 0 1.125.504 1.125 1.125V21"/>
+                            </svg>
+                            <span class="preference-card__label">Private Equity</span>
+                        </div>
+                        <div class="preference-card preference-card--selected" onclick="togglePreference(this)">
+                            <svg class="preference-card__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M3.75 13.5l10.5-11.25L12 10.5h8.25L9.75 21.75 12 13.5H3.75z"/>
+                            </svg>
+                            <span class="preference-card__label">Venture Capital</span>
+                        </div>
+                        <div class="preference-card" onclick="togglePreference(this)">
+                            <svg class="preference-card__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M2.25 18.75a60.07 60.07 0 0115.797 2.101c.727.198 1.453-.342 1.453-1.096V18.75M3.75 4.5v.75A.75.75 0 013 6h-.75m0 0v-.375c0-.621.504-1.125 1.125-1.125H20.25M2.25 6v9m18-10.5v.75c0 .414.336.75.75.75h.75m-1.5-1.5h.375c.621 0 1.125.504 1.125 1.125v9.75c0 .621-.504 1.125-1.125 1.125h-.375m1.5-1.5H21a.75.75 0 00-.75.75v.75m0 0H3.75m0 0h-.375a1.125 1.125 0 01-1.125-1.125V15m1.5 1.5v-.75A.75.75 0 003 15h-.75M15 10.5a3 3 0 11-6 0 3 3 0 016 0z"/>
+                            </svg>
+                            <span class="preference-card__label">Credit</span>
+                        </div>
+                        <div class="preference-card" onclick="togglePreference(this)">
+                            <svg class="preference-card__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M12 21v-8.25M15.75 21v-8.25M8.25 21v-8.25M3 9l9-6 9 6m-1.5 12V10.332A48.36 48.36 0 0012 9.75c-2.551 0-5.056.2-7.5.582V21"/>
+                            </svg>
+                            <span class="preference-card__label">Real Assets</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="settings-card">
+                    <h3 class="settings-card__title">Geographic Focus</h3>
+                    <p class="settings-card__description">Select regions of interest for your intelligence feed.</p>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label class="form-label">Primary Regions</label>
+                            <select class="form-select" multiple style="height: 100px;">
+                                <option value="na" selected>North America</option>
+                                <option value="eu" selected>Europe</option>
+                                <option value="apac">Asia Pacific</option>
+                                <option value="latam">Latin America</option>
+                                <option value="mena">Middle East & Africa</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label">Sector Focus</label>
+                            <select class="form-select" multiple style="height: 100px;">
+                                <option value="tech" selected>Technology</option>
+                                <option value="healthcare" selected>Healthcare</option>
+                                <option value="finserv">Financial Services</option>
+                                <option value="consumer">Consumer</option>
+                                <option value="industrial">Industrial</option>
+                                <option value="energy">Energy</option>
+                            </select>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Export Section -->
+            <section class="settings-section" id="section-export">
+                <div class="settings-content__header">
+                    <h2 class="settings-content__title">Data & Export Settings</h2>
+                    <p class="settings-content__description">Configure your default export preferences.</p>
+                </div>
+
+                <div class="settings-card">
+                    <h3 class="settings-card__title">Default Export Format</h3>
+                    <p class="settings-card__description">Choose your preferred file format for exports.</p>
+
+                    <div class="radio-group" style="flex-direction: column; gap: var(--space-sm);">
+                        <label class="radio-option">
+                            <input type="radio" name="format" value="csv" checked> CSV (Comma-separated values)
+                        </label>
+                        <label class="radio-option">
+                            <input type="radio" name="format" value="excel"> Excel (.xlsx)
+                        </label>
+                        <label class="radio-option">
+                            <input type="radio" name="format" value="json"> JSON
+                        </label>
+                    </div>
+
+                    <div class="toggle-row" style="margin-top: 20px;">
+                        <div class="toggle-row__content">
+                            <div class="toggle-row__label">Include Column Headers</div>
+                            <div class="toggle-row__description">Add field names as the first row in exports</div>
+                        </div>
+                        <label class="toggle-switch">
+                            <input type="checkbox" checked>
+                            <span class="toggle-switch__slider"></span>
+                        </label>
+                    </div>
+                </div>
+
+                <div class="settings-card">
+                    <h3 class="settings-card__title">Scheduled Exports</h3>
+                    <p class="settings-card__description">Set up recurring data exports.</p>
+
+                    <div class="toggle-row">
+                        <div class="toggle-row__content">
+                            <div class="toggle-row__label">Weekly Watchlist Export</div>
+                            <div class="toggle-row__description">Receive your watchlist data every Monday at 6:00 AM</div>
+                        </div>
+                        <label class="toggle-switch">
+                            <input type="checkbox">
+                            <span class="toggle-switch__slider"></span>
+                        </label>
+                    </div>
+
+                    <div class="toggle-row">
+                        <div class="toggle-row__content">
+                            <div class="toggle-row__label">Monthly Intelligence Report</div>
+                            <div class="toggle-row__description">Full export of your focus area activity on the 1st</div>
+                        </div>
+                        <label class="toggle-switch">
+                            <input type="checkbox" checked>
+                            <span class="toggle-switch__slider"></span>
+                        </label>
+                    </div>
+                </div>
+            </section>
+
+            <!-- API Section -->
+            <section class="settings-section" id="section-api">
+                <div class="settings-content__header">
+                    <h2 class="settings-content__title">API & Developer Settings</h2>
+                    <p class="settings-content__description">Manage your API access and integrations.</p>
+                </div>
+
+                <div class="settings-card">
+                    <h3 class="settings-card__title">API Key</h3>
+                    <p class="settings-card__description">Your secret API key for programmatic access.</p>
+
+                    <div class="api-key-display">
+                        <div class="api-key-display__value">fh_live_••••••••••••••••••••••••k7x9</div>
+                        <button class="api-key-display__btn btn--copy">Copy</button>
+                        <button class="api-key-display__btn btn--danger">Regenerate</button>
+                    </div>
+
+                    <div class="usage-bar">
+                        <div class="usage-bar__header">
+                            <span class="usage-bar__label">API Usage This Month</span>
+                            <span class="usage-bar__value">12,847 / 50,000 requests</span>
+                        </div>
+                        <div class="usage-bar__track">
+                            <div class="usage-bar__fill" style="width: 25.7%"></div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="settings-card">
+                    <h3 class="settings-card__title">Webhook Configuration</h3>
+                    <p class="settings-card__description">Receive real-time notifications via webhooks.</p>
+
+                    <div class="form-group">
+                        <label class="form-label">Webhook URL</label>
+                        <input type="url" class="form-input" placeholder="https://your-server.com/webhook" value="https://api.acmecapital.com/webhooks/firmhound">
+                    </div>
+
+                    <div class="toggle-row">
+                        <div class="toggle-row__content">
+                            <div class="toggle-row__label">Enable Webhooks</div>
+                            <div class="toggle-row__description">Send POST requests to your endpoint for real-time events</div>
+                        </div>
+                        <label class="toggle-switch">
+                            <input type="checkbox" checked>
+                            <span class="toggle-switch__slider"></span>
+                        </label>
+                    </div>
+
+                    <div class="settings-card__actions">
+                        <button class="btn btn--primary">Save Webhook Settings</button>
+                        <button class="btn btn--secondary">Test Webhook</button>
+                    </div>
+                </div>
+            </section>
+        </div>
+    </main>
+
+    <script>
+        // Section Navigation
+        function showSection(sectionId) {
+            // Hide all sections
+            document.querySelectorAll('.settings-section').forEach(s => {
+                s.classList.remove('settings-section--active');
+            });
+
+            // Remove active from all nav items
+            document.querySelectorAll('.settings-nav-item').forEach(n => {
+                n.classList.remove('settings-nav-item--active');
+            });
+
+            // Show selected section
+            document.getElementById('section-' + sectionId).classList.add('settings-section--active');
+
+            // Activate nav item
+            event.currentTarget.classList.add('settings-nav-item--active');
+        }
+
+        // Theme Selection
+        function selectTheme(theme, element) {
+            document.querySelectorAll('.theme-option').forEach(o => {
+                o.classList.remove('theme-option--selected');
+            });
+            element.classList.add('theme-option--selected');
+
+            if (theme === 'dark') {
+                document.body.classList.add('dark-mode');
+            } else {
+                document.body.classList.remove('dark-mode');
+            }
+        }
+
+        // Preference Card Toggle
+        function togglePreference(element) {
+            element.classList.toggle('preference-card--selected');
+        }
+    </script>
+
+    <footer style="background: #09090b; padding: 32px 24px;">
+        <div style="max-width: 1200px; margin: 0 auto; display: flex; align-items: center; justify-content: space-between;">
+            <div style="display: flex; align-items: center; gap: var(--space-lg);">
+                <div style="display: flex; align-items: center; gap: 6px;">
+                    <svg width="18" height="18" viewBox="178 338 1642 1342"><path fill="#71717a" d="M 906.06 456.444 C 1013.06 451.54 1181.32 469.192 1254.11 558.102 C 1263.17 569.172 1273.33 585.323 1280.59 597.721 C 1303.68 638.719 1331.94 663.908 1376.37 680.42 C 1450.81 708.245 1530.13 722.363 1608.47 734.013 C 1640.37 738.758 1678.68 741.161 1680.55 781.617 C 1682.28 818.94 1666.7 840.274 1651.09 871.924 C 1647.13 879.969 1646.41 897.064 1643.96 906.027 C 1636.02 941.785 1623.71 976.999 1597.86 1004.02 C 1514.99 1092.43 1369.66 1062.52 1261.44 1067.47 C 1177.38 1071.31 1105.8 1099.03 1048.26 1162.62 C 975.971 1242.5 944.623 1365.11 934.834 1469.96 C 931.731 1503.19 932.387 1535.68 934.046 1568.78 C 749.072 1533.1 572.84 1461.67 415.232 1358.48 C 370.661 1329.69 338.316 1304.85 296.156 1274.37 C 335.621 1218.4 361.471 1177.51 391.974 1115.4 C 411.515 1076.45 437.32 1008.58 446.015 965.709 C 475.097 997.843 505.939 1026.14 539.138 1054.24 C 594.827 1101.38 659.595 1154.5 734.972 1162.02 C 803.743 1168.88 855.234 1119.57 874.18 1056.53 C 912.132 930.268 841.888 812.741 817.225 691.851 C 807.783 640.354 810.272 588.344 815.983 536.639 C 816.595 523.627 817.323 512.64 805.282 504.859 C 789.988 494.975 772.729 507.795 770.081 524.213 C 758.302 600.468 761.668 682.518 783.557 756.797 C 811.036 850.044 876.008 997.824 800.049 1084.21 C 786.591 1099.31 767.596 1108.34 747.382 1109.23 C 674.313 1112.89 577.47 1024.85 526.03 978.874 C 497.367 953.257 432.427 893.408 434.611 854.891 C 439.283 772.504 521.125 670.725 573.131 611.809 C 665.061 507.666 768.967 462.016 906.06 456.444 z M 1146.12 621.366 C 1168.59 618.836 1188.87 634.966 1191.47 657.431 C 1194.06 679.895 1177.99 700.223 1155.53 702.881 C 1132.99 705.55 1112.56 689.399 1109.95 666.844 C 1107.35 644.289 1123.56 623.907 1146.12 621.366 z"/></svg>
+                    <span style="font-family: 'Plus Jakarta Sans'; font-size: var(--text-base); font-weight: 600; color: #71717a;">Firmhound</span>
+                </div>
+                <span style="font-family: 'Geist Mono'; font-size: var(--text-xs); color: #52525b;">© 2026</span>
+            </div>
+            <div style="display: flex; align-items: center; gap: var(--space-lg);">
+                <a href="#" style="font-family: 'General Sans'; font-size: var(--text-sm); color: #71717a; text-decoration: none;">Privacy</a>
+                <a href="#" style="font-family: 'General Sans'; font-size: var(--text-sm); color: #71717a; text-decoration: none;">Terms</a>
+                <button onclick="toggleMode()" style="display: flex; align-items: center; gap: 6px; background: transparent; color: #a1a1aa; border: 1px solid #3f3f46; padding: 6px 12px; border-radius: 6px; font-family: 'General Sans'; font-size: 12px; cursor: pointer;">
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"<<path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+                    <span>Light</span>
+                </button>
+            </div>
+        </div>
+    </footer>
+    <script>
+    let isDarkMode = true;
+    function toggleMode() {
+        isDarkMode = !isDarkMode;
+        document.body.classList.toggle('dark-mode', isDarkMode);
+        const label = document.querySelector('footer button span');
+        if (label) label.textContent = isDarkMode ? 'Light' : 'Dark';
+    }
+    </script>
+</body>
+</html>

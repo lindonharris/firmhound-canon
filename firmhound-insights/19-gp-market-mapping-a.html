@@ -1,0 +1,1749 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GP Market Mapping | Firmhound</title>
+    <!-- Brand Kit Typography: Plus Jakarta Sans + Satoshi + General Sans + Geist Mono -->
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
+    <link href="https://api.fontshare.com/v2/css?f[]=satoshi@500,600,700&f[]=general-sans@400,500,600&display=swap" rel="stylesheet">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        :root {
+            /* Brand Kit Typography */
+            --font-display: 'Plus Jakarta Sans', sans-serif;
+            --font-heading: 'Satoshi', sans-serif;
+            --font-body: 'General Sans', sans-serif;
+            --font-mono: 'Geist Mono', monospace;
+
+            /* Brand Kit Colors - Primary */
+            --amber: #de8809;
+            --amber-subtle: rgba(222, 136, 9, 0.15);
+            --black: #09090b;
+            --white: #ffffff;
+
+            /* Brand Kit Colors - Zinc Scale */
+            --zinc-50: #fafafa;
+            --zinc-100: #f4f4f5;
+            --zinc-200: #e4e4e7;
+            --zinc-300: #d4d4d8;
+            --zinc-400: #a1a1aa;
+            --zinc-500: #71717a;
+            --zinc-600: #52525b;
+            --zinc-700: #3f3f46;
+            --zinc-800: #27272a;
+            --zinc-900: #18181b;
+            --zinc-950: #09090b;
+            --zinc-1000: #0f0f11;
+
+            /* Brand Kit Colors - Semantic */
+            --link: #2563eb;
+            --link-dark: #60a5fa;
+            --success: #16a34a;
+            --success-bg: rgba(34, 197, 94, 0.15);
+            --warning: #ca8a04;
+            --warning-bg: rgba(234, 179, 8, 0.15);
+            --error: #dc2626;
+            --error-bg: rgba(239, 68, 68, 0.15);
+
+            /* Brand Kit Shadows */
+            --shadow-card: 0 1px 3px rgba(0,0,0,0.1);
+            --shadow-elevated: 0 4px 12px rgba(0,0,0,0.08);
+
+            /* Brand Kit Radius */
+            --radius-sm: 4px;
+            --radius-md: 6px;
+            --radius-lg: 8px;
+
+            /* Light mode defaults */
+            --bg-page: var(--zinc-50);
+            --bg-card: var(--white);
+            --bg-subtle: var(--zinc-100);
+            --border: var(--zinc-200);
+            --border-strong: var(--zinc-300);
+            --text-primary: var(--black);
+            --text-secondary: var(--zinc-600);
+            --text-muted: var(--zinc-500);
+        }
+
+        /* ======================================================================
+           DARK MODE - Beautiful Edition (Brand Kit Standard)
+           ====================================================================== */
+        body.dark-mode {
+            --bg-page: var(--zinc-1000);
+            --bg-card: var(--zinc-900);
+            --bg-subtle: var(--zinc-800);
+            --border: var(--zinc-800);
+            --border-strong: var(--zinc-700);
+            --text-primary: #fafafa;
+            --text-secondary: var(--zinc-400);
+            --text-muted: var(--zinc-500);
+        }
+
+        /* Smooth transitions for mode switching */
+        body, .page-header, .stats-strip, .treemap-section, .sidebar,
+        .sidebar-section, .table-section, .data-table, .pagination,
+        h1, h2, h3, h4, p, span, input, button {
+            transition: background 0.3s ease, color 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        /* Page background */
+        body.dark-mode { background: var(--zinc-1000); color: #fafafa; }
+
+        /* Page Header */
+        body.dark-mode .page-header {
+            background: var(--zinc-900);
+            border-color: var(--zinc-800);
+        }
+        body.dark-mode .page-header__title h1 { color: #fafafa; }
+        body.dark-mode .page-header__title span {
+            color: var(--zinc-500);
+            background: var(--zinc-800);
+            border-color: var(--zinc-700);
+        }
+
+        /* Stats Strip */
+        body.dark-mode .stats-strip {
+            background: var(--zinc-900);
+            border-color: var(--zinc-800);
+        }
+        body.dark-mode .stat-item__value { color: #fafafa; }
+        body.dark-mode .stat-item__label { color: var(--zinc-500); }
+
+        /* Content Grid */
+        body.dark-mode .content-grid { background: var(--zinc-800); }
+
+        /* Treemap Section */
+        body.dark-mode .treemap-section { background: var(--zinc-900); }
+        body.dark-mode .treemap-header h2 { color: var(--zinc-500); }
+        body.dark-mode .view-toggle { background: var(--zinc-800); }
+        body.dark-mode .view-toggle__btn { color: var(--zinc-500); }
+        body.dark-mode .view-toggle__btn--active {
+            background: var(--zinc-700);
+            color: #fafafa;
+        }
+        body.dark-mode .treemap-legend { border-color: var(--zinc-800); }
+        body.dark-mode .legend-item { color: var(--zinc-500); }
+
+        /* Sidebar */
+        body.dark-mode .sidebar { background: var(--zinc-900); }
+        body.dark-mode .sidebar-section { border-color: var(--zinc-800); }
+        body.dark-mode .sidebar-section__title { color: var(--zinc-500); }
+
+        /* Concentration List */
+        body.dark-mode .concentration-item__name { color: #fafafa; }
+        body.dark-mode .concentration-item__rank { color: var(--zinc-500); }
+        body.dark-mode .concentration-item__bar { background: var(--zinc-700); }
+        body.dark-mode .concentration-item__value { color: var(--zinc-400); }
+
+        /* Momentum Items */
+        body.dark-mode .momentum-item {
+            background: var(--zinc-800);
+            border-color: var(--zinc-700);
+        }
+        body.dark-mode .momentum-item__label { color: #fafafa; }
+        body.dark-mode .momentum-item__detail { color: var(--zinc-500); }
+
+        /* Distribution Chart */
+        body.dark-mode .distribution-row__label { color: var(--zinc-400); }
+        body.dark-mode .distribution-row__bar { background: var(--zinc-700); }
+
+        /* Table Section */
+        body.dark-mode .table-section {
+            background: var(--zinc-900);
+            border-color: var(--zinc-800);
+        }
+        body.dark-mode .table-header { border-color: var(--zinc-800); }
+        body.dark-mode .table-header__title { color: #fafafa; }
+        body.dark-mode .table-header__count { color: var(--zinc-500); }
+        body.dark-mode .data-table th {
+            background: var(--zinc-800);
+            color: var(--zinc-500);
+            border-color: var(--zinc-700);
+        }
+        body.dark-mode .data-table td {
+            color: var(--zinc-200);
+            border-color: var(--zinc-800);
+        }
+        body.dark-mode .data-table tr:hover td { background: #1f1f23; }
+        body.dark-mode .data-table td:first-child { color: var(--link-dark); }
+
+        /* Pagination */
+        body.dark-mode .pagination {
+            background: var(--zinc-800);
+            border-color: var(--zinc-700);
+        }
+        body.dark-mode .pagination__info { color: var(--zinc-500); }
+        body.dark-mode .pagination__btn {
+            background: var(--zinc-900);
+            border-color: var(--zinc-700);
+            color: var(--zinc-400);
+        }
+        body.dark-mode .pagination__btn:hover { border-color: var(--zinc-600); }
+        body.dark-mode .pagination__btn--active {
+            background: var(--amber);
+            border-color: var(--amber);
+            color: var(--white);
+        }
+
+        /* Buttons */
+        body.dark-mode .btn {
+            background: var(--zinc-800);
+            border-color: var(--zinc-700);
+            color: #fafafa;
+        }
+        body.dark-mode .btn:hover {
+            background: var(--zinc-700);
+            border-color: var(--zinc-600);
+        }
+        body.dark-mode .btn--primary {
+            background: var(--amber);
+            border-color: var(--amber);
+            color: var(--white);
+        }
+
+        /* Filter Buttons */
+        body.dark-mode .filter-btn {
+            background: var(--zinc-800);
+            border-color: var(--zinc-700);
+            color: var(--zinc-400);
+        }
+        body.dark-mode .filter-btn:hover {
+            color: #fafafa;
+            border-color: var(--zinc-600);
+        }
+        body.dark-mode .filter-btn--active {
+            background: var(--amber-subtle);
+            border-color: var(--amber);
+            color: var(--amber);
+        }
+
+        /* Filter Chips */
+        body.dark-mode .filter-chip {
+            background: var(--amber);
+            color: var(--white);
+        }
+
+        body {
+            font-family: var(--font-body);
+            font-size: 13px;
+            color: var(--text-primary);
+            background: var(--bg-page);
+            -webkit-font-smoothing: antialiased;
+            line-height: 1.5;
+        }
+
+        /* ======================================================================
+           NAVIGATION - Brand Kit: Always dark, 48px height, Plus Jakarta Sans logo
+           ====================================================================== */
+        .nav {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 48px;
+            background: var(--black);
+            display: flex;
+            align-items: center;
+            padding: 0 24px;
+            z-index: 100;
+            border-bottom: 1px solid var(--zinc-800);
+        }
+        .nav__logo {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            text-decoration: none;
+            margin-right: 32px;
+        }
+        .nav__logo-text {
+            font-family: var(--font-display);
+            font-weight: 700;
+            font-size: 15px;
+            color: var(--white);
+            letter-spacing: -0.01em;
+        }
+        .nav__links { display: flex; gap: 4px; }
+        .nav__link {
+            color: var(--zinc-400);
+            text-decoration: none;
+            font-family: var(--font-body);
+            font-size: 13px;
+            font-weight: 500;
+            padding: 6px 12px;
+            border-radius: var(--radius-sm);
+            transition: all 0.15s;
+        }
+        .nav__link:hover { color: var(--white); background: var(--zinc-800); }
+        .nav__link--active { color: var(--white); }
+
+        /* Dropdown */
+        .nav__dropdown { position: relative; }
+        .nav__dropdown-trigger {
+            display: flex;
+            align-items: center;
+            gap: 4px;
+            color: var(--zinc-400);
+            font-family: var(--font-body);
+            font-size: 13px;
+            font-weight: 500;
+            padding: 6px 12px;
+            border-radius: var(--radius-sm);
+            transition: all 0.15s;
+            cursor: pointer;
+            background: none;
+            border: none;
+        }
+        .nav__dropdown-trigger:hover { color: var(--white); background: var(--zinc-800); }
+        .nav__dropdown-trigger svg {
+            width: 12px;
+            height: 12px;
+            transition: transform 0.15s;
+        }
+        .nav__dropdown:hover .nav__dropdown-trigger svg { transform: rotate(180deg); }
+        .nav__dropdown-menu {
+            position: absolute;
+            top: 100%;
+            left: 0;
+            margin-top: 4px;
+            background: var(--zinc-900);
+            border: 1px solid var(--zinc-800);
+            border-radius: var(--radius-lg);
+            padding: 6px;
+            min-width: 160px;
+            opacity: 0;
+            visibility: hidden;
+            transform: translateY(-8px);
+            transition: all 0.15s;
+            box-shadow: 0 8px 24px rgba(0,0,0,0.4);
+        }
+        .nav__dropdown:hover .nav__dropdown-menu {
+            opacity: 1;
+            visibility: visible;
+            transform: translateY(0);
+        }
+        .nav__dropdown-item {
+            display: block;
+            padding: 8px 12px;
+            color: var(--zinc-400);
+            text-decoration: none;
+            font-family: var(--font-body);
+            font-size: 13px;
+            border-radius: var(--radius-sm);
+            transition: all 0.15s;
+        }
+        .nav__dropdown-item:hover {
+            color: var(--white);
+            background: var(--zinc-800);
+        }
+
+        .nav__right { margin-left: auto; display: flex; align-items: center; gap: 16px; }
+        .nav__search {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            background: var(--zinc-800);
+            padding: 6px 10px;
+            border-radius: var(--radius-sm);
+            font-family: var(--font-body);
+            font-size: 12px;
+            color: var(--zinc-500);
+        }
+        .nav__search kbd {
+            font-family: var(--font-mono);
+            font-size: 10px;
+            background: var(--zinc-700);
+            padding: 2px 5px;
+            border-radius: 3px;
+            color: var(--zinc-400);
+        }
+        .nav__live {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            font-family: var(--font-mono);
+            font-size: 10px;
+            color: #22c55e;
+            letter-spacing: 0.02em;
+        }
+        .nav__live-dot {
+            width: 6px;
+            height: 6px;
+            background: #22c55e;
+            border-radius: 50%;
+            animation: pulse 2s infinite;
+            box-shadow: 0 0 8px rgba(34, 197, 94, 0.5);
+        }
+        @keyframes pulse {
+            0%, 100% { opacity: 1; transform: scale(1); }
+            50% { opacity: 0.5; transform: scale(0.9); }
+        }
+
+        /* Page Header */
+        .page-header {
+            position: fixed;
+            top: 48px;
+            left: 0;
+            right: 0;
+            background: var(--bg-card);
+            border-bottom: 1px solid var(--border);
+            padding: 16px 24px;
+            z-index: 90;
+        }
+
+        .page-header__top {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 16px;
+        }
+
+        .page-header__title {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .page-header__title h1 {
+            font-family: var(--font-display);
+            font-size: 20px;
+            font-weight: 700;
+            letter-spacing: -0.02em;
+            color: var(--text-primary);
+        }
+
+        .page-header__title span {
+            font-family: var(--font-mono);
+            font-size: 11px;
+            color: var(--text-muted);
+            background: var(--bg-subtle);
+            padding: 4px 8px;
+            border-radius: var(--radius-sm);
+            border: 1px solid var(--border);
+        }
+
+        .page-header__actions {
+            display: flex;
+            gap: 8px;
+        }
+
+        .btn {
+            font-family: var(--font-display);
+            font-size: 12px;
+            font-weight: 600;
+            padding: 8px 14px;
+            border-radius: var(--radius-md);
+            border: 1px solid var(--border);
+            background: var(--bg-card);
+            color: var(--text-primary);
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            transition: all 0.15s;
+        }
+
+        .btn:hover {
+            border-color: var(--border-strong);
+            background: var(--bg-subtle);
+        }
+
+        .btn--primary {
+            background: var(--amber);
+            color: var(--white);
+            border-color: var(--amber);
+        }
+
+        .btn--primary:hover {
+            background: #c77808;
+        }
+
+        /* EXPORT SPLIT BUTTON */
+        .export-split { display: inline-flex; position: relative; }
+        .export-split__main {
+            display: inline-flex; align-items: center; gap: 6px;
+            padding: 8px 14px; font-family: var(--font-display);
+            font-size: 12px; font-weight: 600; background: var(--amber);
+            color: var(--white); border: 1px solid var(--amber);
+            border-right: none; border-radius: var(--radius-md) 0 0 var(--radius-md);
+            cursor: pointer; transition: all 0.15s;
+        }
+        .export-split__main:hover { background: #c77808; }
+        .export-split__main svg { width: 14px; height: 14px; }
+        .export-split__toggle {
+            display: inline-flex; align-items: center; justify-content: center;
+            padding: 8px 10px; background: var(--amber);
+            border: 1px solid var(--amber);
+            border-radius: 0 var(--radius-md) var(--radius-md) 0;
+            cursor: pointer; transition: all 0.15s; color: var(--white);
+        }
+        .export-split__toggle:hover { background: #c77808; }
+        .export-split__toggle svg { width: 12px; height: 12px; transition: transform 0.2s; }
+        .export-split:hover .export-split__toggle svg { transform: rotate(180deg); }
+        .export-split__menu {
+            position: absolute; top: 100%; right: 0; margin-top: 4px;
+            min-width: 160px; background: var(--bg-card);
+            border: 1px solid var(--border); border-radius: var(--radius-md);
+            box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+            opacity: 0; visibility: hidden; transition: all 0.15s;
+            z-index: 100;
+        }
+        .export-split:hover .export-split__menu { opacity: 1; visibility: visible; }
+        .export-split__item {
+            display: block; padding: 10px 14px;
+            font-family: var(--font-body); font-size: 13px;
+            color: var(--text-secondary); text-decoration: none;
+            transition: background 0.1s;
+        }
+        .export-split__item:hover { background: var(--bg-subtle); }
+        .export-split__divider { height: 1px; background: var(--border); margin: 8px 0; }
+        .export-split__item--advanced { color: var(--amber); font-weight: 500; }
+        body.dark-mode .export-split__menu { background: var(--zinc-800); border-color: var(--zinc-700); box-shadow: 0 4px 12px rgba(0,0,0,0.3); }
+        body.dark-mode .export-split__item { color: var(--zinc-300); }
+        body.dark-mode .export-split__item:hover { background: var(--zinc-700); }
+        body.dark-mode .export-split__divider { background: var(--zinc-700); }
+
+        /* Filter Bar */
+        .filter-bar {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            flex-wrap: wrap;
+        }
+
+        .filter-btn {
+            font-family: var(--font-display);
+            font-size: 12px;
+            font-weight: 500;
+            padding: 6px 12px;
+            border-radius: var(--radius-sm);
+            border: 1px solid var(--border);
+            background: var(--bg-card);
+            color: var(--text-secondary);
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            transition: all 0.15s;
+        }
+
+        .filter-btn:hover {
+            border-color: var(--border-strong);
+            color: var(--text-primary);
+        }
+
+        .filter-btn--active {
+            background: var(--amber-subtle);
+            color: var(--amber);
+            border-color: var(--amber);
+        }
+
+        .filter-btn svg {
+            width: 12px;
+            height: 12px;
+        }
+
+        .filter-divider {
+            width: 1px;
+            height: 24px;
+            background: var(--border);
+            margin: 0 4px;
+        }
+
+        .active-filters {
+            display: flex;
+            gap: 6px;
+            margin-left: 8px;
+        }
+
+        .filter-chip {
+            font-family: var(--font-mono);
+            font-size: 10px;
+            padding: 4px 8px;
+            border-radius: var(--radius-sm);
+            background: var(--amber);
+            color: var(--white);
+            display: flex;
+            align-items: center;
+            gap: 4px;
+            cursor: pointer;
+        }
+
+        .filter-chip:hover {
+            opacity: 0.9;
+        }
+
+        /* Main Content */
+        .main {
+            padding-top: 170px;
+            min-height: 100vh;
+        }
+
+        /* Stats Strip */
+        .stats-strip {
+            background: var(--bg-card);
+            border-bottom: 1px solid var(--border);
+            padding: 20px 24px;
+            display: flex;
+            justify-content: center;
+            gap: 80px;
+        }
+
+        .stat-item {
+            text-align: center;
+        }
+
+        .stat-item__value {
+            font-family: var(--font-mono);
+            font-size: 24px;
+            font-weight: 500;
+            color: var(--text-primary);
+            letter-spacing: -0.02em;
+        }
+
+        .stat-item__label {
+            font-family: var(--font-heading);
+            font-size: 11px;
+            font-weight: 500;
+            color: var(--text-muted);
+            text-transform: uppercase;
+            letter-spacing: 0.04em;
+            margin-top: 4px;
+        }
+
+        .stat-item__change {
+            font-family: var(--font-mono);
+            font-size: 10px;
+            margin-top: 4px;
+        }
+
+        .stat-item__change--up { color: #16a34a; }
+        body.dark-mode .stat-item__change--up { color: #4ade80; }
+        .stat-item__change--down { color: #dc2626; }
+        body.dark-mode .stat-item__change--down { color: #f87171; }
+
+        /* Content Grid */
+        .content-grid {
+            display: grid;
+            grid-template-columns: 1fr 320px;
+            gap: 2px;
+            background: var(--border);
+        }
+
+        /* Treemap Section */
+        .treemap-section {
+            background: var(--bg-card);
+            padding: 24px;
+        }
+
+        .treemap-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 16px;
+        }
+
+        .treemap-header h2 {
+            font-family: var(--font-heading);
+            font-size: 13px;
+            font-weight: 600;
+            color: var(--text-secondary);
+            text-transform: uppercase;
+            letter-spacing: 0.04em;
+        }
+
+        .view-toggle {
+            display: flex;
+            gap: 2px;
+            background: var(--bg-subtle);
+            padding: 2px;
+            border-radius: var(--radius-sm);
+        }
+
+        .view-toggle__btn {
+            font-family: var(--font-mono);
+            font-size: 10px;
+            padding: 6px 10px;
+            border: none;
+            background: transparent;
+            color: var(--text-muted);
+            cursor: pointer;
+            border-radius: 3px;
+            transition: all 0.15s;
+        }
+
+        .view-toggle__btn--active {
+            background: var(--bg-card);
+            color: var(--text-primary);
+            box-shadow: 0 1px 2px rgba(0,0,0,0.05);
+        }
+
+        /* Treemap Visualization */
+        .treemap {
+            display: grid;
+            grid-template-columns: repeat(12, 1fr);
+            grid-template-rows: repeat(8, 50px);
+            gap: 2px;
+            border-radius: var(--radius-md);
+            overflow: hidden;
+        }
+
+        .treemap-cell {
+            background: var(--zinc-200);
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            padding: 8px;
+            cursor: pointer;
+            transition: all 0.2s;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .treemap-cell:hover {
+            transform: scale(1.02);
+            z-index: 10;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+        }
+
+        .treemap-cell__name {
+            font-family: var(--font-display);
+            font-size: 11px;
+            font-weight: 600;
+            color: var(--white);
+            text-align: center;
+            text-shadow: 0 1px 2px rgba(0,0,0,0.3);
+        }
+
+        .treemap-cell__value {
+            font-family: var(--font-mono);
+            font-size: 10px;
+            color: rgba(255,255,255,0.85);
+            margin-top: 2px;
+        }
+
+        /* Q1 - Deep blue */
+        .treemap-cell--q1 { background: linear-gradient(135deg, #1e3a5f 0%, #2c5282 100%); }
+        /* Q2 - Teal */
+        .treemap-cell--q2 { background: linear-gradient(135deg, #285e61 0%, #319795 100%); }
+        /* Q3 - Slate */
+        .treemap-cell--q3 { background: linear-gradient(135deg, #475569 0%, #64748b 100%); }
+        /* Q4 - Muted */
+        .treemap-cell--q4 { background: linear-gradient(135deg, #78716c 0%, #a8a29e 100%); }
+
+        /* Large cells */
+        .treemap-cell--xl {
+            grid-column: span 4;
+            grid-row: span 3;
+        }
+
+        .treemap-cell--xl .treemap-cell__name {
+            font-size: 14px;
+        }
+
+        .treemap-cell--xl .treemap-cell__value {
+            font-size: 12px;
+        }
+
+        .treemap-cell--lg {
+            grid-column: span 3;
+            grid-row: span 2;
+        }
+
+        .treemap-cell--lg .treemap-cell__name {
+            font-size: 12px;
+        }
+
+        .treemap-cell--md {
+            grid-column: span 2;
+            grid-row: span 2;
+        }
+
+        .treemap-cell--sm {
+            grid-column: span 2;
+            grid-row: span 1;
+        }
+
+        .treemap-cell--sm .treemap-cell__name {
+            font-size: 9px;
+        }
+
+        .treemap-cell--sm .treemap-cell__value {
+            display: none;
+        }
+
+        .treemap-cell--xs {
+            grid-column: span 1;
+            grid-row: span 1;
+        }
+
+        .treemap-cell--xs .treemap-cell__name,
+        .treemap-cell--xs .treemap-cell__value {
+            display: none;
+        }
+
+        /* Legend */
+        .treemap-legend {
+            display: flex;
+            justify-content: center;
+            gap: 24px;
+            margin-top: 16px;
+            padding-top: 16px;
+            border-top: 1px solid var(--border);
+        }
+
+        .legend-item {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            font-family: var(--font-mono);
+            font-size: 10px;
+            color: var(--text-muted);
+        }
+
+        .legend-item__color {
+            width: 12px;
+            height: 12px;
+            border-radius: 2px;
+        }
+
+        .legend-item__color--q1 { background: #1e3a5f; }
+        .legend-item__color--q2 { background: #285e61; }
+        .legend-item__color--q3 { background: #475569; }
+        .legend-item__color--q4 { background: #78716c; }
+
+        /* Sidebar */
+        .sidebar {
+            background: var(--bg-card);
+            display: flex;
+            flex-direction: column;
+        }
+
+        .sidebar-section {
+            padding: 20px;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .sidebar-section:last-child {
+            border-bottom: none;
+        }
+
+        .sidebar-section__header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 16px;
+        }
+
+        .sidebar-section__title {
+            font-family: var(--font-heading);
+            font-size: 11px;
+            font-weight: 600;
+            color: var(--text-muted);
+            text-transform: uppercase;
+            letter-spacing: 0.04em;
+        }
+
+        /* Concentration List */
+        .concentration-list {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .concentration-item {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .concentration-item__rank {
+            font-family: var(--font-mono);
+            font-size: 10px;
+            color: var(--text-muted);
+            width: 16px;
+        }
+
+        .concentration-item__info {
+            flex: 1;
+            min-width: 0;
+        }
+
+        .concentration-item__name {
+            font-family: var(--font-display);
+            font-size: 13px;
+            font-weight: 600;
+            color: var(--text-primary);
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+
+        .concentration-item__bar {
+            height: 4px;
+            background: var(--zinc-200);
+            border-radius: 2px;
+            margin-top: 8px;
+            overflow: hidden;
+        }
+
+        .concentration-item__fill {
+            height: 100%;
+            background: var(--amber);
+            border-radius: 2px;
+        }
+
+        .concentration-item__value {
+            font-family: var(--font-mono);
+            font-size: 11px;
+            color: var(--text-secondary);
+            text-align: right;
+            min-width: 48px;
+        }
+
+        /* Momentum Signals */
+        .momentum-list {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .momentum-item {
+            display: flex;
+            align-items: flex-start;
+            gap: 10px;
+            padding: 12px;
+            background: var(--bg-subtle);
+            border-radius: var(--radius-sm);
+            border: 1px solid var(--border);
+        }
+
+        .momentum-item__icon {
+            width: 20px;
+            height: 20px;
+            border-radius: var(--radius-sm);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 12px;
+            flex-shrink: 0;
+        }
+
+        .momentum-item__icon--up {
+            background: var(--success-bg);
+            color: var(--success);
+        }
+        body.dark-mode .momentum-item__icon--up { color: #4ade80; }
+
+        .momentum-item__icon--down {
+            background: var(--error-bg);
+            color: var(--error);
+        }
+        body.dark-mode .momentum-item__icon--down { color: #f87171; }
+
+        .momentum-item__icon--neutral {
+            background: rgba(113, 113, 122, 0.1);
+            color: var(--zinc-500);
+        }
+
+        .momentum-item__content {
+            flex: 1;
+        }
+
+        .momentum-item__label {
+            font-family: var(--font-display);
+            font-size: 12px;
+            font-weight: 600;
+            color: var(--text-primary);
+        }
+
+        .momentum-item__detail {
+            font-family: var(--font-body);
+            font-size: 11px;
+            color: var(--text-muted);
+            margin-top: 2px;
+        }
+
+        /* Distribution Chart */
+        .distribution-chart {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+
+        .distribution-row {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .distribution-row__label {
+            font-family: var(--font-display);
+            font-size: 11px;
+            color: var(--text-secondary);
+            width: 80px;
+            flex-shrink: 0;
+        }
+
+        .distribution-row__bar {
+            flex: 1;
+            height: 20px;
+            background: var(--zinc-200);
+            border-radius: 2px;
+            overflow: hidden;
+        }
+
+        .distribution-row__fill {
+            height: 100%;
+            background: linear-gradient(90deg, var(--amber) 0%, #c77808 100%);
+            display: flex;
+            align-items: center;
+            justify-content: flex-end;
+            padding-right: 6px;
+        }
+
+        .distribution-row__value {
+            font-family: var(--font-mono);
+            font-size: 9px;
+            color: var(--white);
+            font-weight: 500;
+        }
+
+        /* Entity Table */
+        .table-section {
+            background: var(--bg-card);
+            border-top: 1px solid var(--border);
+        }
+
+        .table-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 16px 24px;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .table-header__title {
+            font-family: var(--font-display);
+            font-size: 13px;
+            font-weight: 600;
+            color: var(--text-primary);
+        }
+
+        .table-header__count {
+            font-family: var(--font-mono);
+            font-size: 11px;
+            color: var(--text-muted);
+        }
+
+        .data-table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        .data-table th {
+            font-family: var(--font-heading);
+            font-size: 10px;
+            font-weight: 600;
+            color: var(--text-muted);
+            text-transform: uppercase;
+            letter-spacing: 0.04em;
+            padding: 12px 16px;
+            text-align: left;
+            background: var(--bg-subtle);
+            border-bottom: 1px solid var(--border);
+            position: sticky;
+            top: 0;
+        }
+
+        .data-table td {
+            font-family: var(--font-mono);
+            font-size: 12px;
+            padding: 14px 16px;
+            border-bottom: 1px solid var(--border);
+            color: var(--text-primary);
+        }
+
+        .data-table tr:hover td {
+            background: var(--bg-subtle);
+        }
+
+        .data-table td:first-child {
+            font-family: var(--font-display);
+            font-weight: 600;
+            color: var(--link);
+        }
+        body.dark-mode .data-table td:first-child {
+            color: var(--link-dark);
+        }
+
+        .quartile-badge {
+            font-family: var(--font-mono);
+            font-size: 10px;
+            padding: 4px 8px;
+            border-radius: 3px;
+            font-weight: 500;
+        }
+
+        .quartile-badge--q1 {
+            background: rgba(30, 58, 95, 0.1);
+            color: #1e3a5f;
+        }
+        body.dark-mode .quartile-badge--q1 {
+            background: rgba(44, 82, 130, 0.3);
+            color: #60a5fa;
+        }
+
+        .quartile-badge--q2 {
+            background: rgba(40, 94, 97, 0.1);
+            color: #285e61;
+        }
+        body.dark-mode .quartile-badge--q2 {
+            background: rgba(49, 151, 149, 0.3);
+            color: #5eead4;
+        }
+
+        .quartile-badge--q3 {
+            background: rgba(71, 85, 105, 0.1);
+            color: #475569;
+        }
+        body.dark-mode .quartile-badge--q3 {
+            background: rgba(100, 116, 139, 0.3);
+            color: #94a3b8;
+        }
+
+        /* Pagination - Brand Kit: grid 1fr auto 1fr, 10px 16px padding */
+        .pagination {
+            display: grid;
+            grid-template-columns: 1fr auto 1fr;
+            align-items: center;
+            padding: 10px 16px;
+            border-top: 1px solid var(--border);
+            background: var(--bg-subtle);
+        }
+
+        .pagination__info {
+            font-family: var(--font-mono);
+            font-size: 11px;
+            color: var(--text-muted);
+        }
+
+        .pagination__controls {
+            display: flex;
+            gap: 4px;
+        }
+
+        .pagination__btn {
+            font-family: var(--font-mono);
+            font-size: 11px;
+            width: 32px;
+            height: 32px;
+            border: 1px solid var(--border);
+            border-radius: var(--radius-sm);
+            background: var(--bg-card);
+            color: var(--text-secondary);
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.15s;
+        }
+
+        .pagination__btn:hover {
+            border-color: var(--border-strong);
+        }
+
+        .pagination__btn--active {
+            background: var(--amber);
+            color: var(--white);
+            border-color: var(--amber);
+        }
+
+        .pagination__export {
+            justify-self: end;
+            display: flex;
+            gap: 8px;
+        }
+
+        /* Footer - Brand Kit Standard */
+        .footer {
+            background: var(--black);
+            padding: 32px 24px;
+        }
+        .footer__inner {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+        .footer__left {
+            display: flex;
+            align-items: center;
+            gap: 24px;
+        }
+        .footer__logo {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+        .footer__logo-text {
+            font-family: var(--font-display);
+            font-size: 14px;
+            font-weight: 600;
+            color: var(--zinc-500);
+        }
+        .footer__copyright {
+            font-family: var(--font-mono);
+            font-size: 11px;
+            color: var(--zinc-600);
+        }
+        .footer__right {
+            display: flex;
+            align-items: center;
+            gap: 24px;
+        }
+        .footer__link {
+            font-family: var(--font-body);
+            font-size: 13px;
+            color: var(--zinc-500);
+            text-decoration: none;
+            transition: color 0.15s;
+        }
+        .footer__link:hover {
+            color: var(--zinc-400);
+        }
+        .footer__mode-toggle {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            background: transparent;
+            color: var(--zinc-400);
+            border: 1px solid var(--zinc-700);
+            padding: 6px 12px;
+            border-radius: var(--radius-md);
+            font-family: var(--font-body);
+            font-size: 12px;
+            cursor: pointer;
+            transition: all 0.15s;
+        }
+        .footer__mode-toggle:hover {
+            border-color: var(--zinc-600);
+            color: var(--zinc-300);
+        }
+    </style>
+</head>
+<body>
+    <nav class="nav">
+        <a href="../16-about.html" class="nav__logo">
+            <svg width="20" height="20" viewBox="178 338 1642 1342"><path fill="#de8809" d="M 906.06 456.444 C 1013.06 451.54 1181.32 469.192 1254.11 558.102 C 1263.17 569.172 1273.33 585.323 1280.59 597.721 C 1303.68 638.719 1331.94 663.908 1376.37 680.42 C 1450.81 708.245 1530.13 722.363 1608.47 734.013 C 1640.37 738.758 1678.68 741.161 1680.55 781.617 C 1682.28 818.94 1666.7 840.274 1651.09 871.924 C 1647.13 879.969 1646.41 897.064 1643.96 906.027 C 1636.02 941.785 1623.71 976.999 1597.86 1004.02 C 1514.99 1092.43 1369.66 1062.52 1261.44 1067.47 C 1177.38 1071.31 1105.8 1099.03 1048.26 1162.62 C 975.971 1242.5 944.623 1365.11 934.834 1469.96 C 931.731 1503.19 932.387 1535.68 934.046 1568.78 C 749.072 1533.1 572.84 1461.67 415.232 1358.48 C 370.661 1329.69 338.316 1304.85 296.156 1274.37 C 335.621 1218.4 361.471 1177.51 391.974 1115.4 C 411.515 1076.45 437.32 1008.58 446.015 965.709 C 475.097 997.843 505.939 1026.14 539.138 1054.24 C 594.827 1101.38 659.595 1154.5 734.972 1162.02 C 803.743 1168.88 855.234 1119.57 874.18 1056.53 C 912.132 930.268 841.888 812.741 817.225 691.851 C 807.783 640.354 810.272 588.344 815.983 536.639 C 816.595 523.627 817.323 512.64 805.282 504.859 C 789.988 494.975 772.729 507.795 770.081 524.213 C 758.302 600.468 761.668 682.518 783.557 756.797 C 811.036 850.044 876.008 997.824 800.049 1084.21 C 786.591 1099.31 767.596 1108.34 747.382 1109.23 C 674.313 1112.89 577.47 1024.85 526.03 978.874 C 497.367 953.257 432.427 893.408 434.611 854.891 C 439.283 772.504 521.125 670.725 573.131 611.809 C 665.061 507.666 768.967 462.016 906.06 456.444 z M 1146.12 621.366 C 1168.59 618.836 1188.87 634.966 1191.47 657.431 C 1194.06 679.895 1177.99 700.223 1155.53 702.881 C 1132.99 705.55 1112.56 689.399 1109.95 666.844 C 1107.35 644.289 1123.56 623.907 1146.12 621.366 z"/></svg>
+            <span class="nav__logo-text">Firmhound</span>
+        </a>
+        <div class="nav__links">
+            <a href="../02-news-feed.html" class="nav__link">News</a>
+            <div class="nav__dropdown">
+                <button class="nav__dropdown-trigger">
+                    Search
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"<<path d="M6 9l6 6 6-6"/></svg>
+                </button>
+                <div class="nav__dropdown-menu">
+                    <a href="../03-gp-screener.html" class="nav__dropdown-item">GPs</a>
+                    <a href="../04-lp-screener.html" class="nav__dropdown-item">LPs</a>
+                    <a href="../05-fund-screener.html" class="nav__dropdown-item">Funds</a>
+                    <a href="../06-person-screener.html" class="nav__dropdown-item">People</a>
+                </div>
+            </div>
+            <a href="../11-watchlists.html" class="nav__link">Watchlists</a>
+            <a href="../13-alerts.html" class="nav__link">Alerts</a>
+            <a href="../15-developer-portal.html" class="nav__link">Developers</a>
+            <a href="../12-blog.html" class="nav__link">Blog</a>
+            <a href="../16-about.html" class="nav__link">About</a>
+        </div>
+        <div class="nav__right">
+            <div class="nav__search">
+                <span>Search funds, GPs, LPs...</span>
+                <kbd>/</kbd>
+            </div>
+        </div>
+    </nav>
+
+    <header class="page-header">
+        <div class="page-header__top">
+            <div class="page-header__title">
+                <h1>GP Market Mapping</h1>
+                <span>Updated 15 Jan 2026, 09:41 UTC</span>
+            </div>
+            <div class="page-header__actions">
+                <button class="btn">
+                    <svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M11.48 3.499a.562.562 0 011.04 0l2.125 5.111a.563.563 0 00.475.345l5.518.442c.499.04.701.663.321.988l-4.204 3.602a.563.563 0 00-.182.557l1.285 5.385a.562.562 0 01-.84.61l-4.725-2.885a.563.563 0 00-.586 0L6.982 20.54a.562.562 0 01-.84-.61l1.285-5.386a.562.562 0 00-.182-.557l-4.204-3.602a.563.563 0 01.321-.988l5.518-.442a.563.563 0 00.475-.345L11.48 3.5z" transform="scale(0.58)"/>
+                    </svg>
+                    Save View
+                </button>
+                <div class="export-split">
+                    <button class="export-split__main">
+                        <svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"<<path stroke-linecap="round" stroke-linejoin="round" d="M3 16.5v2.25A2.25 2.25 0 005.25 21h13.5A2.25 2.25 0 0021 18.75V16.5M16.5 12L12 16.5m0 0L7.5 12m4.5 4.5V3" transform="scale(0.58)"/></svg>
+                        CSV
+                    </button>
+                    <button class="export-split__toggle">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"<<path d="M6 9l6 6 6-6"/></svg>
+                    </button>
+                    <div class="export-split__menu">
+                        <a href="#" class="export-split__item">Excel (.xlsx)</a>
+                        <a href="#" class="export-split__item">PDF Report</a>
+                        <a href="#" class="export-split__item">JSON</a>
+                        <div class="export-split__divider"></div>
+                        <a href="../14-data-export.html" class="export-split__item export-split__item--advanced">Advanced →</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="filter-bar">
+            <button class="filter-btn filter-btn--active">
+                Asset Class
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg>
+            </button>
+            <button class="filter-btn filter-btn--active">
+                Strategy
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg>
+            </button>
+            <button class="filter-btn">
+                Geography
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg>
+            </button>
+            <button class="filter-btn">
+                Fund Size
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg>
+            </button>
+            <button class="filter-btn">
+                Vintage
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg>
+            </button>
+            <button class="filter-btn">
+                Performance
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg>
+            </button>
+            <button class="filter-btn">
+                Sector
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg>
+            </button>
+
+            <div class="filter-divider"></div>
+
+            <div class="active-filters">
+                <span class="filter-chip">PE</span>
+                <span class="filter-chip">Buyout</span>
+            </div>
+        </div>
+    </header>
+
+    <main class="main">
+        <div class="stats-strip">
+            <div class="stat-item">
+                <div class="stat-item__value">$2.4T</div>
+                <div class="stat-item__label">Total AUM</div>
+                <div class="stat-item__change stat-item__change--up">+12% YoY</div>
+            </div>
+            <div class="stat-item">
+                <div class="stat-item__value">847</div>
+                <div class="stat-item__label">GPs in View</div>
+                <div class="stat-item__change stat-item__change--up">+67 new</div>
+            </div>
+            <div class="stat-item">
+                <div class="stat-item__value">1,923</div>
+                <div class="stat-item__label">Active Funds</div>
+                <div class="stat-item__change stat-item__change--up">+8%</div>
+            </div>
+            <div class="stat-item">
+                <div class="stat-item__value">$1.2B</div>
+                <div class="stat-item__label">Avg Fund Size</div>
+                <div class="stat-item__change stat-item__change--up">+15%</div>
+            </div>
+            <div class="stat-item">
+                <div class="stat-item__value">Q2</div>
+                <div class="stat-item__label">Median Perf</div>
+                <div class="stat-item__change">--</div>
+            </div>
+        </div>
+
+        <div class="content-grid">
+            <section class="treemap-section">
+                <div class="treemap-header">
+                    <h2>Market Concentration by AUM</h2>
+                    <div class="view-toggle">
+                        <button class="view-toggle__btn view-toggle__btn--active">Treemap</button>
+                        <button class="view-toggle__btn">Bubbles</button>
+                        <button class="view-toggle__btn">Scatter</button>
+                    </div>
+                </div>
+
+                <div class="treemap">
+                    <!-- XL cells - mega firms -->
+                    <div class="treemap-cell treemap-cell--xl treemap-cell--q1">
+                        <span class="treemap-cell__name">Blackstone</span>
+                        <span class="treemap-cell__value">$298B</span>
+                    </div>
+                    <div class="treemap-cell treemap-cell--xl treemap-cell--q1">
+                        <span class="treemap-cell__name">KKR</span>
+                        <span class="treemap-cell__value">$219B</span>
+                    </div>
+                    <div class="treemap-cell treemap-cell--xl treemap-cell--q2">
+                        <span class="treemap-cell__name">Apollo</span>
+                        <span class="treemap-cell__value">$198B</span>
+                    </div>
+
+                    <!-- Large cells -->
+                    <div class="treemap-cell treemap-cell--lg treemap-cell--q1">
+                        <span class="treemap-cell__name">Carlyle</span>
+                        <span class="treemap-cell__value">$156B</span>
+                    </div>
+                    <div class="treemap-cell treemap-cell--lg treemap-cell--q1">
+                        <span class="treemap-cell__name">TPG</span>
+                        <span class="treemap-cell__value">$139B</span>
+                    </div>
+                    <div class="treemap-cell treemap-cell--lg treemap-cell--q1">
+                        <span class="treemap-cell__name">Thoma Bravo</span>
+                        <span class="treemap-cell__value">$130B</span>
+                    </div>
+
+                    <!-- Medium cells -->
+                    <div class="treemap-cell treemap-cell--md treemap-cell--q2">
+                        <span class="treemap-cell__name">Warburg</span>
+                        <span class="treemap-cell__value">$85B</span>
+                    </div>
+                    <div class="treemap-cell treemap-cell--md treemap-cell--q1">
+                        <span class="treemap-cell__name">Vista</span>
+                        <span class="treemap-cell__value">$96B</span>
+                    </div>
+                    <div class="treemap-cell treemap-cell--md treemap-cell--q2">
+                        <span class="treemap-cell__name">Silver Lake</span>
+                        <span class="treemap-cell__value">$88B</span>
+                    </div>
+                    <div class="treemap-cell treemap-cell--md treemap-cell--q3">
+                        <span class="treemap-cell__name">Advent</span>
+                        <span class="treemap-cell__value">$72B</span>
+                    </div>
+
+                    <!-- Small cells -->
+                    <div class="treemap-cell treemap-cell--sm treemap-cell--q1">
+                        <span class="treemap-cell__name">Hellman</span>
+                    </div>
+                    <div class="treemap-cell treemap-cell--sm treemap-cell--q2">
+                        <span class="treemap-cell__name">TA Assoc</span>
+                    </div>
+                    <div class="treemap-cell treemap-cell--sm treemap-cell--q3">
+                        <span class="treemap-cell__name">Francisco</span>
+                    </div>
+                    <div class="treemap-cell treemap-cell--sm treemap-cell--q2">
+                        <span class="treemap-cell__name">GTCR</span>
+                    </div>
+                    <div class="treemap-cell treemap-cell--sm treemap-cell--q1">
+                        <span class="treemap-cell__name">Insight</span>
+                    </div>
+                    <div class="treemap-cell treemap-cell--sm treemap-cell--q3">
+                        <span class="treemap-cell__name">Summit</span>
+                    </div>
+
+                    <!-- XS cells - long tail -->
+                    <div class="treemap-cell treemap-cell--xs treemap-cell--q2"></div>
+                    <div class="treemap-cell treemap-cell--xs treemap-cell--q3"></div>
+                    <div class="treemap-cell treemap-cell--xs treemap-cell--q4"></div>
+                    <div class="treemap-cell treemap-cell--xs treemap-cell--q2"></div>
+                    <div class="treemap-cell treemap-cell--xs treemap-cell--q3"></div>
+                    <div class="treemap-cell treemap-cell--xs treemap-cell--q4"></div>
+                    <div class="treemap-cell treemap-cell--xs treemap-cell--q3"></div>
+                    <div class="treemap-cell treemap-cell--xs treemap-cell--q4"></div>
+                </div>
+
+                <div class="treemap-legend">
+                    <div class="legend-item">
+                        <div class="legend-item__color legend-item__color--q1"></div>
+                        <span>Top Quartile</span>
+                    </div>
+                    <div class="legend-item">
+                        <div class="legend-item__color legend-item__color--q2"></div>
+                        <span>2nd Quartile</span>
+                    </div>
+                    <div class="legend-item">
+                        <div class="legend-item__color legend-item__color--q3"></div>
+                        <span>3rd Quartile</span>
+                    </div>
+                    <div class="legend-item">
+                        <div class="legend-item__color legend-item__color--q4"></div>
+                        <span>4th Quartile</span>
+                    </div>
+                </div>
+            </section>
+
+            <aside class="sidebar">
+                <section class="sidebar-section">
+                    <div class="sidebar-section__header">
+                        <h3 class="sidebar-section__title">Market Concentration</h3>
+                    </div>
+                    <div class="concentration-list">
+                        <div class="concentration-item">
+                            <span class="concentration-item__rank">1</span>
+                            <div class="concentration-item__info">
+                                <div class="concentration-item__name">Blackstone</div>
+                                <div class="concentration-item__bar">
+                                    <div class="concentration-item__fill" style="width: 100%"></div>
+                                </div>
+                            </div>
+                            <span class="concentration-item__value">12.4%</span>
+                        </div>
+                        <div class="concentration-item">
+                            <span class="concentration-item__rank">2</span>
+                            <div class="concentration-item__info">
+                                <div class="concentration-item__name">KKR</div>
+                                <div class="concentration-item__bar">
+                                    <div class="concentration-item__fill" style="width: 73%"></div>
+                                </div>
+                            </div>
+                            <span class="concentration-item__value">9.1%</span>
+                        </div>
+                        <div class="concentration-item">
+                            <span class="concentration-item__rank">3</span>
+                            <div class="concentration-item__info">
+                                <div class="concentration-item__name">Apollo</div>
+                                <div class="concentration-item__bar">
+                                    <div class="concentration-item__fill" style="width: 66%"></div>
+                                </div>
+                            </div>
+                            <span class="concentration-item__value">8.3%</span>
+                        </div>
+                        <div class="concentration-item">
+                            <span class="concentration-item__rank">4</span>
+                            <div class="concentration-item__info">
+                                <div class="concentration-item__name">Carlyle</div>
+                                <div class="concentration-item__bar">
+                                    <div class="concentration-item__fill" style="width: 52%"></div>
+                                </div>
+                            </div>
+                            <span class="concentration-item__value">6.5%</span>
+                        </div>
+                        <div class="concentration-item">
+                            <span class="concentration-item__rank">5</span>
+                            <div class="concentration-item__info">
+                                <div class="concentration-item__name">TPG</div>
+                                <div class="concentration-item__bar">
+                                    <div class="concentration-item__fill" style="width: 46%"></div>
+                                </div>
+                            </div>
+                            <span class="concentration-item__value">5.8%</span>
+                        </div>
+                    </div>
+                    <div style="margin-top: 16px; padding-top: 12px; border-top: 1px solid var(--border); display: flex; justify-content: space-between;">
+                        <span style="font-family: var(--font-mono); font-size: 10px; color: var(--text-muted);">Top 10 share</span>
+                        <span style="font-family: var(--font-mono); font-size: 11px; font-weight: 500; color: var(--amber);">42.1%</span>
+                    </div>
+                </section>
+
+                <section class="sidebar-section">
+                    <div class="sidebar-section__header">
+                        <h3 class="sidebar-section__title">Momentum Signals</h3>
+                    </div>
+                    <div class="momentum-list">
+                        <div class="momentum-item">
+                            <div class="momentum-item__icon momentum-item__icon--up">
+                                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M2.25 18L9 11.25l4.306 4.307a11.95 11.95 0 015.814-5.519l2.74-1.22m0 0l-5.94-2.28m5.94 2.28l-2.28 5.941"/></svg>
+                            </div>
+                            <div class="momentum-item__content">
+                                <div class="momentum-item__label">Fundraising +12% YoY</div>
+                                <div class="momentum-item__detail">$287B raised in trailing 12mo</div>
+                            </div>
+                        </div>
+                        <div class="momentum-item">
+                            <div class="momentum-item__icon momentum-item__icon--up">
+                                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4.5v15m7.5-7.5h-15"/></svg>
+                            </div>
+                            <div class="momentum-item__content">
+                                <div class="momentum-item__label">67 New Entrants</div>
+                                <div class="momentum-item__detail">First-time fund managers</div>
+                            </div>
+                        </div>
+                        <div class="momentum-item">
+                            <div class="momentum-item__icon momentum-item__icon--neutral">
+                                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M8.25 4.5l7.5 7.5-7.5 7.5"/></svg>
+                            </div>
+                            <div class="momentum-item__content">
+                                <div class="momentum-item__label">Capital Flow: Mid-Market</div>
+                                <div class="momentum-item__detail">$1-5B funds gaining share</div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <section class="sidebar-section">
+                    <div class="sidebar-section__header">
+                        <h3 class="sidebar-section__title">Size Distribution</h3>
+                    </div>
+                    <div class="distribution-chart">
+                        <div class="distribution-row">
+                            <span class="distribution-row__label">Mega (>$10B)</span>
+                            <div class="distribution-row__bar">
+                                <div class="distribution-row__fill" style="width: 45%">
+                                    <span class="distribution-row__value">45%</span>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="distribution-row">
+                            <span class="distribution-row__label">Large ($5-10B)</span>
+                            <div class="distribution-row__bar">
+                                <div class="distribution-row__fill" style="width: 22%">
+                                    <span class="distribution-row__value">22%</span>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="distribution-row">
+                            <span class="distribution-row__label">Mid ($1-5B)</span>
+                            <div class="distribution-row__bar">
+                                <div class="distribution-row__fill" style="width: 18%">
+                                    <span class="distribution-row__value">18%</span>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="distribution-row">
+                            <span class="distribution-row__label">Lower (<$1B)</span>
+                            <div class="distribution-row__bar">
+                                <div class="distribution-row__fill" style="width: 15%">
+                                    <span class="distribution-row__value">15%</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+            </aside>
+        </div>
+
+        <section class="table-section">
+            <div class="table-header">
+                <div class="table-header__title">GPs in Current View</div>
+                <div class="table-header__count">847 results</div>
+            </div>
+            <table class="data-table">
+                <thead>
+                    <tr>
+                        <th>GP Name</th>
+                        <th>AUM</th>
+                        <th>Funds</th>
+                        <th>Strategy</th>
+                        <th>HQ</th>
+                        <th>Performance</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>Blackstone</td>
+                        <td>$298B</td>
+                        <td>12</td>
+                        <td>Multi-Strategy</td>
+                        <td>New York</td>
+                        <td><span class="quartile-badge quartile-badge--q1">Q1</span></td>
+                    </tr>
+                    <tr>
+                        <td>KKR</td>
+                        <td>$219B</td>
+                        <td>9</td>
+                        <td>Buyout</td>
+                        <td>New York</td>
+                        <td><span class="quartile-badge quartile-badge--q1">Q1</span></td>
+                    </tr>
+                    <tr>
+                        <td>Apollo</td>
+                        <td>$198B</td>
+                        <td>8</td>
+                        <td>Credit / Buyout</td>
+                        <td>New York</td>
+                        <td><span class="quartile-badge quartile-badge--q2">Q2</span></td>
+                    </tr>
+                    <tr>
+                        <td>Carlyle</td>
+                        <td>$156B</td>
+                        <td>11</td>
+                        <td>Buyout</td>
+                        <td>Washington DC</td>
+                        <td><span class="quartile-badge quartile-badge--q1">Q1</span></td>
+                    </tr>
+                    <tr>
+                        <td>TPG</td>
+                        <td>$139B</td>
+                        <td>7</td>
+                        <td>Growth / Buyout</td>
+                        <td>San Francisco</td>
+                        <td><span class="quartile-badge quartile-badge--q1">Q1</span></td>
+                    </tr>
+                    <tr>
+                        <td>Thoma Bravo</td>
+                        <td>$130B</td>
+                        <td>8</td>
+                        <td>Software Buyout</td>
+                        <td>San Francisco</td>
+                        <td><span class="quartile-badge quartile-badge--q1">Q1</span></td>
+                    </tr>
+                    <tr>
+                        <td>Vista Equity</td>
+                        <td>$96B</td>
+                        <td>6</td>
+                        <td>Software Buyout</td>
+                        <td>Austin</td>
+                        <td><span class="quartile-badge quartile-badge--q1">Q1</span></td>
+                    </tr>
+                    <tr>
+                        <td>Silver Lake</td>
+                        <td>$88B</td>
+                        <td>7</td>
+                        <td>Tech Buyout</td>
+                        <td>Menlo Park</td>
+                        <td><span class="quartile-badge quartile-badge--q2">Q2</span></td>
+                    </tr>
+                </tbody>
+            </table>
+            <div class="pagination">
+                <span class="pagination__info">Showing 1-8 of 847</span>
+                <div class="pagination__controls">
+                    <button class="pagination__btn pagination__btn--active">1</button>
+                    <button class="pagination__btn">2</button>
+                    <button class="pagination__btn">3</button>
+                    <button class="pagination__btn">...</button>
+                    <button class="pagination__btn">106</button>
+                </div>
+                <div class="pagination__export">
+                    <button class="btn">CSV</button>
+                    <button class="btn btn--primary">PDF Report</button>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="footer">
+        <div class="footer__inner">
+            <div class="footer__left">
+                <div class="footer__logo">
+                    <svg width="18" height="18" viewBox="178 338 1642 1342"><path fill="#71717a" d="M 906.06 456.444 C 1013.06 451.54 1181.32 469.192 1254.11 558.102 C 1263.17 569.172 1273.33 585.323 1280.59 597.721 C 1303.68 638.719 1331.94 663.908 1376.37 680.42 C 1450.81 708.245 1530.13 722.363 1608.47 734.013 C 1640.37 738.758 1678.68 741.161 1680.55 781.617 C 1682.28 818.94 1666.7 840.274 1651.09 871.924 C 1647.13 879.969 1646.41 897.064 1643.96 906.027 C 1636.02 941.785 1623.71 976.999 1597.86 1004.02 C 1514.99 1092.43 1369.66 1062.52 1261.44 1067.47 C 1177.38 1071.31 1105.8 1099.03 1048.26 1162.62 C 975.971 1242.5 944.623 1365.11 934.834 1469.96 C 931.731 1503.19 932.387 1535.68 934.046 1568.78 C 749.072 1533.1 572.84 1461.67 415.232 1358.48 C 370.661 1329.69 338.316 1304.85 296.156 1274.37 C 335.621 1218.4 361.471 1177.51 391.974 1115.4 C 411.515 1076.45 437.32 1008.58 446.015 965.709 C 475.097 997.843 505.939 1026.14 539.138 1054.24 C 594.827 1101.38 659.595 1154.5 734.972 1162.02 C 803.743 1168.88 855.234 1119.57 874.18 1056.53 C 912.132 930.268 841.888 812.741 817.225 691.851 C 807.783 640.354 810.272 588.344 815.983 536.639 C 816.595 523.627 817.323 512.64 805.282 504.859 C 789.988 494.975 772.729 507.795 770.081 524.213 C 758.302 600.468 761.668 682.518 783.557 756.797 C 811.036 850.044 876.008 997.824 800.049 1084.21 C 786.591 1099.31 767.596 1108.34 747.382 1109.23 C 674.313 1112.89 577.47 1024.85 526.03 978.874 C 497.367 953.257 432.427 893.408 434.611 854.891 C 439.283 772.504 521.125 670.725 573.131 611.809 C 665.061 507.666 768.967 462.016 906.06 456.444 z M 1146.12 621.366 C 1168.59 618.836 1188.87 634.966 1191.47 657.431 C 1194.06 679.895 1177.99 700.223 1155.53 702.881 C 1132.99 705.55 1112.56 689.399 1109.95 666.844 C 1107.35 644.289 1123.56 623.907 1146.12 621.366 z"/></svg>
+                    <span class="footer__logo-text">Firmhound</span>
+                </div>
+                <span class="footer__copyright">2026</span>
+            </div>
+            <div class="footer__right">
+                <a href="#" class="footer__link">Privacy</a>
+                <a href="#" class="footer__link">Terms</a>
+                <button class="footer__mode-toggle" onclick="toggleMode()">
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"<<path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+                    <span id="mode-label">Dark</span>
+                </button>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        let isDarkMode = false;
+        function toggleMode() {
+            isDarkMode = !isDarkMode;
+            document.body.classList.toggle('dark-mode', isDarkMode);
+            document.getElementById('mode-label').textContent = isDarkMode ? 'Light' : 'Dark';
+        }
+    </script>
+</body>
+</html>

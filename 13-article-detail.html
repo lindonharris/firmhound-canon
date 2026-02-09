@@ -1,0 +1,867 @@
+<!DOCTYPE html>
+<html lang="en">
+<!--
+UI POLISH ISSUES FOUND (2026-02-08):
+  1. [SPACING] Hard-coded spacing values → Replaced 19 instances with --space-* variables
+  2. [TYPOGRAPHY] Hard-coded font sizes → Replaced 16 instances with --text-* variables
+  3. [ARTICLE] Article content spacing systematized
+
+FIXED: Systematic design tokens across article detail page
+VERIFIED: Dark mode, typography hierarchy, reading experience
+-->
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="fonts.css">
+    <link rel="stylesheet" href="_responsive.css">
+    <link rel="stylesheet" href="_ui-polish.css">
+    <title>KKR Closes Record $18.4B Infrastructure Fund | Firmhound</title>
+    <!-- Brand Kit Typography: Plus Jakarta Sans + Satoshi + General Sans + Geist Mono -->
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        :root {
+            /* Brand Kit Typography */
+            --font-display: 'Plus Jakarta Sans', sans-serif;
+            --font-heading: 'Satoshi', sans-serif;
+            --font-body: 'General Sans', sans-serif;
+            --font-mono: 'Geist Mono', monospace;
+
+            /* Brand Kit Colors - Primary */
+            --amber: #de8809;
+            --amber-subtle: rgba(222, 136, 9, 0.15);
+            --black: #09090b;
+            --white: #ffffff;
+
+            /* Brand Kit Colors - Zinc Scale */
+            --zinc-50: #fafafa;
+            --zinc-100: #f4f4f5;
+            --zinc-200: #e4e4e7;
+            --zinc-400: #a1a1aa;
+            --zinc-500: #71717a;
+            --zinc-600: #52525b;
+            --zinc-700: #3f3f46;
+            --zinc-800: #27272a;
+            --zinc-900: #18181b;
+            --zinc-950: #09090b;
+            --zinc-1000: #0f0f11;
+
+            /* Brand Kit Colors - Semantic */
+            --link: #2563eb;
+            --link-dark: #60a5fa;
+            --success: #16a34a;
+            --success-bg: rgba(34, 197, 94, 0.15);
+
+            /* Brand Kit Shadows */
+            --shadow-card: 0 1px 3px rgba(0,0,0,0.1);
+            --shadow-elevated: 0 4px 12px rgba(0,0,0,0.08);
+
+            /* Brand Kit Radius */
+            --radius-sm: 4px;
+            --radius-md: 6px;
+            --radius-lg: 8px;
+        }
+
+        /* ======================================================================
+           DARK MODE - Beautiful Edition (Brand Kit Standard)
+           ====================================================================== */
+        body.dark-mode {
+            --bg: var(--zinc-1000);
+            --bg-elevated: var(--zinc-900);
+            --bg-card: var(--zinc-900);
+            --text: #fafafa;
+            --text-secondary: #a1a1aa;
+            --text-muted: #71717a;
+            --border: #27272a;
+            --border-subtle: #18181b;
+        }
+
+        /* Smooth transitions for mode switching */
+        body, .article-main, .article-header, .article-content, .sidebar-card,
+        .entity-tags, .data-callout, h1, h2, h3, h4, p, span, input {
+            transition: background 0.3s ease, color 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        /* Page background */
+        body.dark-mode { background: #0f0f11; color: #fafafa; }
+
+        /* Article Main Card */
+        body.dark-mode .article-main {
+            background: #18181b;
+            box-shadow: 0 0 0 1px rgba(255,255,255,0.02), 0 4px 24px rgba(0,0,0,0.3);
+        }
+
+        body.dark-mode .article-header { border-color: #27272a; }
+        body.dark-mode .article-title { color: #fafafa; }
+        body.dark-mode .article-summary { color: #a1a1aa; }
+        body.dark-mode .article-date { color: #71717a; }
+        body.dark-mode .article-source { color: var(--link-dark); }
+
+        body.dark-mode .article-content p { color: #e4e4e7; }
+        body.dark-mode .article-content h3 { color: #fafafa; }
+        body.dark-mode .article-quote { color: #a1a1aa; border-color: var(--amber); }
+        body.dark-mode .article-quote cite { color: #71717a; }
+
+        /* Data Callout */
+        body.dark-mode .data-callout {
+            background: #27272a;
+            box-shadow: none;
+        }
+        body.dark-mode .data-callout-title { color: #71717a; }
+        body.dark-mode .data-value { color: #fafafa; }
+        body.dark-mode .data-label { color: #71717a; }
+
+        /* Entity Tags */
+        body.dark-mode .entity-tags {
+            background: #18181b;
+            border-color: #27272a;
+        }
+        body.dark-mode .entity-tag {
+            background: #27272a;
+            color: #fafafa;
+            box-shadow: none;
+        }
+        body.dark-mode .entity-tag:hover { color: var(--link-dark); }
+        body.dark-mode .entity-tag-type { color: #71717a; }
+
+        /* Sidebar */
+        body.dark-mode .sidebar-card {
+            background: #18181b;
+            box-shadow: 0 0 0 1px rgba(255,255,255,0.02), 0 4px 24px rgba(0,0,0,0.3);
+        }
+        body.dark-mode .sidebar-title { color: #71717a; }
+        body.dark-mode .entity-item { border-color: #27272a; }
+        body.dark-mode .entity-info h4 { color: #fafafa; }
+        body.dark-mode .entity-info span { color: #71717a; }
+
+        body.dark-mode .related-article { border-color: #27272a; }
+        body.dark-mode .related-article h4 { color: #fafafa; }
+        body.dark-mode .related-article:hover h4 { color: var(--link-dark); }
+        body.dark-mode .related-article span { color: #71717a; }
+
+        body.dark-mode .action-btn {
+            background: transparent;
+            border-color: #3f3f46;
+            color: #fafafa;
+        }
+        body.dark-mode .action-btn:hover {
+            background: #27272a;
+            border-color: #52525b;
+        }
+        body.dark-mode .export-link { color: var(--link-dark); }
+
+        body {
+            font-family: var(--font-body);
+            font-size: var(--text-base);
+            color: var(--black);
+            background: var(--zinc-50);
+            -webkit-font-smoothing: antialiased;
+            line-height: 1.5;
+        }
+
+        /* ======================================================================
+           NAVIGATION - Brand Kit: Always dark, 48px height, Plus Jakarta Sans logo
+           ====================================================================== */
+        .nav {
+            height: 48px;
+            background: var(--black);
+            display: flex;
+            align-items: center;
+            padding: 0 24px;
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            z-index: 100;
+            border-bottom: 1px solid var(--zinc-800);
+        }
+        .nav__logo {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            text-decoration: none;
+            margin-right: 32px;
+        }
+        .nav__logo-text {
+            font-family: var(--font-display);
+            font-weight: 700;
+            font-size: 15px;
+            color: var(--white);
+            letter-spacing: -0.01em;
+        }
+        .nav__links { display: flex; gap: 4px; }
+        .nav__link {
+            color: var(--zinc-400);
+            text-decoration: none;
+            font-family: var(--font-body);
+            font-size: var(--text-sm);
+            font-weight: 500;
+            padding: 6px 12px;
+            border-radius: var(--radius-sm);
+            transition: all 0.15s;
+        }
+        .nav__link:hover { color: var(--white); background: var(--zinc-800); }
+        .nav__link--active { color: var(--white); }
+
+        /* Dropdown */
+        .nav__dropdown {
+            position: relative;
+        }
+        .nav__dropdown-trigger {
+            display: flex;
+            align-items: center;
+            gap: 4px;
+            color: var(--zinc-400);
+            font-family: var(--font-body);
+            font-size: var(--text-sm);
+            font-weight: 500;
+            padding: 6px 12px;
+            border-radius: var(--radius-sm);
+            transition: all 0.15s;
+            cursor: pointer;
+            background: none;
+            border: none;
+        }
+        .nav__dropdown-trigger:hover { color: var(--white); background: var(--zinc-800); }
+        .nav__dropdown-trigger svg {
+            width: 12px;
+            height: 12px;
+            transition: transform 0.15s;
+        }
+        .nav__dropdown:hover .nav__dropdown-trigger svg { transform: rotate(180deg); }
+        .nav__dropdown-menu {
+            position: absolute;
+            top: 100%;
+            left: 0;
+            margin-top: 4px;
+            background: var(--zinc-900);
+            border: 1px solid var(--zinc-800);
+            border-radius: var(--radius-lg);
+            padding: 6px;
+            min-width: 160px;
+            opacity: 0;
+            visibility: hidden;
+            transform: translateY(-8px);
+            transition: all 0.15s;
+            box-shadow: 0 8px 24px rgba(0,0,0,0.4);
+        }
+        .nav__dropdown:hover .nav__dropdown-menu {
+            opacity: 1;
+            visibility: visible;
+            transform: translateY(0);
+        }
+        .nav__dropdown-item {
+            display: block;
+            padding: 8px 12px;
+            color: var(--zinc-400);
+            text-decoration: none;
+            font-family: var(--font-body);
+            font-size: var(--text-sm);
+            border-radius: var(--radius-sm);
+            transition: all 0.15s;
+        }
+        .nav__dropdown-item:hover {
+            color: var(--white);
+            background: var(--zinc-800);
+        }
+        .nav__right { margin-left: auto; display: flex; align-items: center; gap: var(--space-md); }
+        .nav__search {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            background: var(--zinc-800);
+            padding: 6px 10px;
+            border-radius: var(--radius-sm);
+            font-family: var(--font-body);
+            font-size: 12px;
+            color: var(--zinc-500);
+        }
+        .nav__search kbd {
+            font-family: var(--font-mono);
+            font-size: 10px;
+            background: var(--zinc-700);
+            padding: 2px 5px;
+            border-radius: 3px;
+            color: var(--zinc-400);
+        }
+        .nav__live {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            font-family: var(--font-mono);
+            font-size: 10px;
+            color: #22c55e;
+            letter-spacing: 0.02em;
+        }
+        .nav__live-dot {
+            width: 6px;
+            height: 6px;
+            background: #22c55e;
+            border-radius: 50%;
+            animation: pulse 2s infinite;
+            box-shadow: 0 0 8px rgba(34, 197, 94, 0.5);
+        }
+        @keyframes pulse {
+            0%, 100% { opacity: 1; transform: scale(1); }
+            50% { opacity: 0.5; transform: scale(0.9); }
+        }
+
+        /* ======================================================================
+           MAIN LAYOUT
+           ====================================================================== */
+        main { padding-top: 48px; }
+
+        .article-container {
+            max-width: 1120px;
+            margin: 0 auto;
+            padding: var(--space-lg);
+            display: grid;
+            grid-template-columns: 1fr 300px;
+            gap: var(--space-lg);
+        }
+
+        /* BRAND KIT: Cards use shadow, no border */
+        .article-main {
+            background: var(--white);
+            box-shadow: var(--shadow-card);
+            border-radius: var(--radius-lg);
+            overflow: hidden;
+        }
+
+        .article-header {
+            padding: var(--space-lg);
+            border-bottom: 1px solid var(--zinc-100);
+        }
+
+        .article-meta {
+            display: flex;
+            align-items: center;
+            gap: var(--space-sm);
+            margin-bottom: var(--space-sm);
+        }
+
+        /* BRAND KIT: Source label uses Geist Mono */
+        .article-source {
+            font-family: var(--font-mono);
+            font-size: 10px;
+            font-weight: 500;
+            color: var(--link);
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+        }
+
+        /* BRAND KIT: Date uses Geist Mono */
+        .article-date {
+            font-family: var(--font-mono);
+            font-size: var(--text-xs);
+            color: var(--zinc-500);
+        }
+
+        /* BRAND KIT: Badges use amber subtle, Plus Jakarta Sans */
+        .article-badge {
+            font-family: var(--font-display);
+            font-size: 10px;
+            font-weight: 600;
+            padding: 3px 8px;
+            border-radius: var(--radius-sm);
+            background: var(--amber-subtle);
+            color: var(--amber);
+            text-transform: uppercase;
+            letter-spacing: 0.04em;
+        }
+
+        /* BRAND KIT: Article title uses display large */
+        .article-title {
+            font-family: var(--font-display);
+            font-size: var(--text-3xl);
+            font-weight: 700;
+            letter-spacing: -0.02em;
+            line-height: 1.2;
+            margin-bottom: var(--space-sm);
+        }
+
+        .article-summary {
+            font-family: var(--font-body);
+            font-size: 15px;
+            color: var(--zinc-600);
+            line-height: 1.6;
+        }
+
+        .article-content {
+            padding: var(--space-lg);
+        }
+
+        .article-content p {
+            font-family: var(--font-body);
+            font-size: 15px;
+            line-height: 1.7;
+            margin-bottom: var(--space-md);
+            color: var(--black);
+        }
+
+        /* BRAND KIT: Subheadings use Satoshi */
+        .article-content h3 {
+            font-family: var(--font-heading);
+            font-size: 18px;
+            font-weight: 600;
+            margin: 24px 0 12px;
+        }
+
+        /* BRAND KIT: Quote border uses amber */
+        .article-quote {
+            border-left: 3px solid var(--amber);
+            padding-left: 16px;
+            margin: 20px 0;
+            font-style: italic;
+            color: var(--zinc-600);
+        }
+
+        .article-quote cite {
+            display: block;
+            font-style: normal;
+            font-family: var(--font-body);
+            font-size: var(--text-sm);
+            color: var(--zinc-500);
+            margin-top: 8px;
+        }
+
+        /* BRAND KIT: Data Callout - shadow card style */
+        .data-callout {
+            background: var(--zinc-50);
+            box-shadow: inset 0 0 0 1px var(--zinc-200);
+            border-radius: var(--radius-md);
+            padding: var(--space-md);
+            margin: 20px 0;
+        }
+
+        /* BRAND KIT: Section labels use Geist Mono */
+        .data-callout-title {
+            font-family: var(--font-mono);
+            font-size: 10px;
+            font-weight: 500;
+            color: var(--zinc-500);
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+            margin-bottom: var(--space-sm);
+        }
+
+        .data-callout-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: var(--space-md);
+        }
+
+        .data-item {
+            text-align: center;
+        }
+
+        /* BRAND KIT: Data values use Geist Mono */
+        .data-value {
+            font-family: var(--font-mono);
+            font-size: var(--text-xl);
+            font-weight: 500;
+            color: var(--black);
+        }
+
+        .data-value.gold { color: var(--amber); }
+
+        .data-label {
+            font-family: var(--font-mono);
+            font-size: 10px;
+            color: var(--zinc-500);
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+            margin-top: 4px;
+        }
+
+        /* Entity Tags */
+        .entity-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: var(--space-xs);
+            padding: 16px 24px;
+            border-top: 1px solid var(--zinc-100);
+            background: var(--zinc-50);
+        }
+
+        .entity-tag {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            font-family: var(--font-body);
+            font-size: 12px;
+            font-weight: 500;
+            padding: 5px 12px;
+            background: var(--white);
+            box-shadow: var(--shadow-card);
+            border-radius: 100px;
+            text-decoration: none;
+            color: var(--black);
+            transition: all 0.15s;
+        }
+
+        /* BRAND KIT: Links are blue on hover */
+        .entity-tag:hover { color: var(--link); }
+
+        /* BRAND KIT: Tag type labels use Geist Mono */
+        .entity-tag-type {
+            font-family: var(--font-mono);
+            font-size: 9px;
+            font-weight: 500;
+            color: var(--zinc-500);
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+        }
+
+        /* Sidebar */
+        .sidebar { display: flex; flex-direction: column; gap: var(--space-md); }
+
+        /* BRAND KIT: Cards use shadow, no border */
+        .sidebar-card {
+            background: var(--white);
+            box-shadow: var(--shadow-card);
+            border-radius: var(--radius-lg);
+            padding: var(--space-md);
+        }
+
+        /* BRAND KIT: Section titles use Geist Mono */
+        .sidebar-title {
+            font-family: var(--font-mono);
+            font-size: 10px;
+            font-weight: 500;
+            color: var(--zinc-500);
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+            margin-bottom: var(--space-sm);
+        }
+
+        /* Related Entities */
+        .entity-item {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding: 10px 0;
+            border-bottom: 1px solid var(--zinc-100);
+            text-decoration: none;
+            color: inherit;
+            transition: opacity 0.15s;
+        }
+
+        .entity-item:last-child { border-bottom: none; }
+        .entity-item:hover { opacity: 0.7; }
+
+        .entity-avatar {
+            width: 36px;
+            height: 36px;
+            background: linear-gradient(135deg, var(--zinc-800) 0%, var(--zinc-700) 100%);
+            border-radius: var(--radius-sm);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-family: var(--font-display);
+            font-size: 10px;
+            font-weight: 600;
+            color: var(--white);
+        }
+
+        .entity-info h4 {
+            font-family: var(--font-heading);
+            font-size: var(--text-sm);
+            font-weight: 600;
+        }
+
+        /* BRAND KIT: Meta info uses Geist Mono */
+        .entity-info span {
+            font-family: var(--font-mono);
+            font-size: var(--text-xs);
+            color: var(--zinc-500);
+        }
+
+        /* Related Articles */
+        .related-article {
+            padding: 10px 0;
+            border-bottom: 1px solid var(--zinc-100);
+            text-decoration: none;
+            color: inherit;
+            display: block;
+        }
+
+        .related-article:last-child { border-bottom: none; }
+
+        /* BRAND KIT: Links are blue on hover */
+        .related-article:hover h4 { color: var(--link); }
+
+        .related-article h4 {
+            font-family: var(--font-heading);
+            font-size: var(--text-sm);
+            font-weight: 600;
+            line-height: 1.3;
+            margin-bottom: 4px;
+            transition: color 0.15s;
+        }
+
+        .related-article span {
+            font-family: var(--font-mono);
+            font-size: var(--text-xs);
+            color: var(--zinc-500);
+        }
+
+        /* BRAND KIT: Action buttons - secondary style */
+        .action-buttons {
+            display: flex;
+            gap: var(--space-xs);
+        }
+
+        .action-btn {
+            flex: 1;
+            font-family: var(--font-display);
+            font-size: 12px;
+            font-weight: 600;
+            padding: 8px 12px;
+            border: 1px solid var(--zinc-200);
+            background: var(--white);
+            border-radius: var(--radius-md);
+            cursor: pointer;
+            transition: all 0.15s;
+        }
+
+        .action-btn:hover { background: var(--zinc-50); border-color: var(--zinc-400); }
+
+        .action-btn--external {
+            background: transparent;
+            color: var(--link);
+            border-color: var(--link);
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 6px;
+            text-decoration: none;
+        }
+        .action-btn--external:hover {
+            background: var(--link);
+            color: var(--white);
+            border-color: var(--link);
+        }
+        .action-btn--external svg {
+            width: 12px;
+            height: 12px;
+        }
+        body.dark-mode .action-btn--external {
+            color: var(--link-dark);
+            border-color: var(--link-dark);
+        }
+        body.dark-mode .action-btn--external:hover {
+            background: var(--link-dark);
+            color: #18181b;
+        }
+
+        /* BRAND KIT: Links are blue */
+        .export-link {
+            font-family: var(--font-body);
+            font-size: 12px;
+            font-weight: 500;
+            color: var(--link);
+            text-decoration: none;
+        }
+
+        .export-link:hover { text-decoration: underline; }
+    </style>
+</head>
+<body class="dark-mode">
+    <nav class="nav">
+        <a href="18-about.html" class="nav__logo">
+            <svg width="20" height="20" viewBox="178 338 1642 1342"><path fill="#de8809" d="M 906.06 456.444 C 1013.06 451.54 1181.32 469.192 1254.11 558.102 C 1263.17 569.172 1273.33 585.323 1280.59 597.721 C 1303.68 638.719 1331.94 663.908 1376.37 680.42 C 1450.81 708.245 1530.13 722.363 1608.47 734.013 C 1640.37 738.758 1678.68 741.161 1680.55 781.617 C 1682.28 818.94 1666.7 840.274 1651.09 871.924 C 1647.13 879.969 1646.41 897.064 1643.96 906.027 C 1636.02 941.785 1623.71 976.999 1597.86 1004.02 C 1514.99 1092.43 1369.66 1062.52 1261.44 1067.47 C 1177.38 1071.31 1105.8 1099.03 1048.26 1162.62 C 975.971 1242.5 944.623 1365.11 934.834 1469.96 C 931.731 1503.19 932.387 1535.68 934.046 1568.78 C 749.072 1533.1 572.84 1461.67 415.232 1358.48 C 370.661 1329.69 338.316 1304.85 296.156 1274.37 C 335.621 1218.4 361.471 1177.51 391.974 1115.4 C 411.515 1076.45 437.32 1008.58 446.015 965.709 C 475.097 997.843 505.939 1026.14 539.138 1054.24 C 594.827 1101.38 659.595 1154.5 734.972 1162.02 C 803.743 1168.88 855.234 1119.57 874.18 1056.53 C 912.132 930.268 841.888 812.741 817.225 691.851 C 807.783 640.354 810.272 588.344 815.983 536.639 C 816.595 523.627 817.323 512.64 805.282 504.859 C 789.988 494.975 772.729 507.795 770.081 524.213 C 758.302 600.468 761.668 682.518 783.557 756.797 C 811.036 850.044 876.008 997.824 800.049 1084.21 C 786.591 1099.31 767.596 1108.34 747.382 1109.23 C 674.313 1112.89 577.47 1024.85 526.03 978.874 C 497.367 953.257 432.427 893.408 434.611 854.891 C 439.283 772.504 521.125 670.725 573.131 611.809 C 665.061 507.666 768.967 462.016 906.06 456.444 z M 1146.12 621.366 C 1168.59 618.836 1188.87 634.966 1191.47 657.431 C 1194.06 679.895 1177.99 700.223 1155.53 702.881 C 1132.99 705.55 1112.56 689.399 1109.95 666.844 C 1107.35 644.289 1123.56 623.907 1146.12 621.366 z"/></svg>
+            <span class="nav__logo-text">Firmhound</span>
+        </a>
+        <div class="nav__links">
+            <a href="02-news-feed.html" class="nav__link nav__link--active">News</a>
+            <div class="nav__dropdown">
+                <button class="nav__dropdown-trigger">
+                    Search
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"<<path d="M6 9l6 6 6-6"/></svg>
+                </button>
+                <div class="nav__dropdown-menu">
+                    <a href="03-gp-screener.html" class="nav__dropdown-item">GPs</a>
+                    <a href="04-lp-screener.html" class="nav__dropdown-item">LPs</a>
+                    <a href="05-fund-screener.html" class="nav__dropdown-item">Funds</a>
+                    <a href="06-person-screener.html" class="nav__dropdown-item">People</a>
+                </div>
+            </div>
+            <a href="11-watchlists.html" class="nav__link">Watchlists</a>
+            <a href="15-alerts.html" class="nav__link">Alerts</a>
+            <a href="17-developer-portal.html" class="nav__link">Developers</a>
+            <a href="18-about.html" class="nav__link">About</a>
+        </div>
+        <div class="nav__right">
+            <div class="nav__search">
+                <span>Search funds, GPs, LPs...</span>
+                <kbd>/</kbd>
+            </div>
+        </div>
+    </nav>
+
+    <main>
+        <div class="article-container">
+            <article class="article-main">
+                <header class="article-header">
+                    <div class="article-meta">
+                        <span class="article-source">Wall Street Journal</span>
+                        <span class="article-date">Jan 15, 2026 | 09:42 EST</span>
+                        <span class="article-badge">Premium</span>
+                    </div>
+                    <h1 class="article-title">KKR Closes Record $18.4B Infrastructure Fund as Institutional Demand Surges</h1>
+                    <p class="article-summary">The private equity giant's latest infrastructure vehicle exceeded its $15B target, reflecting strong institutional appetite for real assets amid economic uncertainty.</p>
+                </header>
+
+                <div class="article-content">
+                    <p>KKR & Co. announced the final close of its Global Infrastructure Investors V fund at $18.4 billion, surpassing its initial target and marking the largest infrastructure fund raised by a private equity firm to date.</p>
+
+                    <div class="data-callout">
+                        <div class="data-callout-title">Fund Details</div>
+                        <div class="data-callout-grid">
+                            <div class="data-item">
+                                <div class="data-value gold">$18.4B</div>
+                                <div class="data-label">Final Close</div>
+                            </div>
+                            <div class="data-item">
+                                <div class="data-value">$15.0B</div>
+                                <div class="data-label">Target</div>
+                            </div>
+                            <div class="data-item">
+                                <div class="data-value">123%</div>
+                                <div class="data-label">Oversubscribed</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <p>The fund attracted commitments from over 200 limited partners globally, including sovereign wealth funds, public pension plans, and insurance companies. CalPERS committed $750 million, while the Abu Dhabi Investment Authority contributed $500 million, according to people familiar with the matter.</p>
+
+                    <h3>Strategic Focus Areas</h3>
+
+                    <p>KKR plans to deploy the capital across energy transition, digital infrastructure, and transportation assets, with a particular emphasis on decarbonization investments. The firm has already identified a pipeline of opportunities totaling over $25 billion.</p>
+
+                    <blockquote class="article-quote">
+                        "Infrastructure has evolved from a niche allocation to a core component of institutional portfolios. LPs are seeking stable, inflation-protected returns in an uncertain environment."
+                        <cite>-- Raj Agrawal, Partner & Head of Infrastructure at KKR</cite>
+                    </blockquote>
+
+                    <p>The fundraise comes as competition intensifies among alternative asset managers for infrastructure capital. Blackstone and Brookfield have also raised record infrastructure funds in recent years, reflecting broader institutional interest in real assets.</p>
+
+                    <h3>Market Context</h3>
+
+                    <p>Global infrastructure fundraising reached $142 billion in 2025, up 28% from the prior year. The sector has benefited from government spending initiatives and the energy transition, which requires an estimated $4 trillion annually through 2050.</p>
+
+                    <p>KKR's infrastructure business now manages over $75 billion in assets, making it one of the largest dedicated infrastructure investors globally. The firm has generated a 15% net IRR across its infrastructure funds since inception.</p>
+                </div>
+
+                <div class="entity-tags">
+                    <a href="07-gp-profile.html" class="entity-tag">
+                        <span class="entity-tag-type">GP</span> KKR & Co.
+                    </a>
+                    <a href="08-lp-profile.html" class="entity-tag">
+                        <span class="entity-tag-type">LP</span> CalPERS
+                    </a>
+                    <a href="08-lp-profile.html" class="entity-tag">
+                        <span class="entity-tag-type">LP</span> ADIA
+                    </a>
+                    <a href="09-fund-profile.html" class="entity-tag">
+                        <span class="entity-tag-type">Fund</span> GII V
+                    </a>
+                    <a href="10-person-profile.html" class="entity-tag">
+                        <span class="entity-tag-type">Person</span> Raj Agrawal
+                    </a>
+                </div>
+            </article>
+
+            <aside class="sidebar">
+                <div class="sidebar-card">
+                    <div class="sidebar-title">Featured Entities</div>
+                    <a href="07-gp-profile.html" class="entity-item">
+                        <div class="entity-avatar">KKR</div>
+                        <div class="entity-info">
+                            <h4>KKR & Co.</h4>
+                            <span>$553B AUM | Infrastructure</span>
+                        </div>
+                    </a>
+                    <a href="08-lp-profile.html" class="entity-item">
+                        <div class="entity-avatar">CP</div>
+                        <div class="entity-info">
+                            <h4>CalPERS</h4>
+                            <span>$503B AUM | Pension</span>
+                        </div>
+                    </a>
+                    <a href="09-fund-profile.html" class="entity-item">
+                        <div class="entity-avatar">GII</div>
+                        <div class="entity-info">
+                            <h4>Global Infra Investors V</h4>
+                            <span>2026 Vintage | $18.4B</span>
+                        </div>
+                    </a>
+                </div>
+
+                <div class="sidebar-card">
+                    <div class="sidebar-title">Related News</div>
+                    <a href="13-article-detail.html" class="related-article">
+                        <h4>Blackstone Infrastructure IV Reaches $14B First Close</h4>
+                        <span>Jan 14, 2026</span>
+                    </a>
+                    <a href="13-article-detail.html" class="related-article">
+                        <h4>Brookfield Targets $25B for Next Infra Vehicle</h4>
+                        <span>Jan 12, 2026</span>
+                    </a>
+                    <a href="13-article-detail.html" class="related-article">
+                        <h4>CalPERS Increases Private Markets Target to 40%</h4>
+                        <span>Jan 10, 2026</span>
+                    </a>
+                </div>
+
+                <div class="sidebar-card">
+                    <div class="sidebar-title">Actions</div>
+                    <div class="action-buttons">
+                        <button class="action-btn">+ Watchlist</button>
+                        <button class="action-btn">Share</button>
+                    </div>
+                    <div class="action-buttons" style="margin-top: 8px;">
+                        <a href="https://www.wsj.com" target="_blank" rel="noopener" class="action-btn action-btn--external">
+                            Read Original
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"<<path d="M18 13v6a2 2 0 01-2 2H5a2 2 0 01-2-2V8a2 2 0 012-2h6M15 3h6v6M10 14L21 3"/></svg>
+                        </a>
+                    </div>
+                    <div style="margin-top: 12px;">
+                        <a href="16-data-export.html" class="export-link">Export to Report</a>
+                    </div>
+                </div>
+            </aside>
+        </div>
+    </main>
+
+<footer style="background: #09090b; padding: 32px 24px; margin-top: 48px;">
+    <div style="max-width: 1200px; margin: 0 auto; display: flex; align-items: center; justify-content: space-between;">
+        <div style="display: flex; align-items: center; gap: var(--space-lg);">
+            <div style="display: flex; align-items: center; gap: 6px;">
+                <svg width="18" height="18" viewBox="178 338 1642 1342"><path fill="#71717a" d="M 906.06 456.444 C 1013.06 451.54 1181.32 469.192 1254.11 558.102 C 1263.17 569.172 1273.33 585.323 1280.59 597.721 C 1303.68 638.719 1331.94 663.908 1376.37 680.42 C 1450.81 708.245 1530.13 722.363 1608.47 734.013 C 1640.37 738.758 1678.68 741.161 1680.55 781.617 C 1682.28 818.94 1666.7 840.274 1651.09 871.924 C 1647.13 879.969 1646.41 897.064 1643.96 906.027 C 1636.02 941.785 1623.71 976.999 1597.86 1004.02 C 1514.99 1092.43 1369.66 1062.52 1261.44 1067.47 C 1177.38 1071.31 1105.8 1099.03 1048.26 1162.62 C 975.971 1242.5 944.623 1365.11 934.834 1469.96 C 931.731 1503.19 932.387 1535.68 934.046 1568.78 C 749.072 1533.1 572.84 1461.67 415.232 1358.48 C 370.661 1329.69 338.316 1304.85 296.156 1274.37 C 335.621 1218.4 361.471 1177.51 391.974 1115.4 C 411.515 1076.45 437.32 1008.58 446.015 965.709 C 475.097 997.843 505.939 1026.14 539.138 1054.24 C 594.827 1101.38 659.595 1154.5 734.972 1162.02 C 803.743 1168.88 855.234 1119.57 874.18 1056.53 C 912.132 930.268 841.888 812.741 817.225 691.851 C 807.783 640.354 810.272 588.344 815.983 536.639 C 816.595 523.627 817.323 512.64 805.282 504.859 C 789.988 494.975 772.729 507.795 770.081 524.213 C 758.302 600.468 761.668 682.518 783.557 756.797 C 811.036 850.044 876.008 997.824 800.049 1084.21 C 786.591 1099.31 767.596 1108.34 747.382 1109.23 C 674.313 1112.89 577.47 1024.85 526.03 978.874 C 497.367 953.257 432.427 893.408 434.611 854.891 C 439.283 772.504 521.125 670.725 573.131 611.809 C 665.061 507.666 768.967 462.016 906.06 456.444 z M 1146.12 621.366 C 1168.59 618.836 1188.87 634.966 1191.47 657.431 C 1194.06 679.895 1177.99 700.223 1155.53 702.881 C 1132.99 705.55 1112.56 689.399 1109.95 666.844 C 1107.35 644.289 1123.56 623.907 1146.12 621.366 z"/></svg>
+                <span style="font-family: 'Plus Jakarta Sans'; font-size: var(--text-base); font-weight: 600; color: #71717a;">Firmhound</span>
+            </div>
+            <span style="font-family: 'Geist Mono'; font-size: var(--text-xs); color: #52525b;">© 2026</span>
+        </div>
+        <div style="display: flex; align-items: center; gap: var(--space-lg);">
+            <a href="#" style="font-family: 'General Sans'; font-size: var(--text-sm); color: #71717a; text-decoration: none;">Privacy</a>
+            <a href="#" style="font-family: 'General Sans'; font-size: var(--text-sm); color: #71717a; text-decoration: none;">Terms</a>
+            <button onclick="toggleMode()" style="display: flex; align-items: center; gap: 6px; background: transparent; color: #a1a1aa; border: 1px solid #3f3f46; padding: 6px 12px; border-radius: 6px; font-family: 'General Sans'; font-size: 12px; cursor: pointer;">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"<<path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+                <span>Light</span>
+            </button>
+        </div>
+    </div>
+</footer>
+
+<script>
+let isDarkMode = true;
+function toggleMode() {
+    isDarkMode = !isDarkMode;
+    document.body.classList.toggle('dark-mode', isDarkMode);
+    const label = document.querySelector('footer button span');
+    if (label) label.textContent = isDarkMode ? 'Light' : 'Dark';
+}
+</script>
+</body>
+</html>

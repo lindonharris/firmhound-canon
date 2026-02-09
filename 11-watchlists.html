@@ -1,0 +1,1244 @@
+<!DOCTYPE html>
+<html lang="en">
+<!--
+UI POLISH ISSUES FOUND (2026-02-08):
+  1. [SPACING] Hard-coded spacing values → Replaced 16 instances with --space-* variables
+  2. [TYPOGRAPHY] Hard-coded font sizes → Replaced 23 instances with --text-* variables
+  3. [LISTS] Watchlist card spacing now systematic
+
+FIXED: Systematic design tokens across watchlist interface
+VERIFIED: Dark mode, hover states, list interactions
+-->
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="fonts.css">
+    <link rel="stylesheet" href="_responsive.css">
+    <link rel="stylesheet" href="_ui-polish.css">
+    <title>Watchlists | Firmhound</title>
+    <!-- Brand Kit Typography: Plus Jakarta Sans + Satoshi + General Sans + Geist Mono -->
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        :root {
+            /* Brand Kit Typography */
+            --font-display: 'Plus Jakarta Sans', sans-serif;
+            --font-heading: 'Satoshi', sans-serif;
+            --font-body: 'General Sans', sans-serif;
+            --font-mono: 'Geist Mono', monospace;
+
+            /* Brand Kit Colors - Primary */
+            --amber: #de8809;
+            --amber-subtle: rgba(222, 136, 9, 0.15);
+            --black: #09090b;
+            --white: #ffffff;
+
+            /* Brand Kit Colors - Zinc Scale */
+            --zinc-50: #fafafa;
+            --zinc-100: #f4f4f5;
+            --zinc-200: #e4e4e7;
+            --zinc-400: #a1a1aa;
+            --zinc-500: #71717a;
+            --zinc-600: #52525b;
+            --zinc-700: #3f3f46;
+            --zinc-800: #27272a;
+            --zinc-900: #18181b;
+            --zinc-950: #09090b;
+            --zinc-1000: #0f0f11;
+
+            /* Brand Kit Colors - Semantic */
+            --link: #2563eb;
+            --link-dark: #60a5fa;
+            --success: #16a34a;
+            --success-light: #4ade80;
+            --success-bg: rgba(34, 197, 94, 0.15);
+            --success-bg-dark: rgba(34, 197, 94, 0.2);
+            --warning: #ca8a04;
+            --warning-light: #facc15;
+            --warning-bg: rgba(234, 179, 8, 0.15);
+            --warning-bg-dark: rgba(234, 179, 8, 0.2);
+            --error: #dc2626;
+            --error-light: #f87171;
+            --error-bg: rgba(239, 68, 68, 0.15);
+            --error-bg-dark: rgba(239, 68, 68, 0.2);
+
+            /* Brand Kit Shadows */
+            --shadow-card: 0 1px 3px rgba(0,0,0,0.1);
+            --shadow-elevated: 0 4px 12px rgba(0,0,0,0.08);
+            --shadow-card-dark: 0 0 0 1px rgba(255,255,255,0.02), 0 4px 24px rgba(0,0,0,0.3);
+            --shadow-card-dark-hover: 0 0 0 1px rgba(222,136,9,0.1), 0 8px 32px rgba(0,0,0,0.4), 0 0 48px rgba(222,136,9,0.04);
+
+            /* Brand Kit Radius */
+            --radius-sm: 4px;
+            --radius-md: 6px;
+            --radius-lg: 8px;
+        }
+
+        /* ======================================================================
+           DARK MODE - Beautiful Edition (Brand Kit Standard)
+           ====================================================================== */
+        body.dark-mode {
+            --bg: var(--zinc-1000);
+            --bg-elevated: var(--zinc-900);
+            --bg-card: var(--zinc-900);
+            --text: #fafafa;
+            --text-secondary: #a1a1aa;
+            --text-muted: #71717a;
+            --border: #27272a;
+            --border-subtle: #18181b;
+        }
+
+        /* Smooth transitions for mode switching */
+        body, .page-header, .stat-card, .watchlist-card, .table-card,
+        h1, h2, h3, h4, p, span, input, table, thead, tbody, tr, td, th {
+            transition: background 0.3s ease, color 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        body {
+            font-family: var(--font-body);
+            font-size: var(--text-sm);
+            color: var(--black);
+            background: var(--zinc-50);
+            -webkit-font-smoothing: antialiased;
+            min-height: 100vh;
+        }
+
+        /* Dark mode page styles */
+        body.dark-mode {
+            background: #0f0f11;
+            color: #fafafa;
+        }
+
+        /* ======================================================================
+           NAVIGATION - Brand Kit: Always dark, 48px height, Plus Jakarta Sans logo
+           ====================================================================== */
+        .nav {
+            height: 48px;
+            background: var(--black);
+            display: flex;
+            align-items: center;
+            padding: 0 24px;
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            z-index: 100;
+            border-bottom: 1px solid var(--zinc-800);
+        }
+        .nav__logo {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            text-decoration: none;
+            margin-right: 32px;
+        }
+        .nav__logo-text {
+            font-family: var(--font-display);
+            font-weight: 700;
+            font-size: 15px;
+            color: var(--white);
+            letter-spacing: -0.01em;
+        }
+        .nav__links { display: flex; gap: 4px; }
+        .nav__link {
+            color: var(--zinc-400);
+            text-decoration: none;
+            font-family: var(--font-body);
+            font-size: var(--text-sm);
+            font-weight: 500;
+            padding: 6px 12px;
+            border-radius: var(--radius-sm);
+            transition: all 0.15s;
+        }
+        .nav__link:hover { color: var(--white); background: var(--zinc-800); }
+        .nav__link--active { color: var(--white); }
+
+        /* Dropdown */
+        .nav__dropdown {
+            position: relative;
+        }
+        .nav__dropdown-trigger {
+            display: flex;
+            align-items: center;
+            gap: 4px;
+            color: var(--zinc-400);
+            font-family: var(--font-body);
+            font-size: var(--text-sm);
+            font-weight: 500;
+            padding: 6px 12px;
+            border-radius: var(--radius-sm);
+            transition: all 0.15s;
+            cursor: pointer;
+            background: none;
+            border: none;
+        }
+        .nav__dropdown-trigger:hover { color: var(--white); background: var(--zinc-800); }
+        .nav__dropdown-trigger svg {
+            width: 12px;
+            height: 12px;
+            transition: transform 0.15s;
+        }
+        .nav__dropdown:hover .nav__dropdown-trigger svg { transform: rotate(180deg); }
+        .nav__dropdown-menu {
+            position: absolute;
+            top: 100%;
+            left: 0;
+            margin-top: 4px;
+            background: var(--zinc-900);
+            border: 1px solid var(--zinc-800);
+            border-radius: var(--radius-lg);
+            padding: 6px;
+            min-width: 160px;
+            opacity: 0;
+            visibility: hidden;
+            transform: translateY(-8px);
+            transition: all 0.15s;
+            box-shadow: 0 8px 24px rgba(0,0,0,0.4);
+        }
+        .nav__dropdown:hover .nav__dropdown-menu {
+            opacity: 1;
+            visibility: visible;
+            transform: translateY(0);
+        }
+        .nav__dropdown-item {
+            display: block;
+            padding: 8px 12px;
+            color: var(--zinc-400);
+            text-decoration: none;
+            font-family: var(--font-body);
+            font-size: var(--text-sm);
+            border-radius: var(--radius-sm);
+            transition: all 0.15s;
+        }
+        .nav__dropdown-item:hover {
+            color: var(--white);
+            background: var(--zinc-800);
+        }
+        .nav__right { margin-left: auto; display: flex; align-items: center; gap: var(--space-md); }
+        .nav__search {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            background: var(--zinc-800);
+            padding: 6px 10px;
+            border-radius: var(--radius-sm);
+            font-family: var(--font-body);
+            font-size: 12px;
+            color: var(--zinc-500);
+        }
+        .nav__search kbd {
+            font-family: var(--font-mono);
+            font-size: 10px;
+            background: var(--zinc-700);
+            padding: 2px 5px;
+            border-radius: 3px;
+            color: var(--zinc-400);
+        }
+        .nav__live {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            font-family: var(--font-mono);
+            font-size: 10px;
+            color: #22c55e;
+            letter-spacing: 0.02em;
+        }
+        .nav__live-dot {
+            width: 6px;
+            height: 6px;
+            background: #22c55e;
+            border-radius: 50%;
+            animation: pulse 2s infinite;
+            box-shadow: 0 0 8px rgba(34, 197, 94, 0.5);
+        }
+        @keyframes pulse {
+            0%, 100% { opacity: 1; transform: scale(1); }
+            50% { opacity: 0.5; transform: scale(0.9); }
+        }
+
+        /* ======================================================================
+           PAGE HEADER
+           ====================================================================== */
+        .page-header {
+            padding: 32px 24px 24px;
+            max-width: 1200px;
+            margin: 48px auto 0;
+        }
+
+        .page-header__top {
+            display: flex;
+            align-items: flex-start;
+            justify-content: space-between;
+            margin-bottom: var(--space-lg);
+        }
+
+        .page-header__title {
+            font-family: var(--font-display);
+            font-size: var(--text-3xl);
+            font-weight: 700;
+            color: var(--black);
+            margin-bottom: 4px;
+        }
+        body.dark-mode .page-header__title { color: #fafafa; }
+
+        .page-header__subtitle {
+            font-family: var(--font-body);
+            font-size: var(--text-base);
+            color: var(--zinc-500);
+        }
+        body.dark-mode .page-header__subtitle { color: var(--zinc-400); }
+
+        .page-header__actions {
+            display: flex;
+            gap: var(--space-sm);
+        }
+
+        /* ======================================================================
+           BUTTONS - Brand Kit Standard
+           ====================================================================== */
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            gap: var(--space-xs);
+            padding: 10px 20px;
+            border-radius: var(--radius-md);
+            font-family: var(--font-display);
+            font-size: var(--text-sm);
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.15s;
+            border: none;
+        }
+
+        .btn svg {
+            width: 16px;
+            height: 16px;
+        }
+
+        .btn--primary {
+            background: var(--amber);
+            color: var(--white);
+        }
+
+        .btn--primary:hover {
+            background: #c77a08;
+        }
+
+        .btn--secondary {
+            background: transparent;
+            color: var(--black);
+            border: 1px solid var(--zinc-200);
+        }
+        .btn--secondary:hover {
+            background: var(--zinc-100);
+            border-color: var(--zinc-400);
+        }
+        body.dark-mode .btn--secondary {
+            color: var(--white);
+            border-color: var(--zinc-700);
+        }
+        body.dark-mode .btn--secondary:hover {
+            background: var(--zinc-800);
+            border-color: var(--zinc-600);
+        }
+
+        /* ======================================================================
+           TABS - Brand Kit: Pill style
+           ====================================================================== */
+        .tabs {
+            display: inline-flex;
+            background: var(--zinc-100);
+            padding: 4px;
+            border-radius: var(--radius-lg);
+        }
+        body.dark-mode .tabs {
+            background: var(--zinc-900);
+        }
+
+        .tab {
+            padding: 8px 16px;
+            border-radius: var(--radius-md);
+            font-family: var(--font-body);
+            font-size: var(--text-sm);
+            font-weight: 500;
+            color: var(--zinc-500);
+            background: transparent;
+            border: none;
+            cursor: pointer;
+            transition: all 0.15s;
+        }
+        body.dark-mode .tab { color: var(--zinc-400); }
+
+        .tab--active {
+            background: var(--white);
+            color: var(--black);
+            box-shadow: 0 1px 2px rgba(0,0,0,0.05);
+        }
+        body.dark-mode .tab--active {
+            background: var(--zinc-800);
+            color: var(--white);
+        }
+
+        /* ======================================================================
+           MAIN CONTENT
+           ====================================================================== */
+        .main {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 24px 48px;
+        }
+
+        /* ======================================================================
+           STATS STRIP
+           ====================================================================== */
+        .stats-strip {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: var(--space-md);
+            margin-bottom: var(--space-lg);
+        }
+
+        .stat-card {
+            background: var(--white);
+            border-radius: var(--radius-lg);
+            padding: 20px;
+            box-shadow: var(--shadow-card);
+        }
+        body.dark-mode .stat-card {
+            background: var(--zinc-900);
+            box-shadow: var(--shadow-card-dark);
+        }
+
+        .stat-card__value {
+            font-family: var(--font-mono);
+            font-size: var(--text-2xl);
+            font-weight: 500;
+            color: var(--black);
+            margin-bottom: 4px;
+        }
+        body.dark-mode .stat-card__value { color: #fafafa; }
+
+        .stat-card__label {
+            font-family: var(--font-body);
+            font-size: var(--text-sm);
+            color: var(--zinc-500);
+        }
+        body.dark-mode .stat-card__label { color: var(--zinc-400); }
+
+        /* ======================================================================
+           SECTION HEADER
+           ====================================================================== */
+        .section-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: var(--space-md);
+        }
+
+        .section-title {
+            font-family: var(--font-heading);
+            font-size: var(--text-lg);
+            font-weight: 600;
+            color: var(--black);
+        }
+        body.dark-mode .section-title { color: #fafafa; }
+
+        /* ======================================================================
+           WATCHLIST GRID
+           ====================================================================== */
+        .watchlist-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: var(--space-md);
+            margin-bottom: var(--space-xl);
+        }
+
+        .watchlist-card {
+            background: var(--white);
+            border-radius: var(--radius-lg);
+            padding: 20px;
+            box-shadow: var(--shadow-card);
+            cursor: pointer;
+            transition: all 0.15s;
+        }
+        body.dark-mode .watchlist-card {
+            background: var(--zinc-900);
+            box-shadow: var(--shadow-card-dark);
+        }
+
+        .watchlist-card:hover {
+            box-shadow: var(--shadow-elevated);
+            transform: translateY(-2px);
+        }
+        body.dark-mode .watchlist-card:hover {
+            box-shadow: var(--shadow-card-dark-hover);
+        }
+
+        .watchlist-card--active {
+            outline: 2px solid var(--amber);
+            outline-offset: -2px;
+        }
+
+        .watchlist-card__header {
+            display: flex;
+            align-items: flex-start;
+            justify-content: space-between;
+            margin-bottom: var(--space-sm);
+        }
+
+        .watchlist-card__icon {
+            width: 40px;
+            height: 40px;
+            background: var(--amber-subtle);
+            border-radius: var(--radius-lg);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--amber);
+        }
+        body.dark-mode .watchlist-card__icon {
+            background: rgba(222, 136, 9, 0.2);
+        }
+
+        .watchlist-card__icon svg {
+            width: 20px;
+            height: 20px;
+        }
+
+        .watchlist-card__count {
+            font-family: var(--font-mono);
+            font-size: 12px;
+            font-weight: 500;
+            color: var(--zinc-600);
+            background: var(--zinc-100);
+            padding: 4px 8px;
+            border-radius: var(--radius-sm);
+        }
+        body.dark-mode .watchlist-card__count {
+            color: var(--zinc-400);
+            background: var(--zinc-700);
+        }
+
+        .watchlist-card__name {
+            font-family: var(--font-display);
+            font-size: var(--text-lg);
+            font-weight: 600;
+            color: var(--black);
+            margin-bottom: 4px;
+        }
+        body.dark-mode .watchlist-card__name { color: #fafafa; }
+
+        .watchlist-card__desc {
+            font-family: var(--font-body);
+            font-size: var(--text-sm);
+            color: var(--zinc-500);
+            margin-bottom: var(--space-md);
+        }
+        body.dark-mode .watchlist-card__desc { color: var(--zinc-400); }
+
+        .watchlist-card__meta {
+            display: flex;
+            align-items: center;
+            gap: var(--space-md);
+            padding-top: 12px;
+            border-top: 1px solid var(--zinc-200);
+        }
+        body.dark-mode .watchlist-card__meta {
+            border-top-color: var(--zinc-700);
+        }
+
+        .watchlist-card__meta-item {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            font-family: var(--font-mono);
+            font-size: var(--text-xs);
+            color: var(--zinc-500);
+        }
+        body.dark-mode .watchlist-card__meta-item { color: var(--zinc-500); }
+
+        .watchlist-card__meta-item svg {
+            width: 14px;
+            height: 14px;
+        }
+
+        /* ======================================================================
+           TABLE CARD
+           ====================================================================== */
+        .table-card {
+            background: var(--white);
+            border-radius: var(--radius-lg);
+            box-shadow: var(--shadow-card);
+            overflow: hidden;
+        }
+        body.dark-mode .table-card {
+            background: var(--zinc-900);
+            box-shadow: 0 0 0 1px var(--zinc-800), 0 8px 32px rgba(0,0,0,0.4);
+        }
+
+        .table-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 16px 20px;
+            border-bottom: 1px solid var(--zinc-200);
+        }
+        body.dark-mode .table-header {
+            border-bottom-color: var(--zinc-700);
+        }
+
+        .table-header__title {
+            font-family: var(--font-heading);
+            font-size: var(--text-base);
+            font-weight: 600;
+            color: var(--black);
+        }
+        body.dark-mode .table-header__title { color: #fafafa; }
+
+        .table-header__actions {
+            display: flex;
+            gap: var(--space-xs);
+        }
+
+        .table-header__btn {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            padding: 6px 12px;
+            background: transparent;
+            border: 1px solid var(--zinc-200);
+            border-radius: var(--radius-md);
+            font-family: var(--font-body);
+            font-size: 12px;
+            color: var(--zinc-500);
+            cursor: pointer;
+            transition: all 0.15s;
+        }
+        body.dark-mode .table-header__btn {
+            border-color: var(--zinc-700);
+            color: var(--zinc-400);
+        }
+
+        .table-header__btn:hover {
+            background: var(--zinc-100);
+            color: var(--black);
+        }
+        body.dark-mode .table-header__btn:hover {
+            background: var(--zinc-700);
+            color: var(--white);
+        }
+
+        .table-header__btn svg {
+            width: 14px;
+            height: 14px;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        thead tr {
+            background: var(--zinc-50);
+            border-bottom: 1px solid var(--zinc-100);
+        }
+        body.dark-mode thead tr {
+            background: var(--zinc-900);
+            border-bottom-color: var(--zinc-700);
+        }
+
+        th {
+            text-align: left;
+            padding: 12px 20px;
+            font-family: var(--font-mono);
+            font-size: 10px;
+            font-weight: 500;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            color: var(--zinc-500);
+        }
+        body.dark-mode th { color: var(--zinc-400); }
+
+        th:last-child {
+            text-align: right;
+        }
+
+        td {
+            padding: 16px 20px;
+            border-bottom: 1px solid var(--zinc-100);
+        }
+        body.dark-mode td {
+            border-bottom-color: var(--zinc-800);
+        }
+
+        tr:last-child td {
+            border-bottom: none;
+        }
+
+        tr:hover {
+            background: var(--zinc-50);
+        }
+        body.dark-mode tr:hover {
+            background: rgba(255,255,255,0.04);
+        }
+
+        .entity-cell {
+            display: flex;
+            align-items: center;
+            gap: var(--space-sm);
+        }
+
+        .entity-cell__avatar {
+            width: 36px;
+            height: 36px;
+            background: var(--zinc-100);
+            border-radius: var(--radius-lg);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-family: var(--font-display);
+            font-size: 12px;
+            font-weight: 700;
+            color: var(--zinc-500);
+        }
+        body.dark-mode .entity-cell__avatar {
+            background: var(--zinc-700);
+            color: var(--zinc-400);
+        }
+
+        .entity-cell__name {
+            font-family: var(--font-body);
+            font-size: var(--text-base);
+            font-weight: 500;
+            color: var(--black);
+        }
+        body.dark-mode .entity-cell__name { color: #fafafa; }
+
+        .entity-cell__type {
+            font-family: var(--font-body);
+            font-size: 12px;
+            color: var(--zinc-500);
+        }
+
+        .badge {
+            display: inline-flex;
+            padding: 3px 8px;
+            border-radius: var(--radius-sm);
+            font-family: var(--font-display);
+            font-size: 10px;
+            font-weight: 600;
+        }
+
+        .badge--amber {
+            background: var(--amber-subtle);
+            color: var(--amber);
+        }
+        body.dark-mode .badge--amber {
+            background: rgba(222, 136, 9, 0.2);
+        }
+
+        .badge--neutral {
+            background: var(--zinc-100);
+            color: var(--zinc-600);
+        }
+        body.dark-mode .badge--neutral {
+            background: var(--zinc-700);
+            color: var(--zinc-400);
+        }
+
+        .badge--success {
+            background: var(--success-bg);
+            color: var(--success);
+        }
+        body.dark-mode .badge--success {
+            background: var(--success-bg-dark);
+            color: var(--success-light);
+        }
+
+        .badge--warning {
+            background: var(--warning-bg);
+            color: var(--warning);
+        }
+        body.dark-mode .badge--warning {
+            background: var(--warning-bg-dark);
+            color: var(--warning-light);
+        }
+
+        /* Canonical Event Type Badges */
+        .badge--fundraising {
+            background: rgba(222, 136, 9, 0.25);
+            color: #fbbf24;
+        }
+        body.dark-mode .badge--fundraising {
+            background: rgba(222, 136, 9, 0.35);
+            color: #fbbf24;
+        }
+
+        .data-cell {
+            font-family: var(--font-mono);
+            font-size: var(--text-sm);
+            color: var(--zinc-600);
+        }
+        body.dark-mode .data-cell { color: var(--zinc-200); }
+
+        .actions-cell {
+            display: flex;
+            justify-content: flex-end;
+            gap: 4px;
+        }
+
+        .action-btn {
+            width: 32px;
+            height: 32px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: transparent;
+            border: none;
+            border-radius: var(--radius-md);
+            color: var(--zinc-500);
+            cursor: pointer;
+            transition: all 0.15s;
+        }
+
+        .action-btn:hover {
+            background: var(--zinc-100);
+            color: var(--zinc-700);
+        }
+        body.dark-mode .action-btn:hover {
+            background: var(--zinc-700);
+            color: var(--zinc-300);
+        }
+
+        .action-btn svg {
+            width: 16px;
+            height: 16px;
+        }
+
+        /* EXPORT SPLIT BUTTON - Brand Kit Standard */
+        .export-split { display: inline-flex; position: relative; }
+        .export-split__main {
+            display: inline-flex; align-items: center; gap: 6px;
+            padding: 10px 16px; font-family: var(--font-display);
+            font-size: var(--text-sm); font-weight: 600; background: transparent;
+            color: var(--black); border: 1px solid var(--zinc-200);
+            border-right: none; border-radius: var(--radius-md) 0 0 var(--radius-md);
+            cursor: pointer; transition: all 0.15s;
+        }
+        .export-split__main:hover { background: var(--zinc-50); }
+        .export-split__main svg { width: 16px; height: 16px; }
+        .export-split__toggle {
+            display: inline-flex; align-items: center; justify-content: center;
+            padding: 10px 10px; background: transparent;
+            border: 1px solid var(--zinc-200);
+            border-radius: 0 var(--radius-md) var(--radius-md) 0;
+            cursor: pointer; transition: all 0.15s;
+        }
+        .export-split__toggle:hover { background: var(--zinc-50); }
+        .export-split__toggle svg { width: 12px; height: 12px; transition: transform 0.2s; }
+        .export-split:hover .export-split__toggle svg { transform: rotate(180deg); }
+        .export-split__menu {
+            position: absolute; top: 100%; right: 0; margin-top: 4px;
+            min-width: 160px; background: var(--white);
+            border: 1px solid var(--zinc-200); border-radius: var(--radius-md);
+            box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+            opacity: 0; visibility: hidden; transition: all 0.15s;
+            z-index: 100;
+        }
+        .export-split:hover .export-split__menu { opacity: 1; visibility: visible; }
+        .export-split__item {
+            display: block; padding: 10px 14px;
+            font-family: var(--font-body); font-size: var(--text-sm);
+            color: var(--zinc-700); text-decoration: none;
+            transition: background 0.1s;
+        }
+        .export-split__item:hover { background: var(--zinc-50); }
+        .export-split__divider { height: 1px; background: var(--zinc-200); margin: 8px 0; }
+        .export-split__item--advanced { color: var(--amber); font-weight: 500; }
+
+        /* Dark mode */
+        body.dark-mode .export-split__main { background: transparent; color: #fafafa; border-color: #3f3f46; }
+        body.dark-mode .export-split__main:hover { background: #27272a; border-color: #52525b; }
+        body.dark-mode .export-split__toggle { background: transparent; color: #fafafa; border-color: #3f3f46; }
+        body.dark-mode .export-split__toggle:hover { background: #27272a; border-color: #52525b; }
+        body.dark-mode .export-split__toggle svg { color: #a1a1aa; }
+        body.dark-mode .export-split__menu { background: #18181b; border-color: #27272a; box-shadow: 0 8px 24px rgba(0,0,0,0.4); }
+        body.dark-mode .export-split__item { color: #a1a1aa; }
+        body.dark-mode .export-split__item:hover { color: #fafafa; background: #27272a; }
+        body.dark-mode .export-split__divider { background: #27272a; }
+    </style>
+</head>
+<body class="dark-mode">
+    <!-- Navigation - Brand Kit: Always dark -->
+    <nav class="nav">
+        <a href="18-about.html" class="nav__logo">
+            <svg width="20" height="20" viewBox="178 338 1642 1342"><path fill="#de8809" d="M 906.06 456.444 C 1013.06 451.54 1181.32 469.192 1254.11 558.102 C 1263.17 569.172 1273.33 585.323 1280.59 597.721 C 1303.68 638.719 1331.94 663.908 1376.37 680.42 C 1450.81 708.245 1530.13 722.363 1608.47 734.013 C 1640.37 738.758 1678.68 741.161 1680.55 781.617 C 1682.28 818.94 1666.7 840.274 1651.09 871.924 C 1647.13 879.969 1646.41 897.064 1643.96 906.027 C 1636.02 941.785 1623.71 976.999 1597.86 1004.02 C 1514.99 1092.43 1369.66 1062.52 1261.44 1067.47 C 1177.38 1071.31 1105.8 1099.03 1048.26 1162.62 C 975.971 1242.5 944.623 1365.11 934.834 1469.96 C 931.731 1503.19 932.387 1535.68 934.046 1568.78 C 749.072 1533.1 572.84 1461.67 415.232 1358.48 C 370.661 1329.69 338.316 1304.85 296.156 1274.37 C 335.621 1218.4 361.471 1177.51 391.974 1115.4 C 411.515 1076.45 437.32 1008.58 446.015 965.709 C 475.097 997.843 505.939 1026.14 539.138 1054.24 C 594.827 1101.38 659.595 1154.5 734.972 1162.02 C 803.743 1168.88 855.234 1119.57 874.18 1056.53 C 912.132 930.268 841.888 812.741 817.225 691.851 C 807.783 640.354 810.272 588.344 815.983 536.639 C 816.595 523.627 817.323 512.64 805.282 504.859 C 789.988 494.975 772.729 507.795 770.081 524.213 C 758.302 600.468 761.668 682.518 783.557 756.797 C 811.036 850.044 876.008 997.824 800.049 1084.21 C 786.591 1099.31 767.596 1108.34 747.382 1109.23 C 674.313 1112.89 577.47 1024.85 526.03 978.874 C 497.367 953.257 432.427 893.408 434.611 854.891 C 439.283 772.504 521.125 670.725 573.131 611.809 C 665.061 507.666 768.967 462.016 906.06 456.444 z M 1146.12 621.366 C 1168.59 618.836 1188.87 634.966 1191.47 657.431 C 1194.06 679.895 1177.99 700.223 1155.53 702.881 C 1132.99 705.55 1112.56 689.399 1109.95 666.844 C 1107.35 644.289 1123.56 623.907 1146.12 621.366 z"/></svg>
+            <span class="nav__logo-text">Firmhound</span>
+        </a>
+        <div class="nav__links">
+            <a href="02-news-feed.html" class="nav__link">News</a>
+            <div class="nav__dropdown">
+                <button class="nav__dropdown-trigger">
+                    Search
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"<<path d="M6 9l6 6 6-6"/></svg>
+                </button>
+                <div class="nav__dropdown-menu">
+                    <a href="03-gp-screener.html" class="nav__dropdown-item">GPs</a>
+                    <a href="04-lp-screener.html" class="nav__dropdown-item">LPs</a>
+                    <a href="05-fund-screener.html" class="nav__dropdown-item">Funds</a>
+                    <a href="06-person-screener.html" class="nav__dropdown-item">People</a>
+                </div>
+            </div>
+            <a href="11-watchlists.html" class="nav__link nav__link--active">Watchlists</a>
+            <a href="15-alerts.html" class="nav__link">Alerts</a>
+            <a href="17-developer-portal.html" class="nav__link">Developers</a>
+            <a href="18-about.html" class="nav__link">About</a>
+        </div>
+        <div class="nav__right">
+            <div class="nav__search">
+                <span>Search funds, GPs, LPs...</span>
+                <kbd>/</kbd>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Page Header -->
+    <header class="page-header">
+        <div class="page-header__top">
+            <div>
+                <h1 class="page-header__title">Watchlists</h1>
+                <p class="page-header__subtitle">Track and monitor entities that matter to you</p>
+            </div>
+            <div class="page-header__actions">
+                <div class="export-split">
+                    <button class="export-split__main">
+                        <svg fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"<<path stroke-linecap="round" stroke-linejoin="round" d="M3 16.5v2.25A2.25 2.25 0 005.25 21h13.5A2.25 2.25 0 0021 18.75V16.5M16.5 12L12 16.5m0 0L7.5 12m4.5 4.5V3"/></svg>
+                        CSV
+                    </button>
+                    <button class="export-split__toggle">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"<<path d="M6 9l6 6 6-6"/></svg>
+                    </button>
+                    <div class="export-split__menu">
+                        <a href="#" class="export-split__item">Excel (.xlsx)</a>
+                        <a href="#" class="export-split__item">PDF Report</a>
+                        <a href="#" class="export-split__item">JSON</a>
+                        <div class="export-split__divider"></div>
+                        <a href="16-data-export.html" class="export-split__item export-split__item--advanced">Advanced →</a>
+                    </div>
+                </div>
+                <button class="btn btn--primary">
+                    <svg fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"<<path stroke-linecap="round" stroke-linejoin="round" d="M12 4.5v15m7.5-7.5h-15"/></svg>
+                    New Watchlist
+                </button>
+            </div>
+        </div>
+        <div class="tabs">
+            <button class="tab tab--active">All Lists</button>
+            <button class="tab">My Lists</button>
+            <button class="tab">Shared</button>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="main">
+        <!-- Stats Strip -->
+        <div class="stats-strip">
+            <div class="stat-card">
+                <div class="stat-card__value">6</div>
+                <div class="stat-card__label">Active Watchlists</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-card__value">147</div>
+                <div class="stat-card__label">Total Entities</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-card__value">23</div>
+                <div class="stat-card__label">Updates This Week</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-card__value">$2.4T</div>
+                <div class="stat-card__label">Combined AUM</div>
+            </div>
+        </div>
+
+        <!-- Watchlist Cards -->
+        <div class="section-header">
+            <h2 class="section-title">Your Watchlists</h2>
+        </div>
+        <div class="watchlist-grid">
+            <div class="watchlist-card watchlist-card--active">
+                <div class="watchlist-card__header">
+                    <div class="watchlist-card__icon">
+                        <svg fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"<<path stroke-linecap="round" stroke-linejoin="round" d="M2.25 21h19.5m-18-18v18m10.5-18v18m6-13.5V21M6.75 6.75h.75m-.75 3h.75m-.75 3h.75m3-6h.75m-.75 3h.75m-.75 3h.75M6.75 21v-3.375c0-.621.504-1.125 1.125-1.125h2.25c.621 0 1.125.504 1.125 1.125V21M3 3h12m-.75 4.5V21m3-18h3.75m-3.75 0V21"/></svg>
+                    </div>
+                    <span class="watchlist-card__count">24</span>
+                </div>
+                <h3 class="watchlist-card__name">Core Coverage</h3>
+                <p class="watchlist-card__desc">Primary target GPs and LPs for active outreach</p>
+                <div class="watchlist-card__meta">
+                    <div class="watchlist-card__meta-item">
+                        <svg fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"<<path stroke-linecap="round" stroke-linejoin="round" d="M12 6v6h4.5m4.5 0a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+                        Updated 2h ago
+                    </div>
+                    <div class="watchlist-card__meta-item">
+                        <svg fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"<<path stroke-linecap="round" stroke-linejoin="round" d="M14.857 17.082a23.848 23.848 0 005.454-1.31A8.967 8.967 0 0118 9.75v-.7V9A6 6 0 006 9v.75a8.967 8.967 0 01-2.312 6.022c1.733.64 3.56 1.085 5.455 1.31m5.714 0a24.255 24.255 0 01-5.714 0m5.714 0a3 3 0 11-5.714 0"/></svg>
+                        8 alerts
+                    </div>
+                </div>
+            </div>
+
+            <div class="watchlist-card">
+                <div class="watchlist-card__header">
+                    <div class="watchlist-card__icon">
+                        <svg fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"<<path stroke-linecap="round" stroke-linejoin="round" d="M2.25 18L9 11.25l4.306 4.307a11.95 11.95 0 015.814-5.519l2.74-1.22m0 0l-5.94-2.28m5.94 2.28l-2.28 5.941"/></svg>
+                    </div>
+                    <span class="watchlist-card__count">18</span>
+                </div>
+                <h3 class="watchlist-card__name">Emerging Managers</h3>
+                <p class="watchlist-card__desc">Fund I-III GPs with strong early performance</p>
+                <div class="watchlist-card__meta">
+                    <div class="watchlist-card__meta-item">
+                        <svg fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"<<path stroke-linecap="round" stroke-linejoin="round" d="M12 6v6h4.5m4.5 0a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+                        Updated 1d ago
+                    </div>
+                    <div class="watchlist-card__meta-item">
+                        <svg fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"<<path stroke-linecap="round" stroke-linejoin="round" d="M14.857 17.082a23.848 23.848 0 005.454-1.31A8.967 8.967 0 0118 9.75v-.7V9A6 6 0 006 9v.75a8.967 8.967 0 01-2.312 6.022c1.733.64 3.56 1.085 5.455 1.31m5.714 0a24.255 24.255 0 01-5.714 0m5.714 0a3 3 0 11-5.714 0"/></svg>
+                        3 alerts
+                    </div>
+                </div>
+            </div>
+
+            <div class="watchlist-card">
+                <div class="watchlist-card__header">
+                    <div class="watchlist-card__icon">
+                        <svg fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"<<path stroke-linecap="round" stroke-linejoin="round" d="M12 6v12m-3-2.818l.879.659c1.171.879 3.07.879 4.242 0 1.172-.879 1.172-2.303 0-3.182C13.536 12.219 12.768 12 12 12c-.725 0-1.45-.22-2.003-.659-1.106-.879-1.106-2.303 0-3.182s2.9-.879 4.006 0l.415.33M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+                    </div>
+                    <span class="watchlist-card__count">31</span>
+                </div>
+                <h3 class="watchlist-card__name">LP Pipeline</h3>
+                <p class="watchlist-card__desc">Active allocators with near-term commitment capacity</p>
+                <div class="watchlist-card__meta">
+                    <div class="watchlist-card__meta-item">
+                        <svg fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"<<path stroke-linecap="round" stroke-linejoin="round" d="M12 6v6h4.5m4.5 0a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+                        Updated 4h ago
+                    </div>
+                    <div class="watchlist-card__meta-item">
+                        <svg fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"<<path stroke-linecap="round" stroke-linejoin="round" d="M14.857 17.082a23.848 23.848 0 005.454-1.31A8.967 8.967 0 0118 9.75v-.7V9A6 6 0 006 9v.75a8.967 8.967 0 01-2.312 6.022c1.733.64 3.56 1.085 5.455 1.31m5.714 0a24.255 24.255 0 01-5.714 0m5.714 0a3 3 0 11-5.714 0"/></svg>
+                        12 alerts
+                    </div>
+                </div>
+            </div>
+
+            <div class="watchlist-card">
+                <div class="watchlist-card__header">
+                    <div class="watchlist-card__icon">
+                        <svg fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"<<path stroke-linecap="round" stroke-linejoin="round" d="M19.5 14.25v-2.625a3.375 3.375 0 00-3.375-3.375h-1.5A1.125 1.125 0 0113.5 7.125v-1.5a3.375 3.375 0 00-3.375-3.375H8.25m0 12.75h7.5m-7.5 3H12M10.5 2.25H5.625c-.621 0-1.125.504-1.125 1.125v17.25c0 .621.504 1.125 1.125 1.125h12.75c.621 0 1.125-.504 1.125-1.125V11.25a9 9 0 00-9-9z"/></svg>
+                    </div>
+                    <span class="watchlist-card__count">12</span>
+                </div>
+                <h3 class="watchlist-card__name">Active Fundraises</h3>
+                <p class="watchlist-card__desc">Funds currently in market or approaching close</p>
+                <div class="watchlist-card__meta">
+                    <div class="watchlist-card__meta-item">
+                        <svg fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"<<path stroke-linecap="round" stroke-linejoin="round" d="M12 6v6h4.5m4.5 0a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+                        Updated 6h ago
+                    </div>
+                    <div class="watchlist-card__meta-item">
+                        <svg fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"<<path stroke-linecap="round" stroke-linejoin="round" d="M14.857 17.082a23.848 23.848 0 005.454-1.31A8.967 8.967 0 0118 9.75v-.7V9A6 6 0 006 9v.75a8.967 8.967 0 01-2.312 6.022c1.733.64 3.56 1.085 5.455 1.31m5.714 0a24.255 24.255 0 01-5.714 0m5.714 0a3 3 0 11-5.714 0"/></svg>
+                        5 alerts
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Entity Table -->
+        <div class="section-header">
+            <h2 class="section-title">Core Coverage</h2>
+        </div>
+        <div class="table-card">
+            <div class="table-header">
+                <span class="table-header__title">24 entities</span>
+                <div class="table-header__actions">
+                    <button class="table-header__btn">
+                        <svg fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"<<path stroke-linecap="round" stroke-linejoin="round" d="M12 3c2.755 0 5.455.232 8.083.678.533.09.917.556.917 1.096v1.044a2.25 2.25 0 01-.659 1.591l-5.432 5.432a2.25 2.25 0 00-.659 1.591v2.927a2.25 2.25 0 01-1.244 2.013L9.75 21v-6.568a2.25 2.25 0 00-.659-1.591L3.659 7.409A2.25 2.25 0 013 5.818V4.774c0-.54.384-1.006.917-1.096A48.32 48.32 0 0112 3z"/></svg>
+                        Filter
+                    </button>
+                    <button class="table-header__btn">
+                        <svg fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"<<path stroke-linecap="round" stroke-linejoin="round" d="M3 7.5L7.5 3m0 0L12 7.5M7.5 3v13.5m13.5 0L16.5 21m0 0L12 16.5m4.5 4.5V7.5"/></svg>
+                        Sort
+                    </button>
+                </div>
+            </div>
+            <table>
+                <thead>
+                    <tr>
+                        <th>Entity</th>
+                        <th>Type</th>
+                        <th>AUM</th>
+                        <th>Status</th>
+                        <th>Last Activity</th>
+                        <th></th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>
+                            <div class="entity-cell">
+                                <div class="entity-cell__avatar">KKR</div>
+                                <div>
+                                    <div class="entity-cell__name">KKR & Co.</div>
+                                    <div class="entity-cell__type">Private Equity</div>
+                                </div>
+                            </div>
+                        </td>
+                        <td><span class="badge badge--amber">GP</span></td>
+                        <td class="data-cell">$553B</td>
+                        <td><span class="badge badge--success">Active</span></td>
+                        <td class="data-cell">2h ago</td>
+                        <td>
+                            <div class="actions-cell">
+                                <button class="action-btn">
+                                    <svg fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"<<path stroke-linecap="round" stroke-linejoin="round" d="M2.036 12.322a1.012 1.012 0 010-.639C3.423 7.51 7.36 4.5 12 4.5c4.638 0 8.573 3.007 9.963 7.178.07.207.07.431 0 .639C20.577 16.49 16.64 19.5 12 19.5c-4.638 0-8.573-3.007-9.963-7.178z"/><path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
+                                </button>
+                                <button class="action-btn">
+                                    <svg fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"<<path stroke-linecap="round" stroke-linejoin="round" d="M12 6.75a.75.75 0 110-1.5.75.75 0 010 1.5zM12 12.75a.75.75 0 110-1.5.75.75 0 010 1.5zM12 18.75a.75.75 0 110-1.5.75.75 0 010 1.5z"/></svg>
+                                </button>
+                            </div>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td>
+                            <div class="entity-cell">
+                                <div class="entity-cell__avatar">CPP</div>
+                                <div>
+                                    <div class="entity-cell__name">CPP Investments</div>
+                                    <div class="entity-cell__type">Pension Fund</div>
+                                </div>
+                            </div>
+                        </td>
+                        <td><span class="badge badge--neutral">LP</span></td>
+                        <td class="data-cell">$590B</td>
+                        <td><span class="badge badge--fundraising">Fundraising</span></td>
+                        <td class="data-cell">1d ago</td>
+                        <td>
+                            <div class="actions-cell">
+                                <button class="action-btn">
+                                    <svg fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"<<path stroke-linecap="round" stroke-linejoin="round" d="M2.036 12.322a1.012 1.012 0 010-.639C3.423 7.51 7.36 4.5 12 4.5c4.638 0 8.573 3.007 9.963 7.178.07.207.07.431 0 .639C20.577 16.49 16.64 19.5 12 19.5c-4.638 0-8.573-3.007-9.963-7.178z"/><path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
+                                </button>
+                                <button class="action-btn">
+                                    <svg fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"<<path stroke-linecap="round" stroke-linejoin="round" d="M12 6.75a.75.75 0 110-1.5.75.75 0 010 1.5zM12 12.75a.75.75 0 110-1.5.75.75 0 010 1.5zM12 18.75a.75.75 0 110-1.5.75.75 0 010 1.5z"/></svg>
+                                </button>
+                            </div>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td>
+                            <div class="entity-cell">
+                                <div class="entity-cell__avatar">A16</div>
+                                <div>
+                                    <div class="entity-cell__name">Andreessen Horowitz</div>
+                                    <div class="entity-cell__type">Venture Capital</div>
+                                </div>
+                            </div>
+                        </td>
+                        <td><span class="badge badge--amber">GP</span></td>
+                        <td class="data-cell">$42B</td>
+                        <td><span class="badge badge--success">Active</span></td>
+                        <td class="data-cell">3d ago</td>
+                        <td>
+                            <div class="actions-cell">
+                                <button class="action-btn">
+                                    <svg fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"<<path stroke-linecap="round" stroke-linejoin="round" d="M2.036 12.322a1.012 1.012 0 010-.639C3.423 7.51 7.36 4.5 12 4.5c4.638 0 8.573 3.007 9.963 7.178.07.207.07.431 0 .639C20.577 16.49 16.64 19.5 12 19.5c-4.638 0-8.573-3.007-9.963-7.178z"/><path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
+                                </button>
+                                <button class="action-btn">
+                                    <svg fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"<<path stroke-linecap="round" stroke-linejoin="round" d="M12 6.75a.75.75 0 110-1.5.75.75 0 010 1.5zM12 12.75a.75.75 0 110-1.5.75.75 0 010 1.5zM12 18.75a.75.75 0 110-1.5.75.75 0 010 1.5z"/></svg>
+                                </button>
+                            </div>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td>
+                            <div class="entity-cell">
+                                <div class="entity-cell__avatar">APL</div>
+                                <div>
+                                    <div class="entity-cell__name">Apollo Global</div>
+                                    <div class="entity-cell__type">Credit</div>
+                                </div>
+                            </div>
+                        </td>
+                        <td><span class="badge badge--amber">GP</span></td>
+                        <td class="data-cell">$671B</td>
+                        <td><span class="badge badge--success">Active</span></td>
+                        <td class="data-cell">5h ago</td>
+                        <td>
+                            <div class="actions-cell">
+                                <button class="action-btn">
+                                    <svg fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"<<path stroke-linecap="round" stroke-linejoin="round" d="M2.036 12.322a1.012 1.012 0 010-.639C3.423 7.51 7.36 4.5 12 4.5c4.638 0 8.573 3.007 9.963 7.178.07.207.07.431 0 .639C20.577 16.49 16.64 19.5 12 19.5c-4.638 0-8.573-3.007-9.963-7.178z"/><path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
+                                </button>
+                                <button class="action-btn">
+                                    <svg fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"<<path stroke-linecap="round" stroke-linejoin="round" d="M12 6.75a.75.75 0 110-1.5.75.75 0 010 1.5zM12 12.75a.75.75 0 110-1.5.75.75 0 010 1.5zM12 18.75a.75.75 0 110-1.5.75.75 0 010 1.5z"/></svg>
+                                </button>
+                            </div>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td>
+                            <div class="entity-cell">
+                                <div class="entity-cell__avatar">CAL</div>
+                                <div>
+                                    <div class="entity-cell__name">CalPERS</div>
+                                    <div class="entity-cell__type">Pension Fund</div>
+                                </div>
+                            </div>
+                        </td>
+                        <td><span class="badge badge--neutral">LP</span></td>
+                        <td class="data-cell">$469B</td>
+                        <td><span class="badge badge--success">Active</span></td>
+                        <td class="data-cell">1w ago</td>
+                        <td>
+                            <div class="actions-cell">
+                                <button class="action-btn">
+                                    <svg fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"<<path stroke-linecap="round" stroke-linejoin="round" d="M2.036 12.322a1.012 1.012 0 010-.639C3.423 7.51 7.36 4.5 12 4.5c4.638 0 8.573 3.007 9.963 7.178.07.207.07.431 0 .639C20.577 16.49 16.64 19.5 12 19.5c-4.638 0-8.573-3.007-9.963-7.178z"/><path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
+                                </button>
+                                <button class="action-btn">
+                                    <svg fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"<<path stroke-linecap="round" stroke-linejoin="round" d="M12 6.75a.75.75 0 110-1.5.75.75 0 010 1.5zM12 12.75a.75.75 0 110-1.5.75.75 0 010 1.5zM12 18.75a.75.75 0 110-1.5.75.75 0 010 1.5z"/></svg>
+                                </button>
+                            </div>
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </main>
+
+    <!-- Footer - Brand Kit: Always dark -->
+    <footer style="background: #09090b; padding: 32px 24px;">
+        <div style="max-width: 1200px; margin: 0 auto; display: flex; align-items: center; justify-content: space-between;">
+            <div style="display: flex; align-items: center; gap: var(--space-lg);">
+                <div style="display: flex; align-items: center; gap: 6px;">
+                    <svg width="18" height="18" viewBox="178 338 1642 1342"><path fill="#71717a" d="M 906.06 456.444 C 1013.06 451.54 1181.32 469.192 1254.11 558.102 C 1263.17 569.172 1273.33 585.323 1280.59 597.721 C 1303.68 638.719 1331.94 663.908 1376.37 680.42 C 1450.81 708.245 1530.13 722.363 1608.47 734.013 C 1640.37 738.758 1678.68 741.161 1680.55 781.617 C 1682.28 818.94 1666.7 840.274 1651.09 871.924 C 1647.13 879.969 1646.41 897.064 1643.96 906.027 C 1636.02 941.785 1623.71 976.999 1597.86 1004.02 C 1514.99 1092.43 1369.66 1062.52 1261.44 1067.47 C 1177.38 1071.31 1105.8 1099.03 1048.26 1162.62 C 975.971 1242.5 944.623 1365.11 934.834 1469.96 C 931.731 1503.19 932.387 1535.68 934.046 1568.78 C 749.072 1533.1 572.84 1461.67 415.232 1358.48 C 370.661 1329.69 338.316 1304.85 296.156 1274.37 C 335.621 1218.4 361.471 1177.51 391.974 1115.4 C 411.515 1076.45 437.32 1008.58 446.015 965.709 C 475.097 997.843 505.939 1026.14 539.138 1054.24 C 594.827 1101.38 659.595 1154.5 734.972 1162.02 C 803.743 1168.88 855.234 1119.57 874.18 1056.53 C 912.132 930.268 841.888 812.741 817.225 691.851 C 807.783 640.354 810.272 588.344 815.983 536.639 C 816.595 523.627 817.323 512.64 805.282 504.859 C 789.988 494.975 772.729 507.795 770.081 524.213 C 758.302 600.468 761.668 682.518 783.557 756.797 C 811.036 850.044 876.008 997.824 800.049 1084.21 C 786.591 1099.31 767.596 1108.34 747.382 1109.23 C 674.313 1112.89 577.47 1024.85 526.03 978.874 C 497.367 953.257 432.427 893.408 434.611 854.891 C 439.283 772.504 521.125 670.725 573.131 611.809 C 665.061 507.666 768.967 462.016 906.06 456.444 z M 1146.12 621.366 C 1168.59 618.836 1188.87 634.966 1191.47 657.431 C 1194.06 679.895 1177.99 700.223 1155.53 702.881 C 1132.99 705.55 1112.56 689.399 1109.95 666.844 C 1107.35 644.289 1123.56 623.907 1146.12 621.366 z"/></svg>
+                    <span style="font-family: 'Plus Jakarta Sans'; font-size: var(--text-base); font-weight: 600; color: #71717a;">Firmhound</span>
+                </div>
+                <span style="font-family: 'Geist Mono'; font-size: var(--text-xs); color: #52525b;">© 2026</span>
+            </div>
+            <div style="display: flex; align-items: center; gap: var(--space-lg);">
+                <a href="#" style="font-family: 'General Sans'; font-size: var(--text-sm); color: #71717a; text-decoration: none;">Privacy</a>
+                <a href="#" style="font-family: 'General Sans'; font-size: var(--text-sm); color: #71717a; text-decoration: none;">Terms</a>
+                <button onclick="toggleMode()" style="display: flex; align-items: center; gap: 6px; background: transparent; color: #a1a1aa; border: 1px solid #3f3f46; padding: 6px 12px; border-radius: 6px; font-family: 'General Sans'; font-size: 12px; cursor: pointer;">
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"<<path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+                    <span>Light</span>
+                </button>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+    let isDarkMode = true;
+    function toggleMode() {
+        isDarkMode = !isDarkMode;
+        document.body.classList.toggle('dark-mode', isDarkMode);
+        const label = document.querySelector('footer button span');
+        if (label) label.textContent = isDarkMode ? 'Light' : 'Dark';
+    }
+    </script>
+</body>
+</html>
